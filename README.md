@@ -1,16 +1,14 @@
 # 5e.tools
 
-Visit the [main site](https://5e.tools/index.html) or go to the unofficial GitHub [mirror](index.html).
+Kunjungi [main site](https://5e.tools/index.html) atau kunjungi Unofficial GitHub English [mirror](index.html).
 
-[Join the 5etools Discord here!](https://discord.gg/5etools)
+[Bergabung dengan Discord 5eTools!](https://discord.gg/5etools)
 
-## Help and Support
+## Tentang Fork
 
-Please see [our wiki](https://wiki.tercept.net/) for FAQs, installation guides, supported integrations, and more.
-
-## Contributing
-
-See [CONTRIBUTING.md](CONTRIBUTING.md).
+Fork ini memiliki tujuan, untuk melakukan translate terhadap UI dan UX dari 5eTools, bahasa yang digunakan adalah
+Bahasa Indonesia.
+Mengapa hal ini dilakukan? supaya pengguna dari negara Indonesia dapat mengakses 5eTools dengan bahasa kelahirannya
 
 ## License
 
