@@ -54,11 +54,11 @@ export class ConverterBase {
 
 		// Handle bad OCR'ing of dice
 		iptClean = iptClean
-			.replace(/\nl\/(?<unit>day)[.:]\s*/g, (...m) => `\n1/${m.last().unit}: `)
-			.replace(/\b(?<num>[liI!]|\d+)?d[1liI!]\s*[oO0]\b/g, (...m) => `${m.last().num ? isNaN(m.last().num) ? "1" : m.last().num : ""}d10`)
-			.replace(/\b(?<num>[liI!]|\d+)?d[1liI!]\s*2\b/g, (...m) => `${m.last().num ? isNaN(m.last().num) ? "1" : m.last().num : ""}d12`)
-			.replace(/\b[liI!1]\s*d\s*(?<faces>\d+)\b/g, (...m) => `1d${m.last().faces}`)
-			.replace(/\b(?<num>\d+)\s*d\s*(?<faces>\d+)\b/g, (...m) => `${m.last().num}d${m.last().faces}`)
+			.replace(/\nl\/(?<unit>day)[.:]\s*/g, (...m) => `\n1/${m.at(-1).unit}: `)
+			.replace(/\b(?<num>[liI!]|\d+)?d[1liI!]\s*[oO0]\b/g, (...m) => `${m.at(-1).num ? isNaN(m.at(-1).num) ? "1" : m.at(-1).num : ""}d10`)
+			.replace(/\b(?<num>[liI!]|\d+)?d[1liI!]\s*2\b/g, (...m) => `${m.at(-1).num ? isNaN(m.at(-1).num) ? "1" : m.at(-1).num : ""}d12`)
+			.replace(/\b[liI!1]\s*d\s*(?<faces>\d+)\b/g, (...m) => `1d${m.at(-1).faces}`)
+			.replace(/\b(?<num>\d+)\s*d\s*(?<faces>\d+)\b/g, (...m) => `${m.at(-1).num}d${m.at(-1).faces}`)
 		;
 
 		// Handle misc OCR issues
@@ -69,22 +69,22 @@ export class ConverterBase {
 
 		iptClean = iptClean
 			// Connect together e.g. `5d10\nForce damage`
-			.replace(new RegExp(`(?<start>\\d+) *\\n(?<end>${ConverterConst.STR_RE_DAMAGE_TYPE} damage)\\b`, "gi"), (...m) => `${m.last().start} ${m.last().end}`)
+			.replace(new RegExp(`(?<start>\\d+) *\\n(?<end>${ConverterConst.STR_RE_DAMAGE_TYPE} damage)\\b`, "gi"), (...m) => `${m.at(-1).start} ${m.at(-1).end}`)
 			// Connect together likely determiners/conjunctions/etc.
 			.replace(new RegExp(`\\s+${this._RE_PT_APPROX_GENERIC_JOINER}\\n`, "g"), (...m) => m[0].replace(this._RE_WHITESPACE, " "))
 			.replace(new RegExp(`\\n${this._RE_PT_APPROX_GENERIC_JOINER}\\s+`, "g"), (...m) => m[0].replace(this._RE_WHITESPACE, " "))
 			// Connect together likely infinitives
-			.replace(/(?<start>\b(uses Spellcasting to cast) *)\n\s*(?=[a-zA-Z])/g, (...m) => `${m.last().start} `)
+			.replace(/(?<start>\b(uses Spellcasting to cast) *)\n\s*(?=[a-zA-Z])/g, (...m) => `${m.at(-1).start} `)
 			// Connect together e.g.:
 			//  - `+5\nto hit`, `your Spell Attack Modifier\nto hit`
 			//  - `your Wisdom\nmodifier`
-			.replace(/(?<start>[a-z0-9]) *\n *(?<end>to hit|modifier)\b/g, (...m) => `${m.last().start} ${m.last().end}`)
+			.replace(/(?<start>[a-z0-9]) *\n *(?<end>to hit|modifier)\b/g, (...m) => `${m.at(-1).start} ${m.at(-1).end}`)
 			// Connect together `<ability> (<skill>)`
-			.replace(new RegExp(`\\b(?<start>${Object.values(Parser.ATB_ABV_TO_FULL).join("|")}) *\\n *(?<end>\\((?:${Object.keys(Parser.SKILL_TO_ATB_ABV).join("|")})\\))`, "gi"), (...m) => `${m.last().start.trim()} ${m.last().end.trim()}`)
+			.replace(new RegExp(`\\b(?<start>${Object.values(Parser.ATB_ABV_TO_FULL).join("|")}) *\\n *(?<end>\\((?:${Object.keys(Parser.SKILL_TO_ATB_ABV).join("|")})\\))`, "gi"), (...m) => `${m.at(-1).start.trim()} ${m.at(-1).end.trim()}`)
 			// Connect together `<ability> saving throw`
-			.replace(new RegExp(`\\b(?<start>${Object.values(Parser.ATB_ABV_TO_FULL).join("|")})\\s+(?<saving>saving)\\s+(?<throw>throw)`, "gi"), (...m) => `${m.last().start.trim()} ${m.last().saving.trim()} ${m.last().throw.trim()}`)
+			.replace(new RegExp(`\\b(?<start>${Object.values(Parser.ATB_ABV_TO_FULL).join("|")})\\s+(?<saving>saving)\\s+(?<throw>throw)`, "gi"), (...m) => `${m.at(-1).start.trim()} ${m.at(-1).saving.trim()} ${m.at(-1).throw.trim()}`)
 			// Connect together e.g. `increases by\n1d6 when`
-			.replace(/(?<start>[a-z0-9]) *\n *(?<end>\d+d\d+( *[-+] *\d+)?,? [a-z]+)/g, (...m) => `${m.last().start} ${m.last().end}`)
+			.replace(/(?<start>[a-z0-9]) *\n *(?<end>\d+d\d+( *[-+] *\d+)?,? [a-z]+)/g, (...m) => `${m.at(-1).start} ${m.at(-1).end}`)
 			// Connect together e.g. `2d4\nPB`
 			.replace(/(?<start>(?:\d+)?d\d+) *\n *(?<end>[-+] *(?:\d+|PB) [a-z]+)/g, (...m) => `${m.at(-1).start} ${m.at(-1).end}`)
 			// Connect together attack starts
@@ -97,8 +97,8 @@ export class ConverterBase {
 			// Connect areas, e.g. "10-foot-radius Sphere"
 			.replace(/\s\d+-foot-\w+\s[A-Z][a-z]+/g, (...m) => m[0].replace(this._RE_WHITESPACE, " "))
 			// Connect together likely word pairs
-			.replace(/\b(?<start>hit) *\n* *(?<end>points)\b/gi, (...m) => `${m.last().start} ${m.last().end}`)
-			.replace(/\b(?<start>save) *\n* *(?<end>DC)\b/gi, (...m) => `${m.last().start} ${m.last().end}`)
+			.replace(/\b(?<start>hit) *\n* *(?<end>points)\b/gi, (...m) => `${m.at(-1).start} ${m.at(-1).end}`)
+			.replace(/\b(?<start>save) *\n* *(?<end>DC)\b/gi, (...m) => `${m.at(-1).start} ${m.at(-1).end}`)
 			.replace(/\b(moved\s+\d+\+?\s+feet|attacks\.\s+[a-zA-Z]+\s+can\s+replace|(?<!Armor Class )\d+\s+Hit\s+Points?)\b/gi, (...m) => m[0].replace(this._RE_WHITESPACE, " "))
 			.replace(/\b(Difficult *\n* *Terrain)\b/gi, (...m) => m[0].replace(this._RE_WHITESPACE, " "))
 			.replace(/\b(\d+- *\n* *foot- *\n* *(?:wide|long|high))\b/gi, (...m) => m[0].replace(this._RE_WHITESPACE, ""))
@@ -108,7 +108,7 @@ export class ConverterBase {
 			// Apply `PAGE=...`
 			iptClean = iptClean
 				.replace(/(?:\n|^)PAGE=(?<page>\d+)(?:\n|$)/gi, (...m) => {
-					options.page = Number(m.last().page);
+					options.page = Number(m.at(-1).page);
 					return "";
 				});
 		}

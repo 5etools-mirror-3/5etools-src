@@ -328,7 +328,7 @@ class RenderDecks {
 
 	static _pRenderStgCard_getPerspectiveStyles_card ({rotX, rotY}) {
 		return {
-			cardTransform: `perspective(100vh) rotateX(${rotX}rad) rotateY(${rotY}rad)`,
+			cardTransform: `perspective(100dvh) rotateX(${rotX}rad) rotateY(${rotY}rad)`,
 		};
 	}
 

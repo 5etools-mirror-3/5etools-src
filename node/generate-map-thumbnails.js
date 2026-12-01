@@ -51,7 +51,7 @@ async function pMain () {
 
 								const pathParts = imgPath.split("/");
 
-								const thumbPath = [...pathParts.slice(0, -1), "thumbnail", pathParts.last().replace(/\.[^.]+$/g, ".webp")].join("/");
+								const thumbPath = [...pathParts.slice(0, -1), "thumbnail", pathParts.at(-1).replace(/\.[^.]+$/g, ".webp")].join("/");
 
 								obj.hrefThumbnail = {
 									type: "internal",
@@ -79,7 +79,7 @@ async function pMain () {
 		.map(async () => {
 			while (tasksGenThumbnail.length) {
 				const {imgPath, thumbPath} = tasksGenThumbnail.pop();
-				const extInput = imgPath.toLowerCase().split(".").last();
+				const extInput = imgPath.toLowerCase().split(".").at(-1);
 				await webpFile({pathInput: `img/${imgPath}`, pathOutput: `img/${thumbPath}`, extInput});
 				cnt++;
 				if ((cnt % 25) === 0) console.log(`Generated ${cnt}...`);

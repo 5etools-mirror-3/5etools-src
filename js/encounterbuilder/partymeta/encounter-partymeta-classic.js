@@ -76,7 +76,7 @@ export class EncounterPartyMetaClassic extends EncounterPartyMetaBase {
 
 	/** Return true if at least a third of the party is level 5+. */
 	_isPartyLevelFivePlus () {
-		const [levelMetasHigher, levelMetasLower] = this.levelMetas.partition(it => it.level >= 5);
+		const [levelMetasHigher, levelMetasLower] = this.levelMetas.segregate(it => it.level >= 5);
 		const cntLower = levelMetasLower.map(it => it.count).reduce((a, b) => a + b, 0);
 		const cntHigher = levelMetasHigher.map(it => it.count).reduce((a, b) => a + b, 0);
 		return (cntHigher / (cntLower + cntHigher)) >= 0.333;

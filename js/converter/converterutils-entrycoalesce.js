@@ -259,35 +259,35 @@ export class EntryCoalesceRawLines {
 			this.isPrevLineNameLine = false;
 		}
 
-		popList () { while (this.stack.last().type === "list") this.stack.pop(); }
+		popList () { while (this.stack.at(-1).type === "list") this.stack.pop(); }
 		popNestedEntries () { while (this.stack.length > 1) this.stack.pop(); }
 
 		getCurrentEntryArray () {
-			if (this.stack.last().type === "list") return this.stack.last().items;
-			if (this.stack.last().type === "entries") return this.stack.last().entries;
-			if (this.stack.last() instanceof Array) return this.stack.last();
+			if (this.stack.at(-1).type === "list") return this.stack.at(-1).items;
+			if (this.stack.at(-1).type === "entries") return this.stack.at(-1).entries;
+			if (this.stack.at(-1) instanceof Array) return this.stack.at(-1);
 			return null;
 		}
 
 		addEntry ({entry, isAllowCombine = false}) {
 			isAllowCombine = isAllowCombine && typeof entry === "string";
 
-			const target = this.stack.last();
+			const target = this.stack.at(-1);
 			if (target instanceof Array) {
-				if (isAllowCombine && typeof target.last() === "string") {
-					target.last(`${target.last().trimEnd()} ${entry.trimStart()}`);
+				if (isAllowCombine && typeof target.at(-1) === "string") {
+					target.setLast(`${target.at(-1).trimEnd()} ${entry.trimStart()}`);
 				} else {
 					target.push(entry);
 				}
 			} else if (target.type === "list") {
-				if (isAllowCombine && typeof target.items.last() === "string") {
-					target.items.last(`${target.items.last().trimEnd()} ${entry.trimStart()}`);
+				if (isAllowCombine && typeof target.items.at(-1) === "string") {
+					target.items.setLast(`${target.items.at(-1).trimEnd()} ${entry.trimStart()}`);
 				} else {
 					target.items.push(entry);
 				}
 			} else if (target.type === "entries") {
-				if (isAllowCombine && typeof target.entries.last() === "string") {
-					target.entries.last(`${target.entries.last().trimEnd()} ${entry.trimStart()}`);
+				if (isAllowCombine && typeof target.entries.at(-1) === "string") {
+					target.entries.setLast(`${target.entries.at(-1).trimEnd()} ${entry.trimStart()}`);
 				} else {
 					target.entries.push(entry);
 				}
@@ -336,7 +336,7 @@ export class EntryCoalesceRawLines {
 			}
 
 			if (ConverterUtils.isListItemLine(state.curLine)) {
-				if (state.stack.last().type !== "list") {
+				if (state.stack.at(-1).type !== "list") {
 					const list = {
 						type: "list",
 						items: [],

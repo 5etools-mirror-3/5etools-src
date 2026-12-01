@@ -28,6 +28,17 @@ export const BLOCKLIST_FILE_PREFIXES = [
 	"package-lock.json",
 ];
 
+export const BLOCKLIST_FILE_PREFIXES__TAG_JSON = [
+	...BLOCKLIST_FILE_PREFIXES,
+	"foundry-",
+	"foundry.json",
+];
+
+export const isTagJsonFileBlocklisted = file => {
+	const fname = pathlib.basename(file);
+	return BLOCKLIST_FILE_PREFIXES__TAG_JSON.some(prefix => fname.startsWith(prefix));
+};
+
 const DIR_PREFIX_BLOCKLIST = [
 	"_",
 ];

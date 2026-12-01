@@ -2904,7 +2904,7 @@ export class CreatureBuilder extends BuilderBase {
 	__getSpellcastingInput__getSpellGenericRow (spellRows, doUpdateState, meta, data) {
 		const setValueByPath = (root, keyPath, value) => {
 			for (let i = 0; i < keyPath.length - 1; ++i) root = (root[keyPath[i]] = root[keyPath[i]] || {});
-			root[keyPath.last()] = value;
+			root[keyPath.at(-1)] = value;
 		};
 
 		const rowItems = [];

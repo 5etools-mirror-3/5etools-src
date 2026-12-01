@@ -7,9 +7,9 @@ export class BuilderUi {
 			for (let i = 0; i < path.length - 1; ++i) cur = state[path[i]];
 
 			if (toVal == null) {
-				delete cur[path.last()];
+				delete cur[path.at(-1)];
 				return null;
-			} else return cur[path.last()] = toVal;
+			} else return cur[path.at(-1)] = toVal;
 		} else {
 			if (toVal == null) {
 				delete state[path[0]];
@@ -18,7 +18,7 @@ export class BuilderUi {
 		}
 	}
 
-	static fnPostProcessDice (ents) { return ents.map(ent => DiceConvert.getTaggedEntry(ent)); }
+	static fnPostProcessDice (ents) { return ents.map(ent => DiceConvert.tryRun(ent)); }
 
 	/**
 	 *

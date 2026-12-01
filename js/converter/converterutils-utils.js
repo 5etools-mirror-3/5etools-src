@@ -62,7 +62,7 @@ export class ConverterUtils {
 
 		// If there is no previous entry to add to, do not continue
 		if (!entryArray) return this.CONT_LINE_NO;
-		const lastEntry = entryArray.last();
+		const lastEntry = entryArray.at(-1);
 		if (typeof lastEntry !== "string") return this.CONT_LINE_NO;
 
 		// If the current string ends in a comma

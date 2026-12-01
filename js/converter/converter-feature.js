@@ -37,8 +37,8 @@ export class ConverterFeatureBase extends ConverterBase {
 	static _doPostProcess_setPrerequisites_getPrerequisiteToolMeta (text) {
 		if (!this._RE_PREREQUISITE_TOOLS) {
 			const toolNames = Renderer.generic.FEATURE__TOOLS_ALL
-				.map(name => name.escapeRegexp())
-				.sort((a, b) => b.length - a.length)
+				.toSorted((a, b) => b.length - a.length)
+				.map(RegExp.escape)
 				.join("|");
 			this._RE_PREREQUISITE_TOOLS = new RegExp(`^Proficiency with (?<tools>(?:${toolNames})(?:,? (?:(?:and|or) )?(?:${toolNames}))*)[,;]?(?=$| )`, "i");
 			this._RE_PREREQUISITE_TOOL_NAME = new RegExp(toolNames, "gi");

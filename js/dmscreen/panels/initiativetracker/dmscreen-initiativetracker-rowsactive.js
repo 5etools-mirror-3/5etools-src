@@ -327,7 +327,7 @@ class _RenderableCollectionRowDataActive extends RenderableCollectionRowDataBase
 
 		rowsActive.forEach(({entity}) => entity.isActive = false);
 
-		const ixLastActive = rows.indexOf(rowsActive.last());
+		const ixLastActive = rows.indexOf(rowsActive.at(-1));
 		const ixNextActive = ixLastActive + 1 < rows.length ? ixLastActive + 1 : 0;
 		rows[ixNextActive].entity.isActive = true;
 
@@ -465,7 +465,7 @@ export class InitiativeTrackerRowDataViewActive extends InitiativeTrackerRowData
 				if (!renderedsActive.length) return;
 
 				// First scroll the last active row into view to scroll down as far as necessary...
-				renderedsActive.last()?.wrpRow?.scrollIntoView({block: "nearest", inline: "nearest"});
+				renderedsActive.at(-1)?.wrpRow?.scrollIntoView({block: "nearest", inline: "nearest"});
 				// ...then scroll the first active row into view, as this is the one we prioritize
 				renderedsActive[0]?.wrpRow?.scrollIntoView({block: "nearest", inline: "nearest"});
 				// endregion

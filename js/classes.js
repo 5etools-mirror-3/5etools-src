@@ -906,16 +906,22 @@ class ClassesPage extends MixinComponentGlobalState(MixinBaseComponent(MixinProx
 		const hash = UrlUtil.autoEncodeHash(cls);
 		const source = Parser.sourceJsonToAbv(cls.source);
 
-		const lnk = veT`<a href="#${hash}" class="ve-lst__row-border ve-lst__row-inner">
-			<span class="ve-bold ve-col-8 ve-pl-0 ve-pr-1">${cls.name}</span>
-			<span class="ve-col-4 ve-pl-0 ve-pr-1 ve-text-center ${Parser.sourceJsonToSourceClassname(cls.source)} ve-pr-0" title="${Parser.sourceJsonToFull(cls.source).qq()}">${source.qq()}</span>
-		</a>`;
+		const fnGetEle = () => {
+			const hashCurr = Hist.initialLoad ? hash : this._getHashState({class: cls});
+			const lnk = veT`<a href="#${hashCurr}" class="ve-lst__row-border ve-lst__row-inner">
+				<span class="ve-bold ve-col-8 ve-pl-0 ve-pr-1">${cls.name}</span>
+				<span class="ve-col-4 ve-pl-0 ve-pr-1 ve-text-center ${Parser.sourceJsonToSourceClassname(cls.source)} ve-pr-0" title="${Parser.sourceJsonToFull(cls.source).qq()}">${source.qq()}</span>
+			</a>`;
 
-		const ele = veT`<li class="ve-lst__row ve-flex-col ${isExcluded ? "ve-lst__row--blocklisted" : ""}">${lnk}</li>`;
+			listItem.data.lnk = lnk;
+			listItem.data.hashCurr = hashCurr;
 
-		return new ListItem({
+			return veT`<li class="ve-lst__row ve-flex-col ${isExcluded ? "ve-lst__row--blocklisted" : ""}">${lnk}</li>`;
+		};
+
+		const listItem = new ListItem({
 			id: clsI,
-			ele,
+			fnGetEle,
 			name: cls.name,
 			values: {
 				source,
@@ -924,12 +930,13 @@ class ClassesPage extends MixinComponentGlobalState(MixinBaseComponent(MixinProx
 			data: {
 				hash,
 				page: cls.page,
-				lnk,
+				lnk: null,
 				hashCurr: hash,
 				entity: cls,
 				isExcluded,
 			},
 		});
+		return listItem;
 	}
 
 	_doGenerateFilteredActiveClassData () {
@@ -1214,7 +1221,7 @@ class ClassesPage extends MixinComponentGlobalState(MixinBaseComponent(MixinProx
 				});
 
 				metaTblRow.metasFeatureLinks.forEach(metaFeatureLink => metaFeatureLink.dispComma.vee.toggle(true));
-				const lastVisible = metaTblRow.metasFeatureLinks.filter(metaFeatureLink => !metaFeatureLink.isHidden).last();
+				const lastVisible = metaTblRow.metasFeatureLinks.filter(metaFeatureLink => !metaFeatureLink.isHidden).at(-1);
 				if (lastVisible) lastVisible.dispComma.vee.hide();
 			});
 		};
@@ -2633,7 +2640,7 @@ ClassesPage.SubclassComparisonBookView = class extends BookModeViewBase {
 		const isAnySubclassDisplayed = this._pageFilter.isAnySubclassDisplayed(filterValues, cpyCls);
 
 		levelsWithFeatures.forEach(lvl => {
-			const isLastRow = lvl === levelsWithFeatures.last();
+			const isLastRow = lvl === levelsWithFeatures.at(-1);
 
 			renderStack.push(`<div class="ve-flex ve-pr-3 ${isLastRow ? "ve-mb-4" : ""}">`);
 

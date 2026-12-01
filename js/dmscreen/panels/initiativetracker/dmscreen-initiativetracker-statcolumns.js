@@ -686,7 +686,7 @@ export class InitiativeTrackerStatColumnFactory {
 		Object.values(this._COL_CLS_LOOKUP)
 			.forEach(Cls => {
 				if (groupPrev !== Cls.GROUP) out.push([]);
-				out.last().push(Cls);
+				out.at(-1).push(Cls);
 				groupPrev = Cls.GROUP;
 			});
 

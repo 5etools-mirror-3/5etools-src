@@ -10,27 +10,16 @@ class ListPageMultiSource extends ListPage {
 
 		this._propLoader = propLoader;
 		this._loadedSources = {};
-		this._lastFilterValues = null;
 	}
 
-	_onFilterChangeMulti (multiList, filterValues) {
-		FilterBox.selectFirstVisible(multiList);
+	handleFilterChange ({isLazyLoad = false} = {}) {
+		const isSourceFilterActivePrev = this._lastListFilterValues?.Source._isActive;
 
-		if (!this._lastFilterValues) {
-			this._lastFilterValues = filterValues;
-			return;
-		}
+		super.handleFilterChange({isLazyLoad});
 
-		if (!filterValues.Source._isActive && this._lastFilterValues.Source._isActive) {
-			this._lastFilterValues = filterValues;
-			this._pForceLoadDefaultSources();
-		}
-	}
+		if (isLazyLoad) return;
 
-	handleFilterChange () {
-		const f = this._pageFilter.filterBox.getValues();
-		this._list.filter(li => this._pageFilter.toDisplay(f, this._dataList[li.getId()]));
-		this._onFilterChangeMulti(this._dataList, f);
+		if (isSourceFilterActivePrev && !this._lastListFilterValues.Source._isActive) this._pForceLoadDefaultSources();
 	}
 
 	async _pForceLoadDefaultSources () {

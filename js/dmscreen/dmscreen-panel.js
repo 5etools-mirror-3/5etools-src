@@ -1096,7 +1096,7 @@ export class Panel {
 					// regenerate tab buttons to refer to the correct tab
 					it.tabButton.remove();
 					it.tabButton = this._getBtnSelTab(ix, it.title);
-					this.pnlTabs.vee.children().last().vee.before(it.tabButton);
+					this.pnlTabs.vee.children().at(-1).vee.before(it.tabButton);
 				}
 			});
 
@@ -1226,7 +1226,7 @@ export class Panel {
 
 			const doAddbtnSelTab = (ix, title) => {
 				const btnSelTab = this._getBtnSelTab(ix, title);
-				this.pnlTabs.vee.children().last().vee.before(btnSelTab);
+				this.pnlTabs.vee.children().at(-1).vee.before(btnSelTab);
 				return btnSelTab;
 			};
 

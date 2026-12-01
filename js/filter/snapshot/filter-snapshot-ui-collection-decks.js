@@ -118,14 +118,14 @@ export class RenderableCollectionSnapshotDecks extends RenderableCollectionFilte
 				const cpy = MiscUtil.copyFast(entity.entity);
 
 				const nameRoot = (cpy.manager_name || "").replace(/\s+\(\d+\)$/, "");
-				const reName = new RegExp(`^${nameRoot.escapeRegexp()} \\((?<ordinal>\\d+)\\)$`);
+				const reName = new RegExp(`^${RegExp.escape(nameRoot)} \\((?<ordinal>\\d+)\\)$`);
 
 				const ordinalMax = this._comp._state.boxSnapshotDecks
 					.map(snapshotDeck => reName.exec(snapshotDeck.entity.manager_name))
 					.filter(Boolean)
 					.map(m => Number(m.groups.ordinal))
 					.sort(SortUtil.ascSort)
-					.last();
+					.at(-1);
 				cpy.manager_name = StrUtil.getNextDuplicateName(`${nameRoot} (${ordinalMax})`);
 
 				this._comp.addBoxSnapshotDeck_(cpy);

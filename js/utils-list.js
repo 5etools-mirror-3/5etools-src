@@ -795,7 +795,7 @@ class SaveManager extends BaseComponent {
 			save.entity.name = save.entity.name
 				.replace(/(?<prefix> \()(?<num>\d+)(?<suffix>\)\s*)$/i, (...m) => {
 					isReplaced = true;
-					return `${m.last().prefix}${Number(m.last().num) + 1}${m.last().suffix}`;
+					return `${m.at(-1).prefix}${Number(m.at(-1).num) + 1}${m.at(-1).suffix}`;
 				});
 
 			if (!isReplaced) {

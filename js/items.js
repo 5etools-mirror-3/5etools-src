@@ -236,7 +236,6 @@ class ItemsPage extends ListPage {
 			pageFilter: new PageFilterItems(),
 
 			dataProps: ["item"],
-			isLazyLoadingItems: true,
 
 			bookViewOptions: {
 				nameSingular: "item",

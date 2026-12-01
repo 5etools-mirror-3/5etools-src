@@ -175,9 +175,22 @@ const pMain = async () => {
 			.map(it => it.trim())
 			.filter(Boolean)
 		: [];
-	const wordsExistingSet = new Set(wordsExisting.map(it => it.toLowerCase()));
+	const wordsSeen = new Set(wordsExisting.map(it => it.toLowerCase()));
+
 	const toAdd = [...unknownWords]
-		.filter(it => !wordsExistingSet.has(it.toLowerCase()));
+		.sort(SortUtil.ascSortLower)
+		.reduce(
+			(accum, word) => {
+				const wordLower = word.toLowerCase();
+
+				if (wordsSeen.has(wordLower)) return accum;
+
+				wordsSeen.add(wordLower);
+				accum.push(word);
+				return accum;
+			},
+			[],
+		);
 
 	if (!toAdd.length) {
 		console.log(`No new words to trust in "${pathWords}".`);

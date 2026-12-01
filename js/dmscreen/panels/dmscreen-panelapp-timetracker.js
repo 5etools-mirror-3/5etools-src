@@ -196,7 +196,7 @@ class TimeTrackerBase extends TimeTrackerComponent {
 			dayOfYear,
 			monthStartDay: 0, // day the current month starts on, i.e. 0-6 for a 7-day week; e.g. if the first day of the current month is a Wednesday, this will be set to 2
 			monthInfo: {...monthInfos[0]},
-			prevMonthInfo: {...monthInfos.last()},
+			prevMonthInfo: {...monthInfos.at(-1)},
 			nextMonthInfo: {...(monthInfos[1] || monthInfos[0])},
 			dayInfo: {...dayInfos[dayOfWeek]},
 			monthStartDayOfYear: 0, // day in the current year that the current month starts on, e.g. "31" for the first day of February, or "58" for the first day of March
@@ -1401,7 +1401,7 @@ class TimeTrackerRoot_Clock_Weather extends TimeTrackerComponent {
 				hashes.push(fnGetHash(({name: "Extreme Cold", source: srcHazards})));
 			}
 
-			if (this._state.temperature === TimeTrackerRoot_Clock_Weather._TEMPERATURES.last()) {
+			if (this._state.temperature === TimeTrackerRoot_Clock_Weather._TEMPERATURES.at(-1)) {
 				hashes.push(fnGetHash(({name: "Extreme Heat", source: srcHazards})));
 			}
 

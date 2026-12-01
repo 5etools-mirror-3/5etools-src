@@ -3,7 +3,7 @@ import {ConfigSettingBoolean, ConfigSettingEnum, ConfigSettingExternal} from "./
 import {SITE_STYLE__CLASSIC, SITE_STYLE__ONE, SITE_STYLE_DISPLAY} from "../consts.js";
 import {StyleSwitcher} from "../styleswitch.js";
 
-const settingsGroupStyleSwitcher = new ConfigSettingsGroup({
+const _settingsGroupStyleSwitcher = new ConfigSettingsGroup({
 	groupId: "styleSwitcher",
 	name: "Appearance",
 	configSettings: [
@@ -53,7 +53,7 @@ const settingsGroupStyleSwitcher = new ConfigSettingsGroup({
 	],
 });
 
-const settingsGroupUi = new ConfigSettingsGroup({
+const _settingsGroupUi = new ConfigSettingsGroup({
 	groupId: "ui",
 	name: "UI",
 	configSettings: [
@@ -73,7 +73,7 @@ const _MARKDOWN_TAG_RENDER_MODES = {
 	"convertText": "Convert to Text",
 };
 
-const settingsGroupMarkdown = new ConfigSettingsGroup({
+const _settingsGroupMarkdown = new ConfigSettingsGroup({
 	groupId: "markdown",
 	name: "Markdown",
 	configSettings: [
@@ -108,7 +108,7 @@ const settingsGroupMarkdown = new ConfigSettingsGroup({
 });
 
 export const SETTINGS_GROUPS = [
-	settingsGroupStyleSwitcher,
-	settingsGroupUi,
-	settingsGroupMarkdown,
+	_settingsGroupStyleSwitcher,
+	_settingsGroupUi,
+	_settingsGroupMarkdown,
 ];

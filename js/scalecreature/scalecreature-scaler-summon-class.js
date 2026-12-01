@@ -129,16 +129,16 @@ export class ScaleClassSummonedCreature extends ScaleSummonedCreature {
 			// "5 + five times your ranger level"
 			// "5 plus five times your Ranger level"
 			.replace(/(?<base>\d+)\s*(?:\+|plus)\s*(?<perLevel>\d+|[a-z]+) times your (?:(?<className>[^(]*) )?level/g, (...m) => {
-				const numTimes = isNaN(m.last().perLevel) ? Parser.textToNumber(m.last().perLevel) : Number(m.last().perLevel);
-				return `${Number(m.last().base) + (numTimes * toClassLevel)}`;
+				const numTimes = isNaN(m.at(-1).perLevel) ? Parser.textToNumber(m.at(-1).perLevel) : Number(m.at(-1).perLevel);
+				return `${Number(m.at(-1).base) + (numTimes * toClassLevel)}`;
 			})
 			// "1 + <...> + your artificer level"
 			.replace(/(?<base>\d+)\s*\+\s*your (?:(?<className>[^(]*) )?level/g, (...m) => {
-				return `${Number(m.last().base) + toClassLevel}`;
+				return `${Number(m.at(-1).base) + toClassLevel}`;
 			})
 			// "equal the beast's Constitution modifier + five times your ranger level"
 			.replace(/equal .*? Constitution modifier\s*\+\s*(?<perLevel>\d+|[a-z]+) times your (?:(?<className>[^(]*) )?level/g, (...m) => {
-				const numTimes = isNaN(m.last().perLevel) ? Parser.textToNumber(m.last().perLevel) : Number(m.last().perLevel);
+				const numTimes = isNaN(m.at(-1).perLevel) ? Parser.textToNumber(m.at(-1).perLevel) : Number(m.at(-1).perLevel);
 				return `${Parser.getAbilityModNumber(mon.con) + (numTimes * toClassLevel)}`;
 			})
 			// "Eight times their level"
@@ -190,7 +190,7 @@ export class ScaleClassSummonedCreature extends ScaleSummonedCreature {
 						})
 						// Merge " plus PB" into DC/dice tags, where simple
 						.replace(/{@(?<tag>dice|damage|hit|d20|dc) (?<text>[^}]+)}(?<suffix> plus PB\b)/g, (...m) => {
-							const {tag, text, suffix} = m.last();
+							const {tag, text, suffix} = m.at(-1);
 							const [, ...ptsRest] = text.split("|");
 							if (ptsRest.length) return m[0];
 
@@ -198,7 +198,7 @@ export class ScaleClassSummonedCreature extends ScaleSummonedCreature {
 						})
 						// "{@damage 1d8 + 2 + PB}"
 						.replace(/{@(?<tag>dice|damage|hit|d20|dc) (?<text>[^}]+)}/g, (...m) => {
-							const {tag, text} = m.last();
+							const {tag, text} = m.at(-1);
 							const [ptNumber, ...ptsRest] = text.split("|");
 
 							const ptNumberOut = this._scale_getConvertedPbString(state, ptNumber);

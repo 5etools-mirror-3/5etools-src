@@ -12,6 +12,13 @@ describe("SortUtil", () => {
 		});
 	});
 
+	describe("ascSortLower", () => {
+		it("Should sort uppercase variants first when lowercase forms match", () => {
+			const words = ["ÿ", "b", "a", "Ÿ", "aB", "A", "Ab", "B"];
+			expect(words.sort(SortUtil.ascSortLower)).toEqual(["A", "a", "Ab", "aB", "B", "b", "Ÿ", "ÿ"]);
+		});
+	});
+
 	describe("ascSortLowerNormalized", () => {
 		it("Should treat diacritic variants as base characters", () => {
 			expect(SortUtil.ascSortLowerNormalized("Ørjan", "Orjan")).toBe(0);

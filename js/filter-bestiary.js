@@ -91,13 +91,14 @@ class PageFilterBestiary extends PageFilterBase {
 			displayFn: Parser.sizeAbvToFull,
 			itemSortFn: null,
 		});
-		this._speedFilter = new RangeFilter({header: "Speed", min: 30, max: 30, suffix: " ft"});
+		const optsSpeedFilter = {minFeet: 30, maxFeet: 30, suffix: " ft"};
+		this._speedFilter = FilterCommon.getSpeedFilter(optsSpeedFilter);
 		this._speedTypeFilter = new Filter({header: "Speed Type", items: [...Parser.SPEED_MODES, "hover"], displayFn: StrUtil.uppercaseFirst});
-		this._speedFilterWalk = new RangeFilter({header: "Walk", min: 30, max: 30, suffix: " ft"});
-		this._speedFilterBurrow = new RangeFilter({header: "Burrow", min: 30, max: 30, suffix: " ft"});
-		this._speedFilterClimb = new RangeFilter({header: "Climb", min: 30, max: 30, suffix: " ft"});
-		this._speedFilterFly = new RangeFilter({header: "Fly", min: 30, max: 30, suffix: " ft"});
-		this._speedFilterSwim = new RangeFilter({header: "Swim", min: 30, max: 30, suffix: " ft"});
+		this._speedFilterWalk = FilterCommon.getSpeedFilter({...optsSpeedFilter, header: "Walk"});
+		this._speedFilterBurrow = FilterCommon.getSpeedFilter({...optsSpeedFilter, header: "Burrow"});
+		this._speedFilterClimb = FilterCommon.getSpeedFilter({...optsSpeedFilter, header: "Climb"});
+		this._speedFilterFly = FilterCommon.getSpeedFilter({...optsSpeedFilter, header: "Fly"});
+		this._speedFilterSwim = FilterCommon.getSpeedFilter({...optsSpeedFilter, header: "Swim"});
 		this._speedsFilter = new MultiFilter({
 			header: "Speeds",
 			filters: [this._speedFilterWalk, this._speedFilterBurrow, this._speedFilterClimb, this._speedFilterFly, this._speedFilterSwim],
@@ -279,6 +280,8 @@ class PageFilterBestiary extends PageFilterBase {
 		});
 	}
 
+	static _CACHED_FILTER_VALUE_ABILITY_PROPS = Parser.ABIL_ABVS.map(ab => [ab, `_f${ab.uppercaseFirst()}`]);
+
 	static mutateForFilters (mon) {
 		Renderer.monster.initParsed(mon);
 
@@ -306,12 +309,10 @@ class PageFilterBestiary extends PageFilterBase {
 		mon._fSkill = mon.skill ? Object.keys(mon.skill) : [];
 		mon._fPassive = typeof mon.passive === "number" ? mon.passive : null;
 
-		Parser.ABIL_ABVS
-			.forEach(ab => {
-				if (mon[ab] == null) return;
-				const propF = `_f${ab.uppercaseFirst()}`;
-				mon[propF] = typeof mon[ab] !== "number" ? null : mon[ab];
-			});
+		for (const [ab, propF] of this._CACHED_FILTER_VALUE_ABILITY_PROPS) {
+			const value = mon[ab];
+			if (value != null) mon[propF] = typeof value === "number" ? value : null;
+		}
 
 		this._mutateForFilters_commonMisc(mon);
 		mon._fMisc.push(...mon.miscTags || []);
@@ -402,16 +403,16 @@ class PageFilterBestiary extends PageFilterBase {
 		}
 
 		let maxSpeed = 0;
-		mon._fSpeedType = Parser.SPEED_MODES
-			.filter(prop => {
-				const v = mon.speed[prop];
-				if (!v) return false;
-				const num = v.number || v;
-				if (typeof num !== "number") return false;
-				maxSpeed = Math.max(maxSpeed, num);
-				mon[this._F_SPEED_PROP_MAPPING[prop]] = num;
-				return true;
-			});
+		mon._fSpeedType = [];
+		for (const prop of Parser.SPEED_MODES) {
+			const v = mon.speed[prop];
+			if (!v) continue;
+			const num = v.number || v;
+			if (typeof num !== "number") continue;
+			maxSpeed = Math.max(maxSpeed, num);
+			mon[this._F_SPEED_PROP_MAPPING[prop]] = num;
+			mon._fSpeedType.push(prop);
+		}
 
 		mon._fSpeed = maxSpeed;
 
@@ -429,8 +430,6 @@ class PageFilterBestiary extends PageFilterBase {
 	static _getInitWalker () {
 		return PageFilterBestiary._WALKER ||= MiscUtil.getWalker({isNoModification: true});
 	}
-
-	/* -------------------------------------------- */
 
 	static _getSpellcasterMeta (mon) {
 		if (!mon.spellcasting?.length) return null;
@@ -457,10 +456,7 @@ class PageFilterBestiary extends PageFilterBase {
 	}
 
 	static _getSpellcasterMeta_stringHandler (spellSet, str) {
-		str.replace(PageFilterBestiary._RE_SPELL_TAG, (...m) => {
-			spellSet.add(DataUtil.proxy.unpackUid("spell", m[1], "spell", {isLower: true}).name);
-			return "";
-		});
+		for (const [, uid] of str.matchAll(PageFilterBestiary._RE_SPELL_TAG)) spellSet.add(PageFilterBestiary._getFilterNameFromUid(uid));
 	}
 
 	/* -------------------------------------------- */
@@ -492,12 +488,12 @@ class PageFilterBestiary extends PageFilterBase {
 	static _getEquipmentList (mon) {
 		if (mon.gear) {
 			return mon.gear
-				.map(ref => DataUtil.proxy.unpackUid("item", ref.item || ref, "item", {isLower: true}).name);
+				.map(ref => this._getFilterNameFromUid(ref.item || ref));
 		}
 
 		const itemSet = new Set(
 			(mon.attachedItems || [])
-				.map(ref => DataUtil.proxy.unpackUid("item", ref.item || ref, "item", {isLower: true}).name),
+				.map(ref => this._getFilterNameFromUid(ref.item || ref)),
 		);
 
 		const walker = this._getInitWalker();
@@ -522,11 +518,7 @@ class PageFilterBestiary extends PageFilterBase {
 	}
 
 	static _getEquipmentList_stringHandler (itemSet, str) {
-		str
-			.replace(PageFilterBestiary._RE_ITEM_TAG, (...m) => {
-				itemSet.add(DataUtil.proxy.unpackUid("item", m[1], "item", {isLower: true}).name);
-				return "";
-			});
+		for (const [, uid] of str.matchAll(PageFilterBestiary._RE_ITEM_TAG)) itemSet.add(PageFilterBestiary._getFilterNameFromUid(uid));
 	}
 
 	/* -------------------------------------------- */

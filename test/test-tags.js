@@ -289,7 +289,7 @@ class TableDiceTest extends DataTesterBase {
 		const autoRollMode = Renderer.table.getAutoConvertedRollMode(obj, {headerRowMetas});
 		if (!autoRollMode) return;
 
-		const toRenderLabel = autoRollMode ? RollerUtil.getFullRollCol(headerRowMetas.last()[0]) : null;
+		const toRenderLabel = autoRollMode ? RollerUtil.getFullRollCol(headerRowMetas.at(-1)[0]) : null;
 		const isInfiniteResults = autoRollMode === RollerUtil.ROLL_COL_VARIABLE;
 
 		const possibleResults = new Set();

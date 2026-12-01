@@ -412,29 +412,29 @@ export class BonusTag {
 
 	static _mutSpeedBonus ({obj, strEntries}) {
 		strEntries.replace(BonusTag._RE_SPEED_MULTIPLE, (...m) => {
-			const {mode, factor} = m.last();
+			const {mode, factor} = m.at(-1);
 			obj.modifySpeed = {multiplier: {[this._getSpeedKey(mode)]: Parser.textToNumber(factor)}};
 		});
 
 		[BonusTag._RE_SPEED_BECOMES, BonusTag._RE_SPEED_GAIN, BonusTag._RE_SPEED_GAIN__EXPEND_CHARGE, BonusTag._RE_SPEED_GIVE_YOU].forEach(re => {
 			strEntries.replace(re, (...m) => {
-				const {mode, value} = m.last();
+				const {mode, value} = m.at(-1);
 				obj.modifySpeed = MiscUtil.merge(obj.modifySpeed || {}, {static: {[this._getSpeedKey(mode)]: Number(value)}});
 			});
 		});
 
 		strEntries.replace(BonusTag._RE_SPEED_EQUAL_WALKING, (...m) => {
-			const {mode} = m.last();
+			const {mode} = m.at(-1);
 			obj.modifySpeed = MiscUtil.merge(obj.modifySpeed || {}, {equal: {[this._getSpeedKey(mode)]: "walk"}});
 		});
 
 		strEntries.replace(BonusTag._RE_SPEED_BONUS_ALL, (...m) => {
-			const {value} = m.last();
+			const {value} = m.at(-1);
 			obj.modifySpeed = MiscUtil.merge(obj.modifySpeed || {}, {bonus: {"*": Number(value)}});
 		});
 
 		strEntries.replace(BonusTag._RE_SPEED_BONUS_SPECIFIC, (...m) => {
-			const {mode, value} = m.last();
+			const {mode, value} = m.at(-1);
 			obj.modifySpeed = MiscUtil.merge(obj.modifySpeed || {}, {bonus: {[this._getSpeedKey(mode)]: Number(value)}});
 		});
 	}
@@ -780,8 +780,8 @@ export class ReqAttuneTagTag {
 
 		// "by a bard, cleric, druid, sorcerer, warlock, or wizard"
 		req = req.replace(new RegExp(`(?:(?:a|an) )?\\b${ConverterConst.STR_RE_CLASS}\\b`, "gi"), (...m) => {
-			const source = m.last().name.toLowerCase() === "artificer" ? Parser.SRC_TCE : null;
-			tags.push({class: `${m.last().name}${source ? `|${source}` : ""}`.toLowerCase()});
+			const source = m.at(-1).name.toLowerCase() === "artificer" ? Parser.SRC_TCE : null;
+			tags.push({class: `${m.at(-1).name}${source ? `|${source}` : ""}`.toLowerCase()});
 			return "";
 		});
 

@@ -447,7 +447,66 @@ class PageFilterSpells extends PageFilterBase {
 		});
 	}
 
-	static mutateForFilters (s) {
+	/* -------------------------------------------- */
+
+	static _mutateForFilters_classesSubclasses_getCachedClassFilterItem (opts, {cacheClassFilterItems, keyPrefix}) {
+		const fn = keyPrefix === "sc" ? this._getSubclassFilterItem : this._getClassFilterItem;
+		if (!cacheClassFilterItems) return fn.call(this, opts);
+
+		const key = `${keyPrefix}${JSON.stringify(opts)}`;
+		const item = cacheClassFilterItems[key] ??= fn.call(this, opts);
+		return {...item};
+	}
+
+	static _mutateForFilters_classesSubclasses (s, opts) {
+		const cacheClassFilterItems = opts?.cacheClassFilterItems;
+
+		s._fClasses = Renderer.spell.getCombinedClasses(s, "fromClassList").map(c => {
+			return this._mutateForFilters_classesSubclasses_getCachedClassFilterItem(
+				{
+					className: c.name,
+					classSource: c.source,
+				},
+				{
+					cacheClassFilterItems,
+					keyPrefix: "c",
+				},
+			);
+		});
+		s._fSubclasses = Renderer.spell.getCombinedClasses(s, "fromSubclass")
+			.map(c => {
+				return this._mutateForFilters_classesSubclasses_getCachedClassFilterItem(
+					{
+						className: c.class.name,
+						classSource: c.class.source,
+						subclassName: c.subclass.name,
+						subclassShortName: c.subclass.shortName,
+						subclassSource: c.subclass.source,
+						subSubclassName: c.subclass.subSubclass,
+					},
+					{
+						cacheClassFilterItems,
+						keyPrefix: "sc",
+					},
+				);
+			});
+		s._fVariantClasses = Renderer.spell.getCombinedClasses(s, "fromClassListVariant").map(c => {
+			return this._mutateForFilters_classesSubclasses_getCachedClassFilterItem(
+				{
+					className: c.name,
+					definedInSource: c.definedInSource,
+					classSource: c.source,
+					isVariantClass: true,
+				},
+				{
+					cacheClassFilterItems,
+					keyPrefix: "c",
+				},
+			);
+		});
+	}
+
+	static mutateForFilters (s, opts) {
 		Renderer.spell.initBrewSources(s);
 
 		// used for sorting
@@ -457,33 +516,9 @@ class PageFilterSpells extends PageFilterBase {
 		// used for filtering
 		this._mutateForFilters_commonSources(s);
 		PageFilterSpells._mutMetaFilterObj(s);
-		s._fClasses = Renderer.spell.getCombinedClasses(s, "fromClassList").map(c => {
-			return this._getClassFilterItem({
-				className: c.name,
-				definedInSource: c.definedInSource,
-				classSource: c.source,
-				isVariantClass: false,
-			});
-		});
-		s._fSubclasses = Renderer.spell.getCombinedClasses(s, "fromSubclass")
-			.map(c => {
-				return this._getSubclassFilterItem({
-					className: c.class.name,
-					classSource: c.class.source,
-					subclassName: c.subclass.name,
-					subclassShortName: c.subclass.shortName,
-					subclassSource: c.subclass.source,
-					subSubclassName: c.subclass.subSubclass,
-				});
-			});
-		s._fVariantClasses = Renderer.spell.getCombinedClasses(s, "fromClassListVariant").map(c => {
-			return this._getClassFilterItem({
-				className: c.name,
-				definedInSource: c.definedInSource,
-				classSource: c.source,
-				isVariantClass: true,
-			});
-		});
+
+		this._mutateForFilters_classesSubclasses(s, opts);
+
 		s._fClassesAndVariantClasses = [
 			...s._fClasses,
 			...s._fVariantClasses
@@ -507,6 +542,8 @@ class PageFilterSpells extends PageFilterBase {
 		s._fAffectsCreatureType = s.affectsCreatureType || [...Parser.MON_TYPES_STANDARD];
 	}
 
+	/* ----- */
+
 	static unmutateForFilters (s) {
 		Renderer.spell.uninitBrewSources(s);
 
@@ -517,6 +554,8 @@ class PageFilterSpells extends PageFilterBase {
 			.filter(it => it.startsWith("_f"))
 			.forEach(it => delete s[it]);
 	}
+
+	/* -------------------------------------------- */
 
 	addToFilters (s, isExcluded) {
 		if (isExcluded) return;

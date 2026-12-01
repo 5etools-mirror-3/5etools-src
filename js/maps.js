@@ -254,7 +254,7 @@ class MapsPage extends BaseComponent {
 
 		let isIncludesParent = false;
 		let out = titleName
-			.replace(new RegExp(`^${fullParentSource.escapeRegexp()}: `, "i"), () => {
+			.replace(new RegExp(`^${RegExp.escape(fullParentSource)}: `, "i"), () => {
 				isIncludesParent = true;
 				return ptPrefixParent;
 			});

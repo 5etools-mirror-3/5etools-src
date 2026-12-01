@@ -404,7 +404,7 @@ class RendererCard extends Renderer {
 				const [tag, text] = Renderer.splitFirstSpace(s.slice(1, -1));
 				if (!this._renderString_renderTag_card(textStack, meta, options, tag, text)) this._renderString_renderTag(textStack, meta, options, tag, text);
 			} else {
-				if (textStack[0].last() === "\n" || !textStack[0].last()) textStack[0] += `text | `;
+				if (textStack[0].at(-1) === "\n" || !textStack[0].at(-1)) textStack[0] += `text | `;
 				textStack[0] += s;
 			}
 		}
@@ -422,7 +422,7 @@ class RendererCard extends Renderer {
 	}
 
 	_renderPrimitive (entry, textStack, meta, options) {
-		if (textStack[0].last() === "\n" || !textStack[0].last()) textStack[0] += `text | `;
+		if (textStack[0].at(-1) === "\n" || !textStack[0].at(-1)) textStack[0] += `text | `;
 		textStack[0] += `${entry}`;
 	}
 	// endregion

@@ -67,24 +67,24 @@ class CharCreationOptionsPage extends ListPage {
 		});
 	}
 
-	getListItem (it, itI, isExcluded) {
+	getListItem (it, itI, isExcluded, hash) {
 		this._pageFilter.mutateAndAddToFilters(it, isExcluded);
 
-		const eleLi = document.createElement("div");
-		eleLi.className = `ve-lst__row ve-flex-col ${isExcluded ? "ve-lst__row--blocklisted" : ""}`;
-
-		const hash = UrlUtil.autoEncodeHash(it);
 		const source = Parser.sourceJsonToAbv(it.source);
 
-		eleLi.innerHTML = `<a href="#${hash}" class="ve-lst__row-border ve-lst__row-inner">
-			<span class="ve-col-5 ve-text-center ve-pl-0 ve-pr-1">${it._fOptionType}</span>
-			<span class="ve-bold ve-col-5 ve-px-1">${it.name}</span>
-			<span class="ve-col-2 ve-text-center ${Parser.sourceJsonToSourceClassname(it.source)}" title="${Parser.sourceJsonToFull(it.source)} ve-pl-1 ve-pr-0">${source}</span>
-		</a>`;
+		const fnGetEle = () => this._getListItemEle({
+			listItem,
+			isExcluded,
+			html: `<a href="#${hash}" class="ve-lst__row-border ve-lst__row-inner">
+				<span class="ve-col-5 ve-text-center ve-pl-0 ve-pr-1">${it._fOptionType}</span>
+				<span class="ve-bold ve-col-5 ve-px-1">${it.name}</span>
+				<span class="ve-col-2 ve-text-center ve-pl-1 ve-pr-0 ${Parser.sourceJsonToSourceClassname(it.source)}" title="${Parser.sourceJsonToFull(it.source)}">${source}</span>
+			</a>`,
+		});
 
 		const listItem = new ListItem({
 			id: itI,
-			ele: eleLi,
+			fnGetEle,
 			name: it.name,
 			values: {
 				source,
@@ -97,9 +97,6 @@ class CharCreationOptionsPage extends ListPage {
 				isExcluded,
 			},
 		});
-
-		eleLi.addEventListener("click", (evt) => this._list.doSelect(listItem, evt));
-		eleLi.addEventListener("contextmenu", (evt) => this._openContextMenu(evt, this._list, listItem));
 
 		return listItem;
 	}

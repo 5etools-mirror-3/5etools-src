@@ -6,22 +6,12 @@ import * as ut from "./util.js";
 import {TagJsons} from "../js/converter/converterutils-entries.js";
 import {SITE_STYLE__ONE} from "../js/consts.js";
 
-function run (args) {
-	TagJsons._BLOCKLIST_FILE_PREFIXES = [
-		...ut.BLOCKLIST_FILE_PREFIXES,
-
-		"foundry-",
-		"foundry.json",
-
-		// specific files
-		"demo.json",
-	];
-
+const run = args => {
 	let files;
 	if (args.file) {
 		files = [args.file];
 	} else {
-		files = ut.listFiles({dir: args.dir || `./data`, blocklistFilePrefixes: TagJsons._BLOCKLIST_FILE_PREFIXES});
+		files = ut.listFiles({dir: args.dir || `./data`, blocklistFilePrefixes: ut.BLOCKLIST_FILE_PREFIXES__TAG_JSON});
 		if (args.filePrefix) {
 			files = files.filter(f => f.startsWith(args.filePrefix));
 			if (!files.length) throw new Error(`No file with prefix "${args.filePrefix}" found!`);
@@ -49,7 +39,7 @@ function run (args) {
 		}
 		fs.writeFileSync(outPath, CleanUtil.getCleanJson(json));
 	});
-}
+};
 
 /**
  * Return creatures from the provided bestiary which are one of:

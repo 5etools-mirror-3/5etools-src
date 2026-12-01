@@ -207,8 +207,8 @@ Parser.numberToVulgar = function (number, {isFallbackOnFractional = true} = {}) 
 };
 
 Parser.vulgarToNumber = function (str) {
-	const [, leading = "0", vulgar = ""] = /^(\d+)?([⅛¼⅜½⅝¾⅞⅓⅔⅙⅚])?$/.exec(str) || [];
-	let out = Number(leading);
+	const {numLeadingRaw = "0", vulgar = ""} = Parser._RE_VULGAR_TO_NUMBER.exec(str)?.groups ?? {};
+	let out = Number(numLeadingRaw);
 	switch (vulgar) {
 		case "⅛": out += 0.125; break;
 		case "¼": out += 0.25; break;
@@ -226,6 +226,8 @@ Parser.vulgarToNumber = function (str) {
 	}
 	return out;
 };
+Parser.VULGAR_GLYPHS = "⅛¼⅜½⅝¾⅞⅓⅔⅙⅚";
+Parser._RE_VULGAR_TO_NUMBER = new RegExp(`^(?<numLeadingRaw>\\d+)?(?<vulgar>[${Parser.VULGAR_GLYPHS}])?$`);
 
 Parser.numberToSuperscript = function (number) {
 	return `${number}`.split("").map(c => isNaN(c) ? c : Parser._NUMBERS_SUPERSCRIPT[Number(c)]).join("");
@@ -295,7 +297,7 @@ Parser.getSpeedString = (ent, {isMetric = false, isSkipZeroWalk = false, isLongF
 	styleHint ||= VetoolsConfig.get("styleSwitcher", "style");
 
 	const unit = isMetric
-		? Parser.metric.getMetricUnit({originalUnit: "ft.", isShortForm: !isLongForm})
+		? Parser.quantity.getMetricUnit({originalUnit: "ft.", isShortForm: !isLongForm})
 		: isLongForm ? "feet" : "ft.";
 	if (typeof ent.speed === "object") {
 		const stack = [];
@@ -313,7 +315,7 @@ Parser.getSpeedString = (ent, {isMetric = false, isSkipZeroWalk = false, isLongF
 		return stack.join(joiner) + (ent.speed.note ? ` ${ent.speed.note}` : "");
 	}
 
-	return (isMetric ? Parser.metric.getMetricNumber({originalValue: ent.speed, originalUnit: Parser.UNT_FEET}) : ent.speed)
+	return (isMetric ? Parser.quantity.getMetricNumber({originalValue: ent.speed, originalUnit: Parser.UNT_FEET}) : ent.speed)
 		+ (ent.speed === "Varies" ? "" : ` ${unit} `);
 };
 Parser._getSpeedString_addSpeedMode = ({ent, prop, stack, isMetric, isSkipZeroWalk, unit, styleHint}) => {
@@ -334,7 +336,7 @@ Parser._getSpeedString_getVal = ({prop, speed, isMetric}) => {
 		? 0
 		: speed.number != null ? speed.number : speed;
 
-	return isMetric ? Parser.metric.getMetricNumber({originalValue: num, originalUnit: Parser.UNT_FEET}) : num;
+	return isMetric ? Parser.quantity.getMetricNumber({originalValue: num, originalUnit: Parser.UNT_FEET}) : num;
 };
 Parser._getSpeedString_getCondition = ({speed}) => speed.condition ? ` ${Renderer.get().render(speed.condition)}` : "";
 Parser._getSpeedString_getSpeedName = ({prop, styleHint}) => prop === "walk" ? "" : `${prop[styleHint === "classic" ? "toString" : "toTitleCase"]()} `;
@@ -828,7 +830,7 @@ Parser.getCurrencyAndMultiplier = function (value, currencyConversionId) {
 		if (Number.isInteger(value * conversionTable[i].mult)) return conversionTable[i];
 	}
 
-	return conversionTable.last();
+	return conversionTable.at(-1);
 };
 
 Parser.COIN_ABVS = ["cp", "sp", "ep", "gp", "pp"];
@@ -3343,6 +3345,7 @@ Parser.SRC_SCREEN_DUNGEON_KIT = "ScreenDungeonKit";
 Parser.SRC_SCREEN_SPELLJAMMER = "ScreenSpelljammer";
 Parser.SRC_XSCREEN = "XScreen";
 Parser.SRC_XSCREEN_RHW = "XScreenRHW";
+Parser.SRC_XSCREEN_WoW = "XScreenWoW";
 Parser.SRC_HF = "HF";
 Parser.SRC_HFFotM = "HFFotM";
 Parser.SRC_HFStCM = "HFStCM";
@@ -3558,6 +3561,7 @@ Parser.SOURCE_JSON_TO_FULL[Parser.SRC_SCREEN_DUNGEON_KIT] = "Dungeon Master's Sc
 Parser.SOURCE_JSON_TO_FULL[Parser.SRC_SCREEN_SPELLJAMMER] = "Dungeon Master's Screen: Spelljammer";
 Parser.SOURCE_JSON_TO_FULL[Parser.SRC_XSCREEN] = "Dungeon Master's Screen (2024)";
 Parser.SOURCE_JSON_TO_FULL[Parser.SRC_XSCREEN_RHW] = "Dungeon Master's Screen; Ravenloft: The Horrors Within";
+Parser.SOURCE_JSON_TO_FULL[Parser.SRC_XSCREEN_WoW] = "Dungeon Master's Screen; World of Warcraft";
 Parser.SOURCE_JSON_TO_FULL[Parser.SRC_HF] = "Heroes' Feast";
 Parser.SOURCE_JSON_TO_FULL[Parser.SRC_HFFotM] = "Heroes' Feast: Flavors of the Multiverse";
 Parser.SOURCE_JSON_TO_FULL[Parser.SRC_HFStCM] = "Heroes' Feast: Saving the Children's Menu";
@@ -3751,6 +3755,7 @@ Parser.SOURCE_JSON_TO_ABV[Parser.SRC_SCREEN_DUNGEON_KIT] = "ScrDun";
 Parser.SOURCE_JSON_TO_ABV[Parser.SRC_SCREEN_SPELLJAMMER] = "ScrSJ";
 Parser.SOURCE_JSON_TO_ABV[Parser.SRC_XSCREEN] = "Scr'24";
 Parser.SOURCE_JSON_TO_ABV[Parser.SRC_XSCREEN_RHW] = "ScrRHW";
+Parser.SOURCE_JSON_TO_ABV[Parser.SRC_XSCREEN_WoW] = "ScrWoW";
 Parser.SOURCE_JSON_TO_ABV[Parser.SRC_HF] = "HF";
 Parser.SOURCE_JSON_TO_ABV[Parser.SRC_HFFotM] = "HFFotM";
 Parser.SOURCE_JSON_TO_ABV[Parser.SRC_HFStCM] = "HFStCM";
@@ -3943,6 +3948,7 @@ Parser.SOURCE_JSON_TO_DATE[Parser.SRC_SCREEN_DUNGEON_KIT] = "2020-09-21";
 Parser.SOURCE_JSON_TO_DATE[Parser.SRC_SCREEN_SPELLJAMMER] = "2022-08-16";
 Parser.SOURCE_JSON_TO_DATE[Parser.SRC_XSCREEN] = "2024-11-12";
 Parser.SOURCE_JSON_TO_DATE[Parser.SRC_XSCREEN_RHW] = "2026-06-16";
+Parser.SOURCE_JSON_TO_DATE[Parser.SRC_XSCREEN_WoW] = "2026-11-17";
 Parser.SOURCE_JSON_TO_DATE[Parser.SRC_HF] = "2020-10-27";
 Parser.SOURCE_JSON_TO_DATE[Parser.SRC_HFFotM] = "2023-11-07";
 Parser.SOURCE_JSON_TO_DATE[Parser.SRC_HFStCM] = "2023-11-21";
@@ -4216,7 +4222,6 @@ Parser.SOURCES_VANILLA = new Set([
 	Parser.SRC_MPMM,
 	// Parser.SRC_SCREEN, // "Legacy" source, removed in favor of XSCREEN
 	Parser.SRC_XSCREEN,
-	Parser.SRC_XSCREEN_RHW,
 	Parser.SRC_SCREEN_WILDERNESS_KIT,
 	Parser.SRC_SCREEN_DUNGEON_KIT,
 	Parser.SRC_VD,
@@ -4253,6 +4258,12 @@ Parser.SOURCES_COMEDY = new Set([
 	Parser.SRC_HBTD,
 	Parser.SRC_BQGT,
 	Parser.SRC_WttHC,
+]);
+
+Parser.SOURCES_UNIVERSES_BEYOND = new Set([
+	Parser.SRC_WoW,
+	Parser.SRC_ICC,
+	Parser.SRC_XSCREEN_WoW,
 ]);
 
 // Any opinionated set of sources that are "other settings"
@@ -4297,13 +4308,8 @@ Parser.SOURCES_NON_FR = new Set([
 	Parser.SRC_EFA,
 	Parser.SRC_FFotR,
 	Parser.SRC_PL,
-	Parser.SRC_WoW,
-	Parser.SRC_ICC,
-]);
 
-Parser.SOURCES_UNIVERSES_BEYOND = new Set([
-	Parser.SRC_WoW,
-	Parser.SRC_ICC,
+	...Parser.SOURCES_UNIVERSES_BEYOND,
 ]);
 
 // endregion
@@ -4365,6 +4371,7 @@ Parser.SOURCES_AVAILABLE_DOCS_BOOK = {};
 	Parser.SRC_AU,
 	Parser.SRC_PL,
 	Parser.SRC_WoW,
+	Parser.SRC_XSCREEN_WoW,
 ].forEach(src => {
 	Parser.SOURCES_AVAILABLE_DOCS_BOOK[src] = src;
 	Parser.SOURCES_AVAILABLE_DOCS_BOOK[src.toLowerCase()] = src;
@@ -4609,8 +4616,8 @@ Parser.NUMBERS_ONES = ["", "one", "two", "three", "four", "five", "six", "seven"
 Parser.NUMBERS_TENS = ["", "", "twenty", "thirty", "forty", "fifty", "sixty", "seventy", "eighty", "ninety"];
 Parser.NUMBERS_TEENS = ["ten", "eleven", "twelve", "thirteen", "fourteen", "fifteen", "sixteen", "seventeen", "eighteen", "nineteen"];
 
-// region Metric conversion
-Parser.metric = class {
+// region Quantity conversion
+Parser.quantity = class {
 	// See MPMB's breakdown: https://old.reddit.com/r/dndnext/comments/6gkuec
 	static MILES_TO_KILOMETRES = 1.6;
 	static FEET_TO_METRES = 0.3; // 5 ft = 1.5 m
@@ -4633,12 +4640,12 @@ Parser.metric = class {
 
 		let out = null;
 		switch (Parser.getNormalizedUnit(originalUnit)) {
-			case Parser.UNT_INCHES: out = originalValue * Parser.metric.INCHES_TO_CENTIMETERS; break;
-			case Parser.UNT_FEET: out = originalValue * Parser.metric.FEET_TO_METRES; break;
-			case Parser.UNT_YARDS: out = originalValue * Parser.metric.YARDS_TO_METRES; break;
-			case Parser.UNT_MILES: out = originalValue * Parser.metric.MILES_TO_KILOMETRES; break;
-			case Parser.UNT_LBS: out = originalValue * Parser.metric.POUNDS_TO_KILOGRAMS; break;
-			case Parser.UNT_CUBIC_FEET: out = originalValue * Parser.metric.CUBIC_FEET_TO_LITRES; break;
+			case Parser.UNT_INCHES: out = originalValue * this.INCHES_TO_CENTIMETERS; break;
+			case Parser.UNT_FEET: out = originalValue * this.FEET_TO_METRES; break;
+			case Parser.UNT_YARDS: out = originalValue * this.YARDS_TO_METRES; break;
+			case Parser.UNT_MILES: out = originalValue * this.MILES_TO_KILOMETRES; break;
+			case Parser.UNT_LBS: out = originalValue * this.POUNDS_TO_KILOGRAMS; break;
+			case Parser.UNT_CUBIC_FEET: out = originalValue * this.CUBIC_FEET_TO_LITRES; break;
 			default: return originalValue;
 		}
 		if (toFixed != null) return NumberUtil.toFixedNumber(out, toFixed);
@@ -4670,8 +4677,8 @@ Parser.metric = class {
 	}
 };
 // endregion
-// region Map grids
 
+// region Map grids
 Parser.MAP_GRID_TYPE_TO_FULL = {};
 Parser.MAP_GRID_TYPE_TO_FULL["none"] = "None";
 Parser.MAP_GRID_TYPE_TO_FULL["square"] = "Square";

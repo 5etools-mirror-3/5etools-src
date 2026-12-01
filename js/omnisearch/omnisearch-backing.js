@@ -135,7 +135,7 @@ export class OmnisearchBacking {
 
 		// Order is important; approx longest first
 		const ptCategory = [
-			...Object.keys(this._CATEGORY_COUNTS).map(it => it.toLowerCase().escapeRegexp()),
+			...Object.keys(this._CATEGORY_COUNTS).map(it => RegExp.escape(it.toLowerCase())),
 			...Object.keys(this._IN_CATEGORY_ALIAS),
 			...Object.keys(this._IN_CATEGORY_ALIAS_SHORT),
 		]

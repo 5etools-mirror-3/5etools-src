@@ -22,6 +22,27 @@ class FilterCommon {
 
 	/* -------------------------------------------- */
 
+	static getSpeedFilter ({header = "Speed", minFeet = 0, maxFeet = 0, suffix = " ft."} = {}) {
+		return new RangeFilter({
+			header,
+			min: minFeet,
+			max: maxFeet,
+			displayFn: it => `${it}${suffix}`,
+		});
+	}
+
+	static getWeightFilter ({maxLbs}) {
+		return new RangeFilter({
+			header: "Weight",
+			min: 0,
+			max: maxLbs,
+			isAllowGreater: true,
+			displayFn: it => `${it} lb.`,
+		});
+	}
+
+	/* -------------------------------------------- */
+
 	static getDamageVulnerableFilter () {
 		return this._getDamageResistVulnImmuneFilter({
 			header: "Vulnerability",

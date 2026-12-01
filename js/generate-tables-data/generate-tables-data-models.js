@@ -210,9 +210,9 @@ class _RecursiveSearchStateBase {
 				if (!tableGroup.name && !cleanSections.length) throw new Error("Group had no name!");
 
 				if (!tableGroup.name) {
-					tableGroup.name = cleanSections.last();
+					tableGroup.name = cleanSections.at(-1);
 				} if (cleanSections && !this._isSectionInTitle(cleanSections, tableGroup.name)) {
-					tableGroup.name = `${cleanSections.last()}; ${tableGroup.name}`;
+					tableGroup.name = `${cleanSections.at(-1)}; ${tableGroup.name}`;
 				}
 
 				this._getStacks_mutDataAddPage(tableGroup);
@@ -284,12 +284,12 @@ export class RecursiveSearchStateCorpus extends _RecursiveSearchStateBase {
 		if (tbl.caption) {
 			if (genTablesData.tableNamePrefix) return `${genTablesData.tableNamePrefix}; ${tbl.caption}`;
 			if (this._isSectionInTitle(cleanSectionNames, tbl.caption) || genTablesData.skipSectionPrefix) return tbl.caption;
-			return cleanSectionNames.length ? `${cleanSectionNames.last()}; ${tbl.caption}` : tbl.caption;
+			return cleanSectionNames.length ? `${cleanSectionNames.at(-1)}; ${tbl.caption}` : tbl.caption;
 		}
 
 		// If this is the only table in this section, remove the numerical suffix
-		if (tbl.sectionIndex === 1 && this._sectionOrders[tbl._tmpMeta.name][tbl.section] === 2) return cleanSectionNames.last();
-		return `${cleanSectionNames.last()}; ${tbl.sectionIndex}`;
+		if (tbl.sectionIndex === 1 && this._sectionOrders[tbl._tmpMeta.name][tbl.section] === 2) return cleanSectionNames.at(-1);
+		return `${cleanSectionNames.at(-1)}; ${tbl.sectionIndex}`;
 	}
 
 	_getStacks_mutPostProcessTables ({stacks}) {

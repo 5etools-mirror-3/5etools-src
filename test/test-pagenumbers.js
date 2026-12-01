@@ -32,7 +32,9 @@ const _BLOCKLIST_KEYS = new Set([
 	"cr",
 	"monsterfeatures",
 	"adventure",
+	"adventureData",
 	"book",
+	"bookData",
 	"itemTypeAdditionalEntries",
 	"legendaryGroup",
 	"languageScript",
@@ -55,7 +57,8 @@ const isBlocklistedEntity = ({prop, ent}) => {
 
 const _isMissingPage = ({ent}) => {
 	if (ent.inherits ? ent.inherits.page : ent.page) return false;
-	if (ent._copy?._preserve?.page) return false;
+	const preserve = ent._copy?._preserve;
+	if (preserve?.["*"] || preserve?.page) return false;
 	if (ent._copy?._mod?.["inherits.page"]) return false;
 	return true;
 };

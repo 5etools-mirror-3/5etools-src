@@ -155,7 +155,7 @@ class Ro_Lexer {
 				else {
 					isBOL = false;
 					// If the indent has changed
-					const lastIndent = this._indentStack.last();
+					const lastIndent = this._indentStack.at(-1);
 					if (lastIndent != null) {
 						if (indent > lastIndent) {
 							this._indentStack.push(indent);
@@ -168,7 +168,7 @@ class Ro_Lexer {
 							while (this._indentStack.length) {
 								this._indentStack.pop();
 								dedentCount++;
-								nxtIndent = this._indentStack.last() || 0;
+								nxtIndent = this._indentStack.at(-1) || 0;
 								if (nxtIndent === indent) break;
 							}
 
@@ -272,7 +272,7 @@ class Ro_Lexer {
 				default: {
 					if (attribParenCount) token += c;
 					else if (opts.isDynamicsOnly) {
-						if (c === "@" && token.last() !== "(") {
+						if (c === "@" && token.at(-1) !== "(") {
 							outputToken();
 							token = "@";
 						} else token += c;
@@ -916,7 +916,7 @@ class Ro_Lang {
 
 		const clean = token.value.replace(/^\(?@(.*?)\)?$/, "$1");
 		const [type, ...labelParts] = clean.split("|").map(it => it.trim());
-		while (labelParts.length && !labelParts.last()) labelParts.pop(); // pop empty strings from the end of the array
+		while (labelParts.length && !labelParts.at(-1)) labelParts.pop(); // pop empty strings from the end of the array
 		switch (type) {
 			case "user_int": return this._pResolveDynamic_getUserInt(token, labelParts, opts);
 			case "user_bool": return this._pResolveDynamic_getUserBool(token, labelParts, opts);

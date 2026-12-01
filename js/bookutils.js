@@ -711,7 +711,7 @@ export class BookUtil {
 	static _booksHashChange_getCleanName (fromIndex) {
 		if (fromIndex.parentSource) {
 			const fullParentSource = Parser.sourceJsonToFull(fromIndex.parentSource);
-			return fromIndex.name.replace(new RegExp(`^${fullParentSource.escapeRegexp()}: `, "i"), `<span title="${Parser.sourceJsonToFull(fromIndex.parentSource).qq()}">${Parser.sourceJsonToAbv(fromIndex.parentSource).qq()}</span>: `);
+			return fromIndex.name.replace(new RegExp(`^${RegExp.escape(fullParentSource)}: `, "i"), `<span title="${Parser.sourceJsonToFull(fromIndex.parentSource).qq()}">${Parser.sourceJsonToAbv(fromIndex.parentSource).qq()}</span>: `);
 		}
 		if (fromIndex.group === "screen") {
 			return fromIndex.name
@@ -923,7 +923,7 @@ export class BookUtil {
 							const lnkPreview = veT`<a href="#${BookUtil.Search.getResultHash(bookId, foundEntryInfo)}"></a>`
 								.vee.appendTo(row);
 
-							const re = new RegExp(foundEntryInfo.term.escapeRegexp(), "gi");
+							const re = new RegExp(RegExp.escape(foundEntryInfo.term), "gi");
 
 							lnkPreview.vee.onn("click", () => {
 								BookUtil._handleCheckReNav(lnkPreview);

@@ -641,7 +641,7 @@ export class BackgroundSkillToolLanguageTag {
 			const predefined = {};
 			mOneStaticOneChoice.groups.predefined
 				.replace(/{@skill (?<skill>[^}]+)/g, (...m) => {
-					predefined[m.last().skill.toLowerCase().trim()] = true;
+					predefined[m.at(-1).skill.toLowerCase().trim()] = true;
 					return "";
 				});
 
@@ -650,7 +650,7 @@ export class BackgroundSkillToolLanguageTag {
 			const choices = [];
 			mOneStaticOneChoice.groups.choices
 				.replace(/{@skill (?<skill>[^}]+)/g, (...m) => {
-					choices.push(m.last().skill.toLowerCase().trim());
+					choices.push(m.at(-1).skill.toLowerCase().trim());
 					return "";
 				});
 
@@ -670,7 +670,7 @@ export class BackgroundSkillToolLanguageTag {
 			const choices = [];
 			skillProf.entry
 				.replace(/{@skill (?<skill>[^}]+)/g, (...m) => {
-					choices.push(m.last().skill.toLowerCase().trim());
+					choices.push(m.at(-1).skill.toLowerCase().trim());
 					return "";
 				});
 
@@ -813,7 +813,7 @@ export class BackgroundSkillToolLanguageTag {
 			.replace(/\([^)]+ recommended\)$/, "")
 			.trim();
 
-		const reStrLanguage = `(${Parser.LANGUAGES_ALL.map(it => it.escapeRegexp()).join("|")})`;
+		const reStrLanguage = `(${Parser.LANGUAGES_ALL.map(RegExp.escape).join("|")})`;
 
 		const mSingle = new RegExp(`^${reStrLanguage}$`, "i").exec(str);
 		if (mSingle) return [{[mSingle[1].toLowerCase()]: true}];

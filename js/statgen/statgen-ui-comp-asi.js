@@ -271,7 +271,7 @@ export class StatGenUiCompAsi extends BaseComponent {
 				});
 
 				// Remove border styling from the last row
-				if (rows.last()) rows.last().vee.removeClass("ve-statgen-asi__row");
+				if (rows.at(-1)) rows.at(-1).vee.removeClass("ve-statgen-asi__row");
 
 				this._doPulseThrottled();
 			};

@@ -22,6 +22,7 @@ export class ConverterStringBlocklist {
 
 	getWithBlocklistIgnore (ignores) {
 		if (this._blocklistIgnore) throw new Error(`Already had blocklist ignores!`);
+
 		return new this.constructor({
 			blocklist: this._blocklist,
 			blocklistIgnore: ignores,

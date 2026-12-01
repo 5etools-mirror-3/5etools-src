@@ -175,7 +175,7 @@ class Hist {
 	static getHashSource () {
 		const [link] = Hist.getHashParts();
 		// by convention, the source is the last hash segment
-		return link ? link.split(HASH_LIST_SEP).last() : null;
+		return link ? link.split(HASH_LIST_SEP).at(-1) : null;
 	}
 
 	static getSubHash (key) {

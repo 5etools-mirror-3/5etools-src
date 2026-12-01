@@ -127,7 +127,7 @@ export class ConverterBackground extends ConverterFeatureBase {
 		if (!tks.length) return;
 
 		let ptEntry = state.curLine.slice(state.curLine.length - lineNoHeader.length).trim();
-		tks.forEach(tk => ptEntry = ptEntry.replace(new RegExp(`\\b${tk.escapeRegexp()}\\b`, "i"), (...m) => `{@feat ${m[0]}|${state.options.source || ""}}`));
+		tks.forEach(tk => ptEntry = ptEntry.replace(new RegExp(`\\b${RegExp.escape(tk)}\\b`, "i"), (...m) => `{@feat ${m[0]}|${state.options.source || ""}}`));
 
 		state._one_listItems.push({
 			type: "item",

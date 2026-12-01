@@ -356,7 +356,7 @@ export class ManageEditableBrewContentsUi extends BaseComponent {
 
 	_pRender_getMetaRowMeta ({prop, info}) {
 		const displayName = info.displayName || prop.toTitleCase();
-		const displayFn = info.displayFn || ((...args) => args.last().toTitleCase());
+		const displayFn = info.displayFn || ((...args) => args.at(-1).toTitleCase());
 
 		const rows = Object.keys(this._brew.body._meta[prop])
 			.map(k => {

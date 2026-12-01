@@ -74,9 +74,9 @@ class PageFilterHomeCrafts extends PageFilterBase {
 		this._mutateForFilters_commonSources(ent);
 		this._mutateForFilters_commonMisc(ent);
 
-		ent._fWidth = (ent.size || []).filter(sz => sz.width?.mm != null).map(sz => Parser.metric.getApproxDisplayInches(sz.width.mm));
+		ent._fWidth = (ent.size || []).filter(sz => sz.width?.mm != null).map(sz => Parser.quantity.getApproxDisplayInches(sz.width.mm));
 		if (!ent._fWidth.length) ent._fWidth = null;
-		ent._fHeight = (ent.size || []).filter(sz => sz.height?.mm != null).map(sz => Parser.metric.getApproxDisplayInches(sz.height.mm));
+		ent._fHeight = (ent.size || []).filter(sz => sz.height?.mm != null).map(sz => Parser.quantity.getApproxDisplayInches(sz.height.mm));
 		if (!ent._fHeight.length) ent._fHeight = null;
 
 		ent._fHooks = (ent.hooks || []).flatMap(it => typeof it === "number" ? it : it.hooks).filter(Boolean);

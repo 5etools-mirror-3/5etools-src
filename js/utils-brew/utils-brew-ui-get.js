@@ -528,7 +528,7 @@ export class GetBrewUi {
 					return;
 				}
 
-				const lastItem = rdState.list.visibleItems.last();
+				const lastItem = rdState.list.visibleItems.at(-1);
 				if (lastItem) {
 					evt.stopPropagation();
 					evt.preventDefault();

@@ -918,7 +918,7 @@ class SublistManager {
 		const out = [RollerUtil.rollOnArray(array)];
 		for (let i = 0; i < length; ++i) {
 			let next = RollerUtil.rollOnArray(array);
-			while (next === out.last()) {
+			while (next === out.at(-1)) {
 				next = RollerUtil.rollOnArray(array);
 			}
 			out.push(next);
@@ -1092,7 +1092,6 @@ class ListPage {
 	 * @param [opts.hasAudio] True if the entities have pronunciation audio.
 	 * @param [opts.isPreviewable] True if the entities can be previewed in-line as part of the list.
 	 * @param [opts.isLoadDataAfterFilterInit] If the order of data loading and filter-state loading should be flipped.
-	 * @param [opts.isLazyLoadingItems] If list items should be lazily loaded.
 	 * @param [opts.propEntryData]
 	 * @param [opts.listSyntax]
 	 * @param [opts.compSettings]
@@ -1112,7 +1111,6 @@ class ListPage {
 		this._hasAudio = opts.hasAudio;
 		this._isPreviewable = opts.isPreviewable;
 		this._isLoadDataAfterFilterInit = !!opts.isLoadDataAfterFilterInit;
-		this._isLazyLoadingItems = !!opts.isLazyLoadingItems;
 		this._propEntryData = opts.propEntryData;
 		this._listSyntax = opts.listSyntax || new ListUiUtil.ListSyntax({fnGetDataList: () => this._dataList, pFnGetFluff: opts.pFnGetFluff});
 		this._compSettings = opts.compSettings ? opts.compSettings : null;
@@ -1207,7 +1205,7 @@ class ListPage {
 		Hist.setFnLoadSubhash(this.pDoLoadSubHash.bind(this));
 		Hist.setFnHandleUnknownHash(this.pHandleUnknownHash.bind(this));
 
-		if (this._isLazyLoadingItems) this.handleFilterChange({isLazyLoad: true});
+		this.handleFilterChange({isLazyLoad: true});
 
 		this.primaryLists.forEach(list => list.init({
 			// Throttle input changes if the user has an arbitrarily large number of items loaded
@@ -1375,7 +1373,6 @@ class ListPage {
 			const isExcluded = ExcludeUtil.isExcluded(hash, it.__prop, it.source);
 			const listItem = this.getListItem(it, this._ixData, isExcluded, hash);
 			if (!listItem) continue;
-			if (this._isPreviewable) this._doBindPreview(listItem);
 			this._addListItem(listItem);
 		}
 
@@ -1425,6 +1422,20 @@ class ListPage {
 		this._list.addItem(listItem);
 	}
 
+	_getListItemEle ({listItem, isExcluded, html}) {
+		const ele = document.createElement("div");
+
+		ele.className = `ve-lst__row ve-flex-col ${isExcluded ? "ve-lst__row--blocklisted" : ""}`;
+		ele.innerHTML = html;
+
+		ele.addEventListener("click", evt => this._list.doSelect(listItem, evt));
+		ele.addEventListener("contextmenu", evt => this._openContextMenu(evt, this._list, listItem));
+
+		if (this._isPreviewable) this._doBindPreview({listItem, ele});
+
+		return ele;
+	}
+
 	/* -------------------------------------------- */
 
 	_doBindPreviewAllButton (btn) {
@@ -1435,7 +1446,7 @@ class ListPage {
 
 				this.primaryLists.forEach(list => {
 					list.visibleItems.forEach(listItem => {
-						const {btnToggleExpand, dispExpandedOuter, dispExpandedInner} = this._getPreviewEles(listItem);
+						const {btnToggleExpand, dispExpandedOuter, dispExpandedInner} = this._getPreviewEles({ele: listItem.ele});
 
 						if (!isExpand) return this._doPreviewCollapse({dispExpandedOuter, btnToggleExpand, dispExpandedInner});
 
@@ -1447,8 +1458,8 @@ class ListPage {
 	}
 
 	/** Requires a "[+]" button as the first list column, and the item to contain a second hidden display element. */
-	_doBindPreview (listItem) {
-		const {btnToggleExpand, dispExpandedOuter, dispExpandedInner} = this._getPreviewEles(listItem);
+	_doBindPreview ({listItem, ele}) {
+		const {btnToggleExpand, dispExpandedOuter, dispExpandedInner} = this._getPreviewEles({ele});
 
 		dispExpandedOuter.addEventListener("click", evt => {
 			evt.stopPropagation();
@@ -1462,9 +1473,9 @@ class ListPage {
 		});
 	}
 
-	_getPreviewEles (listItem) {
-		const btnToggleExpand = listItem.ele.firstElementChild.firstElementChild;
-		const dispExpandedOuter = listItem.ele.lastElementChild;
+	_getPreviewEles ({ele}) {
+		const btnToggleExpand = ele.firstElementChild.firstElementChild;
+		const dispExpandedOuter = ele.lastElementChild;
 		const dispExpandedInner = dispExpandedOuter.lastElementChild;
 
 		return {
@@ -1788,7 +1799,7 @@ class ListPage {
 			const listsWithVisibleItems = lists.filter(list => list.visibleItems.length);
 			const tgtItem = dir === 1
 				? listsWithVisibleItems[0].visibleItems[0]
-				: listsWithVisibleItems.last().visibleItems.last();
+				: listsWithVisibleItems.at(-1).visibleItems.at(-1);
 			if (tgtItem) {
 				this.setListItemHash(tgtItem.data.hashCurr ?? tgtItem.data.hash);
 			}
@@ -1814,7 +1825,7 @@ class ListPage {
 		for (; ixListOther >= 0 && ixListOther < listsCandidate.length; ixListOther += dir) {
 			if (!listsCandidate[ixListOther]?.visibleItems?.length) continue;
 
-			const tgtItemOtherList = dir === 1 ? listsCandidate[ixListOther].visibleItems[0] : listsCandidate[ixListOther].visibleItems.last();
+			const tgtItemOtherList = dir === 1 ? listsCandidate[ixListOther].visibleItems[0] : listsCandidate[ixListOther].visibleItems.at(-1);
 			if (!tgtItemOtherList) continue;
 
 			this.setListItemHash(tgtItemOtherList.data.hashCurr ?? tgtItemOtherList.data.hash);
@@ -2188,12 +2199,11 @@ class ListPage {
 	/* -------------------------------------------- */
 
 	handleFilterChange ({isLazyLoad = false} = {}) {
-		const f = this._filterBox.getValues();
-		const isFilterValuesUnchanged = this._lastListFilterValues != null && CollectionUtil.deepEquals(this._lastListFilterValues, f);
-		this._lastListFilterValues = f;
+		const filterValues = this._filterBox.getValues();
 
-		if (!isFilterValuesUnchanged) {
-			const listFilter = listItem => this._pageFilter.toDisplay(f, this._dataList[listItem.getId()]);
+		if (!CollectionUtil.deepEquals(this._lastListFilterValues, filterValues)) {
+			this._lastListFilterValues = filterValues;
+			const listFilter = listItem => this._pageFilter.toDisplay(filterValues, this._dataList[listItem.getId()]);
 			for (const primaryList of this.primaryLists) primaryList.filter(listFilter);
 		}
 

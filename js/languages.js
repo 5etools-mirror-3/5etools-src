@@ -76,25 +76,25 @@ class LanguagesPage extends ListPage {
 		});
 	}
 
-	getListItem (it, anI, isExcluded) {
+	getListItem (it, anI, isExcluded, hash) {
 		this._pageFilter.mutateAndAddToFilters(it, isExcluded);
 
-		const eleLi = document.createElement("div");
-		eleLi.className = `ve-lst__row ve-flex-col ${isExcluded ? "ve-lst__row--blocklisted" : ""}`;
-
 		const source = Parser.sourceJsonToAbv(it.source);
-		const hash = UrlUtil.autoEncodeHash(it);
 
-		eleLi.innerHTML = `<a href="#${hash}" class="ve-lst__row-border ve-lst__row-inner">
-			<span class="ve-col-6 ve-bold ve-pl-0 ve-pr-1">${it.name}</span>
-			<span class="ve-col-2 ve-px-1 ve-text-center">${(it.type || "\u2014").uppercaseFirst()}</span>
-			<span class="ve-col-2 ve-px-1 ve-text-center">${(it.script || "\u2014").toTitleCase()}</span>
-			<span class="ve-col-2 ve-text-center ${Parser.sourceJsonToSourceClassname(it.source)} ve-pl-1 ve-pr-0" title="${Parser.sourceJsonToFull(it.source)}">${source}</span>
-		</a>`;
+		const fnGetEle = () => this._getListItemEle({
+			listItem,
+			isExcluded,
+			html: `<a href="#${hash}" class="ve-lst__row-border ve-lst__row-inner">
+				<span class="ve-col-6 ve-bold ve-pl-0 ve-pr-1">${it.name}</span>
+				<span class="ve-col-2 ve-px-1 ve-text-center">${(it.type || "\u2014").uppercaseFirst()}</span>
+				<span class="ve-col-2 ve-px-1 ve-text-center">${(it.script || "\u2014").toTitleCase()}</span>
+				<span class="ve-col-2 ve-text-center ${Parser.sourceJsonToSourceClassname(it.source)} ve-pl-1 ve-pr-0" title="${Parser.sourceJsonToFull(it.source)}">${source}</span>
+			</a>`,
+		});
 
 		const listItem = new ListItem({
 			id: anI,
-			ele: eleLi,
+			fnGetEle,
 			name: it.name,
 			values: {
 				source,
@@ -109,9 +109,6 @@ class LanguagesPage extends ListPage {
 				isExcluded,
 			},
 		});
-
-		eleLi.addEventListener("click", (evt) => this._list.doSelect(listItem, evt));
-		eleLi.addEventListener("contextmenu", (evt) => this._openContextMenu(evt, this._list, listItem));
 
 		return listItem;
 	}
@@ -146,7 +143,7 @@ class LanguagesPage extends ListPage {
 						if (ix === lastStyleIndex) return;
 
 						const font = allFonts[ix];
-						const slugName = Parser.stringToSlug(font.split("/").last().split(".")[0]);
+						const slugName = Parser.stringToSlug(font.split("/").at(-1).split(".")[0]);
 
 						const styleClass = `languages__sample--${slugName}`;
 
@@ -177,7 +174,7 @@ class LanguagesPage extends ListPage {
 
 					const selFont = allFonts.length === 1
 						? null
-						: veT`<select class="ve-form-control font-ui languages__sel-sample ve-input-xs">${allFonts.map((f, i) => `<option value="${i}">${f.split("/").last().split(".")[0]}</option>`).join("")}</select>`
+						: veT`<select class="ve-form-control font-ui languages__sel-sample ve-input-xs">${allFonts.map((f, i) => `<option value="${i}">${f.split("/").at(-1).split(".")[0]}</option>`).join("")}</select>`
 							.vee.onn("change", () => {
 								const ix = Number(selFont.vee.val());
 								renderStyle(ix);
@@ -200,7 +197,7 @@ class LanguagesPage extends ListPage {
 						<hr class="ve-hr-4">
 						<h5 class="ve-mb-2 ve-mt-0">Downloads</h5>
 						<ul class="ve-pl-5 ve-mb-0">
-							${allFonts.map(f => `<li><a href="${f}" target="_blank">${f.split("/").last()}</a></li>`).join("")}
+							${allFonts.map(f => `<li><a href="${f}" target="_blank">${f.split("/").at(-1)}</a></li>`).join("")}
 						</ul>
 					</div>`.vee.appendTo(td);
 				},

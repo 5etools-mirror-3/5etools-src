@@ -42,7 +42,7 @@ class _TestTokenImagesBase {
 
 	_isExistingSourceToken ({filename, src}) {
 		(this._existingSourceTokens ||= {})[src] ||= fs.readdirSync(`${this._PATH_BASE}/${src}`).mergeMap(it => ({[it]: true}));
-		return !!this._existingSourceTokens[src][filename.split("/").last()];
+		return !!this._existingSourceTokens[src][filename.split("/").at(-1)];
 	}
 
 	/**

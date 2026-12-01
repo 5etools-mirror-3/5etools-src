@@ -22,7 +22,7 @@ class PageFilterVehicles extends PageFilterBase {
 		});
 		this._costFilter = FilterCommon.getCostFilter();
 		this._terrainFilter = new Filter({header: "Terrain", items: ["land", "sea", "air"], displayFn: StrUtil.uppercaseFirst});
-		this._speedFilter = new RangeFilter({header: "Speed"});
+		this._speedFilter = FilterCommon.getSpeedFilter();
 		this._acFilter = new RangeFilter({header: "Armor Class"});
 		this._hpFilter = new RangeFilter({header: "Hit Points"});
 		this._hpFilter = new RangeFilter({header: "Hit Points"});

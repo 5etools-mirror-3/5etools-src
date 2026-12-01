@@ -269,7 +269,7 @@ export class SearchableFilter extends Filter {
 				return;
 			}
 
-			const re = new RegExp(this._compSearch._state.search.qq().escapeRegexp(), "gi");
+			const re = new RegExp(RegExp.escape(this._compSearch._state.search.qq()), "gi");
 
 			rowMetas.forEach(({dispName, eleName}) => {
 				eleName.innerHTML = dispName

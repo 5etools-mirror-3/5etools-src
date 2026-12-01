@@ -10,13 +10,13 @@
 		display: flex;
 		flex-flow: column nowrap;
 		overflow: auto;
-		height: 100vh;
-		width: 100vw;
+		height: 100dvh;
+		width: 100dvw;
 
 		@media screen and (width <= #{vars.$width-screen-md}) {
 			bottom: auto;
 			height: initial;
-			min-height: 100vh;
+			min-height: 100dvh;
 		}
 	}
 
@@ -36,7 +36,7 @@
 
 		&--cancer {
 			@media screen and (width > #{vars.$width-screen-md}) {
-				// min-height: calc(100vh - #{$sz-y-header});
+				// min-height: calc(100dvh - #{$sz-y-header});
 			}
 		}
 
@@ -144,7 +144,7 @@
 		font-size: 0.8em;
 
 		@media screen and (width <= #{vars.$width-screen-md}) {
-			max-height: 40vh;
+			max-height: 40dvh;
 		}
 	}
 
@@ -271,7 +271,7 @@
 			max-height: 80%;
 
 			@media screen and (width <= #{vars.$width-screen-md}) {
-				max-height: 40vh;
+				max-height: 40dvh;
 				height: initial;
 			}
 		}
@@ -322,7 +322,7 @@
 		height: initial;
 		position: sticky;
 		top: 0;
-		max-height: 100vh;
+		max-height: 100dvh;
 	}
 
 	@media screen and (width > #{vars.$width-screen-hg}) {
@@ -330,9 +330,9 @@
 			position: fixed;
 			top: 0;
 			left: 0;
-			max-width: calc((100vw - 1170px) / 2);
+			max-width: calc((100dvw - 1170px) / 2);
 			margin: 0;
-			min-height: 100vh;
+			min-height: 100dvh;
 		}
 
 		.book-contents .contents {
@@ -371,30 +371,30 @@
 	.f-all-wrapper {
 		position: fixed;
 		z-index: vars.$z-book-find;
-		right: calc((50vw - (1170px / 2)) + 1.5em);
+		right: calc((50dvw - (1170px / 2)) + 1.5em);
 		bottom: 10px;
-		left: calc(((100vw - (1170px * (4 / 6))) / 2) + 1.5em);
+		left: calc(((100dvw - (1170px * (4 / 6))) / 2) + 1.5em);
 		padding: 0 20px;
 	}
 
 	@media screen and (width <= #{vars.$width-screen-lg}) {
 		.f-all-wrapper {
-			right: calc((50vw - (970px / 2)) + 1.5em);
-			left: calc(((100vw - (970px * (4 / 6))) / 2) + 1.5em);
+			right: calc((50dvw - (970px / 2)) + 1.5em);
+			left: calc(((100dvw - (970px * (4 / 6))) / 2) + 1.5em);
 		}
 	}
 
 	@media screen and (width <= #{vars.$width-screen-md}) {
 		.f-all-wrapper {
-			right: calc(((100vw - 750px) / 2) + 1.5em);
-			left: calc(((100vw - 750px) / 2) + 1.5em);
+			right: calc(((100dvw - 750px) / 2) + 1.5em);
+			left: calc(((100dvw - 750px) / 2) + 1.5em);
 		}
 	}
 
 	@media screen and (width <= #{vars.$width-screen-sm}) {
 		.f-all-wrapper {
-			right: calc(((100vw - 750px) / 2) + 1.5em);
-			left: calc(((100vw - 750px) / 2) + 1.5em);
+			right: calc(((100dvw - 750px) / 2) + 1.5em);
+			left: calc(((100dvw - 750px) / 2) + 1.5em);
 		}
 	}
 
@@ -446,8 +446,8 @@
 		position: fixed;
 		z-index: vars.$z-bookmode;
 		inset: 0;
-		width: 100vw;
-		height: 100vh;
+		width: 100dvw;
+		height: 100dvh;
 		background: #fff;
 
 		&__ {
@@ -1246,7 +1246,7 @@
 			right: unset;
 			bottom: unset;
 			left: unset;
-			width: calc(100vw - 20px);
+			width: calc(100dvw - 20px);
 
 			&__ {
 				&no-breaks {

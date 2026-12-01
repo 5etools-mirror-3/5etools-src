@@ -3,13 +3,13 @@ import "../js/utils.js";
 import * as ut from "../node/util.js";
 import {BLOCKLIST_SOURCES_PAGES} from "./util-test.js";
 
-function getErrorMonotonicallyIncreasing ({walker, filename, json, source}) {
+function getErrorMonotonicallyIncreasing ({walker, filename, data}) {
 	const stack = [];
 	let pagePrev = -1;
 	const errorsFile = [];
 
 	walker.walk(
-		json,
+		data,
 		{
 			object: (obj) => {
 				if (obj.page == null || typeof obj.page !== "number") return;
@@ -31,12 +31,12 @@ function getErrorMonotonicallyIncreasing ({walker, filename, json, source}) {
 }
 
 // TODO(Future) could e.g. objects; count pages; if ratio below threshold then error
-function getErrorNoPages ({walker, filename, json, source}) {
+function getErrorNoPages ({walker, filename, data, source}) {
 	if (BLOCKLIST_SOURCES_PAGES.has(source)) return null;
 
 	let hasPage = false;
 	walker.walk(
-		json,
+		data,
 		{
 			object: (obj) => {
 				if (obj.page != null && (typeof obj.page !== "number" || obj.page !== 0)) return hasPage = true;
@@ -61,15 +61,18 @@ async function main () {
 	].flatMap(({filename, prop, dir}) => ut.readJson(`./data/${filename}`)[prop]
 		.map(({id, source}) => ({
 			filename: `./data/${dir}/${dir}-${id.toLowerCase()}.json`,
+			propData: `${prop}Data`,
+			id,
 			source,
 		})))
-		.forEach(({filename, source}) => {
+		.forEach(({filename, propData, id, source}) => {
 			const json = ut.readJson(filename);
+			const data = json[propData]?.find(it => it.id === id)?.data;
 
-			const errorMonotonicallyIncreasing = getErrorMonotonicallyIncreasing({walker, filename, json, source});
+			const errorMonotonicallyIncreasing = getErrorMonotonicallyIncreasing({walker, filename, data});
 			if (errorMonotonicallyIncreasing) errors.push(errorMonotonicallyIncreasing);
 
-			const errorNoPages = getErrorNoPages({walker, filename, json, source});
+			const errorNoPages = getErrorNoPages({walker, filename, data, source});
 			if (errorNoPages) errors.push(errorNoPages);
 		});
 

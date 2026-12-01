@@ -4891,6 +4891,21 @@
 					]
 				}
 			],
+			"damageVulnerable": [
+				"acid",
+				"bludgeoning",
+				"cold",
+				"fire",
+				"force",
+				"lightning",
+				"necrotic",
+				"piercing",
+				"poison",
+				"psychic",
+				"radiant",
+				"slashing",
+				"thunder"
+			],
 			"conditionInflict": [
 				"blinded",
 				"stunned",
@@ -11583,6 +11598,10 @@
 				"radiant",
 				"thunder"
 			],
+			"conditionImmune": [
+				"charmed",
+				"frightened"
+			],
 			"savingThrow": [
 				"charisma"
 			],
@@ -14338,6 +14357,10 @@
 						"When you cast this spell using a spell slot of 4th level or higher, the duration increases by 1 hour for each slot level above 3rd."
 					]
 				}
+			],
+			"conditionImmune": [
+				"charmed",
+				"frightened"
 			],
 			"savingThrow": [
 				"charisma"
@@ -18027,6 +18050,10 @@
 			"entries": [
 				"Until the spell ends, one willing creature you touch is protected against certain types of creatures: aberrations, celestials, elementals, fey, fiends, and undead.",
 				"The protection grants several benefits. Creatures of those types have disadvantage on attack rolls against the target. The target also can't be {@condition charmed}, {@condition frightened}, or possessed by them. If the target is already {@condition charmed}, {@condition frightened}, or possessed by such a creature, the target has advantage on any new saving throw against the relevant effect."
+			],
+			"conditionImmune": [
+				"charmed",
+				"frightened"
 			],
 			"affectsCreatureType": [
 				"aberration",
@@ -23404,6 +23431,21 @@
 				"An invisible wall of force springs into existence at a point you choose within range. The wall appears in any orientation you choose, as a horizontal or vertical barrier or at an angle. It can be free floating or resting on a solid surface. You can form it into a hemispherical dome or a sphere with a radius of up to 10 feet, or you can shape a flat surface made up of ten 10-foot-by-10-foot panels. Each panel must be contiguous with another panel. In any form, the wall is 1/4 inch thick. It lasts for the duration. If the wall cuts through a creature's space when it appears, the creature is pushed to one side of the wall (your choice which side).",
 				"Nothing can physically pass through the wall. It is immune to all damage and can't be dispelled by {@spell dispel magic}. A {@spell disintegrate} spell destroys the wall instantly, however. The wall also extends into the Ethereal Plane, blocking ethereal travel through the wall."
 			],
+			"damageImmune": [
+				"acid",
+				"bludgeoning",
+				"cold",
+				"fire",
+				"force",
+				"lightning",
+				"necrotic",
+				"piercing",
+				"poison",
+				"psychic",
+				"radiant",
+				"slashing",
+				"thunder"
+			],
 			"areaTags": [
 				"W"
 			]
@@ -23464,6 +23506,9 @@
 						"When you cast this spell using a spell slot of 7th level or higher, the damage the wall deals when it appears increases by {@scaledamage 10d6|6-9|2d6}, and the damage from passing through the sheet of frigid air increases by {@scaledamage 5d6|6-9|1d6}, for each slot level above 6th."
 					]
 				}
+			],
+			"damageVulnerable": [
+				"fire"
 			],
 			"damageInflict": [
 				"cold"
@@ -23657,6 +23702,21 @@
 			"entries": [
 				"This spell wards a willing creature you touch and creates a mystic connection between you and the target until the spell ends. While the target is within 60 feet of you, it gains a +1 bonus to AC and saving throws, and it has resistance to all damage. Also, each time it takes damage, you take the same amount of damage.",
 				"The spell ends if you drop to 0 hit points or if you and the target become separated by more than 60 feet. It also ends if the spell is cast again on either of the connected creatures. You can also dismiss the spell as an action."
+			],
+			"damageResist": [
+				"acid",
+				"bludgeoning",
+				"cold",
+				"fire",
+				"force",
+				"lightning",
+				"necrotic",
+				"piercing",
+				"poison",
+				"psychic",
+				"radiant",
+				"slashing",
+				"thunder"
 			],
 			"miscTags": [
 				"MAC",

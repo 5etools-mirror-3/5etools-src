@@ -1,7 +1,7 @@
 import {ConversionStateTextBase} from "./converterutils-models.js";
 import {ConverterBase} from "./converter-base.js";
 import {ConverterUtils} from "./converterutils-utils.js";
-import {DiceConvert, SkillTag, TagCondition} from "./converterutils-tags.js";
+import {DiceConvert, TagCondition} from "./converterutils-tags.js";
 import {ConverterUtilsMarkdown} from "./converterutils-markdown.js";
 import {
 	AcConvert,
@@ -31,7 +31,7 @@ import {
 	TagImmResVulnConditional,
 	TraitActionTag,
 } from "./converterutils-creature.js";
-import {CoreRuleTag, HazardTag, SpellTag} from "./converterutils-entries.js";
+import {CoreRuleTag, TagJsons} from "./converterutils-entries.js";
 import {PropOrder} from "../utils-proporder.js";
 import {ConverterStringBlocklist} from "./converterutils-utils-blocklist.js";
 import {AlignmentUtil} from "./converterutils-utils-alignment.js";
@@ -582,7 +582,7 @@ export class ConverterCreature extends ConverterBase {
 					if (
 						ConverterUtils.getContinuationLineType(curTrait.entries, meta.curLine).isContinuation
 					) {
-						curTrait.entries.last(`${curTrait.entries.last().trim()} ${meta.curLine.trim()}`);
+						curTrait.entries.setLast(`${curTrait.entries.at(-1).trim()} ${meta.curLine.trim()}`);
 					} else {
 						curTrait.entries.push(meta.curLine.trim());
 					}
@@ -1142,8 +1142,8 @@ export class ConverterCreature extends ConverterBase {
 
 			if (
 				!(
-					typeof cpyCur?.entries?.last() === "string"
-					&& cpyCur?.entries?.last().trim().endsWith(":")
+					typeof cpyCur?.entries?.at(-1) === "string"
+					&& cpyCur?.entries?.at(-1).trim().endsWith(":")
 				)
 			) continue;
 
@@ -1186,9 +1186,9 @@ export class ConverterCreature extends ConverterBase {
 			const cur = stats[prop][i];
 
 			if (
-				typeof cur?.entries?.last() === "string"
-				&& cur?.entries?.last().trim().endsWith(":")
-				&& cur?.entries?.last().trim().includes("following breath weapon")
+				typeof cur?.entries?.at(-1) === "string"
+				&& cur?.entries?.at(-1).trim().endsWith(":")
+				&& cur?.entries?.at(-1).trim().includes("following breath weapon")
 			) {
 				let lst = null;
 
@@ -1259,11 +1259,11 @@ export class ConverterCreature extends ConverterBase {
 		for (let i = 0; i < stats[prop].length; ++i) {
 			const cur = stats[prop][i];
 
-			if (typeof cur?.entries?.last() !== "string" || !cur?.entries?.last().trim().endsWith(":")) continue;
+			if (typeof cur?.entries?.at(-1) !== "string" || !cur?.entries?.at(-1).trim().endsWith(":")) continue;
 
 			const ptrList = {_: null};
 
-			const isMultiple = /one of the following/i.test(cur.entries.last());
+			const isMultiple = /one of the following/i.test(cur.entries.at(-1));
 
 			if (
 				this._doMergeHangingLists_generic({
@@ -1273,7 +1273,7 @@ export class ConverterCreature extends ConverterBase {
 					cur,
 					ptrList,
 					isMultiple,
-					fnIsMatchCurEntry: cur => /\b(?:following( effects)?|their effects follow|subjected to the [^.!?]+ effect).*:/.test(cur.entries.last().trim()),
+					fnIsMatchCurEntry: cur => /\b(?:following( effects)?|their effects follow|subjected to the [^.!?]+ effect).*:/.test(cur.entries.at(-1).trim()),
 					fnIsMatchNxtStr: ({entryNxt, entryNxtStr}) => {
 						if (/\b(?:the target|all targeted)\b/i.test(entryNxtStr) && !entryNxt.name?.includes("(")) return true;
 						if (entryNxt.name && / Only\)$/.test(entryNxt.name)) return true;
@@ -1290,7 +1290,7 @@ export class ConverterCreature extends ConverterBase {
 					cur,
 					ptrList,
 					isMultiple,
-					fnIsMatchCurEntry: cur => /\bfollowing effects of that Elemental's choice\b/.test(cur.entries.last().trim()),
+					fnIsMatchCurEntry: cur => /\bfollowing effects of that Elemental's choice\b/.test(cur.entries.at(-1).trim()),
 					fnIsMatchNxtStr: ({entryNxt, entryNxtStr}) => /\b[Tt]he Elemental\b/i.test(entryNxtStr),
 				})
 			) continue;
@@ -1319,7 +1319,7 @@ export class ConverterCreature extends ConverterBase {
 					cur,
 					ptrList,
 					isMultiple,
-					fnIsMatchCurEntry: cur => /\bhas these weaknesses:/.test(cur.entries.last().trim()),
+					fnIsMatchCurEntry: cur => /\bhas these weaknesses:/.test(cur.entries.at(-1).trim()),
 					// Assume that this is the last trait, and that everything following should be part of the list
 					fnIsMatchNxtStr: ({entryNxt, entryNxtStr}) => true,
 				})
@@ -1333,7 +1333,7 @@ export class ConverterCreature extends ConverterBase {
 					cur,
 					ptrList,
 					isMultiple,
-					fnIsMatchCurEntry: cur => /\ba different effect, as detailed below[^:.!?]*:$/.test(cur.entries.last().trim()),
+					fnIsMatchCurEntry: cur => /\ba different effect, as detailed below[^:.!?]*:$/.test(cur.entries.at(-1).trim()),
 					fnIsMatchNxtStr: ({entryNxt, entryNxtStr}) => entryNxt.name && /^(First|Second|Third|Fourth|Fifth|Sixth|Seventh|Eighth|Ninth)\b/i.test(entryNxt.name),
 				})
 			) continue;
@@ -1811,10 +1811,6 @@ export class ConverterCreature extends ConverterBase {
 			});
 		this._doFilterAddSpellcasting(stats, "trait", isMarkdown, options);
 		this._doFilterAddSpellcasting(stats, "action", isMarkdown, options);
-		const {subEntryNameBlocklist} = this._doStatblockPostProcess_getSubEntryNameInfo({stats});
-		SpellTag.tryRunPropsStrictCapsWords(stats, ConverterCreature._PROPS_ENTRIES, {styleHint: options.styleHint, blocklistNames: subEntryNameBlocklist});
-		SpellTag.tryRunProps(stats, ConverterCreature._PROPS_ENTRIES, {styleHint: options.styleHint, blocklistNames: subEntryNameBlocklist});
-		SpellcastingTraitHiddenConvert.mutStatblock({stats, props: Renderer.monster.CHILD_PROPS, styleHint: options.styleHint});
 		AcConvert.tryPostProcessAc({
 			mon: stats,
 			cbMan: (ac) => options.cbWarning(`${stats.name ? `(${stats.name}) ` : ""}AC "${ac}" requires manual conversion`),
@@ -1824,6 +1820,11 @@ export class ConverterCreature extends ConverterBase {
 		TagCreatureSubEntryInto.tryRun(stats, (atk) => options.cbWarning(`${stats.name ? `(${stats.name}) ` : ""}Manual attack tagging required for "${atk}"`));
 		TagHit.tryTagHits(stats);
 		TagDc.tryTagDcs(stats);
+
+		const {subEntryNameBlocklist} = this._doStatblockPostProcess_getSubEntryNameInfo({stats});
+		this._doStatblockPostProcess_tagEntries(stats, {styleHint: options.styleHint, blocklistNames: subEntryNameBlocklist});
+		SpellcastingTraitHiddenConvert.mutStatblock({stats, props: Renderer.monster.CHILD_PROPS, styleHint: options.styleHint});
+
 		TagCondition.tryTagConditions(stats, {isTagInflicted: true, styleHint: options.styleHint, blocklistNames: subEntryNameBlocklist});
 		TagCondition.tryTagConditionsSpells(
 			stats,
@@ -1850,15 +1851,12 @@ export class ConverterCreature extends ConverterBase {
 		CreatureSavingThrowTagger.tryRun(stats);
 		CreatureSavingThrowTagger.tryRunSpells(stats);
 		CreatureSavingThrowTagger.tryRunRegionalsLairs(stats);
-		SkillTag.tryRunPropsStrictCapsWords(stats, Renderer.monster.CHILD_PROPS_EXTENDED, {styleHint: options.styleHint});
 		MiscTag.tryRun(stats);
 		DetectNamedCreature.tryRun(stats);
 		TagImmResVulnConditional.tryRun(stats);
 		DragonAgeTag.tryRun(stats);
 		FamiliarTag.tryRun(stats);
 		if (!stats.gear) AttachedItemTag.tryRun(stats, {styleHint: options.styleHint});
-		HazardTag.tryRunPropsStrictCapsWords(stats, Renderer.monster.CHILD_PROPS_EXTENDED, {styleHint: options.styleHint});
-		CoreRuleTag.tryRunProps(stats, Renderer.monster.CHILD_PROPS_EXTENDED, {styleHint: options.styleHint});
 		this._doStatblockPostProcess_doCleanup(stats, options);
 		this._doStatblockPostProcess_doVerify(stats, options);
 	}
@@ -1888,11 +1886,34 @@ export class ConverterCreature extends ConverterBase {
 		if (spellcasting.length) stats.spellcasting = [...stats.spellcasting || [], ...spellcasting];
 	}
 
+	static _doStatblockPostProcess_tagEntries (stats, {styleHint, blocklistNames}) {
+		const optsBase = {styleHint, blocklistNames, blocklistClazzTaggers: new Set([TagCondition])};
+
+		// "sub-entries"
+		const optsEntries = {...optsBase, keySet: new Set(["entries", "headerEntries", "footerEntries"])};
+		Renderer.monster.CHILD_PROPS_EXTENDED
+			.forEach(prop => {
+				(stats[prop] || [])
+					.forEach(ent => {
+						TagJsons.mutTagObjectStrictCapsWords(ent, optsEntries);
+						TagJsons.mutTagObject(ent, optsEntries);
+					});
+			});
+
+		// "root" entries
+		const optsEntry = {...optsBase, keySet: new Set(["legendaryHeader", "mythicHeader"])};
+		TagJsons.mutTagObjectStrictCapsWords(stats, optsEntry);
+		TagJsons.mutTagObject(stats, optsEntry);
+
+		// other/misc
+		if (stats.spellcasting) stats.spellcasting = CoreRuleTag.tryRun(stats.spellcasting, {styleHint});
+	}
+
 	static _doStatblockPostProcess_getSubEntryNameInfo ({stats}) {
 		const subEntryNames = ConverterCreature._PROPS_ENTRIES
-			.filter(prop => stats[prop]?.length)
-			.flatMap(prop => stats[prop].filter(entSub => entSub.name).flatMap(entSub => entSub.name));
-		return {subEntryNames, subEntryNameBlocklist: new ConverterStringBlocklist({blocklist: subEntryNames})};
+			.flatMap(prop => (stats[prop] || []).map(entSub => entSub.name))
+			.filter(Boolean);
+		return {subEntryNameBlocklist: new ConverterStringBlocklist({blocklist: subEntryNames})};
 	}
 
 	static _doStatblockPostProcess_doCleanup (stats, options) {
@@ -2148,13 +2169,13 @@ export class ConverterCreature extends ConverterBase {
 		// check if the last word is a creature type
 		let parts = curType.split(/(\W+)/g);
 		parts = parts.filter(Boolean);
-		if (!validTypes.has(parts.last())) return;
+		if (!validTypes.has(parts.at(-1))) return;
 
 		const note = parts.slice(0, -1);
 		if (stats.type.type) {
-			stats.type.type = parts.last();
+			stats.type.type = parts.at(-1);
 		} else {
-			stats.type = parts.last();
+			stats.type = parts.at(-1);
 		}
 		stats.sizeNote = note.join("").trim();
 	}
@@ -2430,7 +2451,7 @@ export class ConverterCreature extends ConverterBase {
 
 		line = line
 			.replace(/(?<=\()(?<amount>[0-9,]+)\s*XP(?=\))/i, (...m) => {
-				const amountRaw = m.last().amount.replace(/,/, "");
+				const amountRaw = m.at(-1).amount.replace(/,/, "");
 				if (isNaN(amountRaw)) return m[0];
 
 				xp = Number(amountRaw);
@@ -2492,10 +2513,10 @@ export class ConverterCreature extends ConverterBase {
 			|| /^None$/.test(line)
 		) return;
 
-		const reTags = new RegExp(`\\b(?<tag>${Object.keys(this._BREW_CR_LINE_TAGS).map(it => it.escapeRegexp()).join("|")})\\b`, "gi");
+		const reTags = new RegExp(`\\b(?<tag>${Object.keys(this._BREW_CR_LINE_TAGS).map(RegExp.escape).join("|")})\\b`, "gi");
 		line = line
 			.replace(reTags, (...m) => {
-				meta.addAdditionalTypeTag(this._BREW_CR_LINE_TAGS[m.last().tag.toLowerCase()]);
+				meta.addAdditionalTypeTag(this._BREW_CR_LINE_TAGS[m.at(-1).tag.toLowerCase()]);
 				return "";
 			})
 			.trim();

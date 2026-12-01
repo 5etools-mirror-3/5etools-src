@@ -33,16 +33,18 @@ export class ConverterTaggerInitializable extends ConverterTaggerBase {
 		throw new Error("Unimplemented!");
 	}
 
-	/* ----- */
+	/* -------------------------------------------- */
 
-	static tryRunProps (ent, props, ...rest) {
-		props
-			.filter(prop => ent[prop])
-			.forEach(prop => ent[prop] = ent[prop].map(subEnt => this.tryRun(subEnt, ...rest)));
+	static tryRunPreStrictCapsWords (ent, ...rest) {
+		if (!this._IS_INIT) throw new Error("Not initialized!");
+		return this._tryRunPreStrictCapsWords(ent, ...rest);
+	}
+
+	static _tryRunPreStrictCapsWords (ent, ...rest) {
 		return ent;
 	}
 
-	/* -------------------------------------------- */
+	/* ----- */
 
 	static tryRunStrictCapsWords (...args) {
 		if (!this._IS_INIT) throw new Error("Not initialized!");

@@ -20,7 +20,7 @@ export class DamageInflictTagger extends DamageTagger {
 				str.replace(/(?:{@damage [^}]+}|\d+) (\w+)((?:, \w+)*)(,? or \w+)? damage/ig, (...m) => {
 					if (m[1]) this._addDamageTypeToSet(tags, m[1], options);
 					if (m[2]) m[2].split(",").map(it => it.trim()).filter(Boolean).forEach(str => this._addDamageTypeToSet(tags, str, options));
-					if (m[3]) this._addDamageTypeToSet(tags, m[3].split(" ").last(), options);
+					if (m[3]) this._addDamageTypeToSet(tags, m[3].split(" ").at(-1), options);
 				});
 			},
 		});
@@ -41,10 +41,10 @@ class DamageResVulnImmuneTagger extends DamageTagger {
 		MiscUtil.getWalker({isNoModification: true, keyBlocklist: MiscUtil.GENERIC_WALKER_ENTRIES_KEY_BLOCKLIST}).walk([sp.entries, sp.entriesHigherLevel], {
 			string: str => {
 				Renderer.stripTags(str).replace(this._RE, (...m) => {
-					const {ptBase, ptList, ptConj} = m.last();
+					const {ptBase, ptList, ptConj} = m.at(-1);
 					if (ptBase) this._addDamageTypeToSet(tags, ptBase, options);
 					if (ptList) ptList.split(",").map(it => it.trim()).filter(Boolean).forEach(str => this._addDamageTypeToSet(tags, str, options));
-					if (ptConj) this._addDamageTypeToSet(tags, ptConj.split(" ").last(), options);
+					if (ptConj) this._addDamageTypeToSet(tags, ptConj.split(" ").at(-1), options);
 				});
 			},
 		});
@@ -514,4 +514,4 @@ export class AffectedCreatureTypeTagger {
 		return "";
 	}
 }
-AffectedCreatureTypeTagger._RE_TYPES = new RegExp(`\\b(${Parser.MON_TYPES_STANDARD.flatMap(it => [it, Parser.monTypeToPlural(it)]).map(it => it.escapeRegexp()).join("|")})\\b`, "gi");
+AffectedCreatureTypeTagger._RE_TYPES = new RegExp(`\\b(${Parser.MON_TYPES_STANDARD.flatMap(it => [it, Parser.monTypeToPlural(it)]).map(RegExp.escape).join("|")})\\b`, "gi");

@@ -27,12 +27,18 @@ class PageFilterRaces extends PageFilterBase {
 	}
 
 	static getSizeDisplayInfo (size) {
-		size ||= [Parser.SZ_VARIES];
-
 		return {
-			sizeText: size.map(sz => Parser.sizeAbvToFull(sz)).joinConjunct(", ", " or "),
-			sizeShortText: size.map(sz => Parser.sizeAbvToShort(sz)).join("/"),
+			sizeText: this.getSizeText(size),
+			sizeShortText: this.getSizeShortText(size),
 		};
+	}
+
+	static getSizeText (size) {
+		return (size || [Parser.SZ_VARIES]).map(sz => Parser.sizeAbvToFull(sz)).joinConjunct(", ", " or ");
+	}
+
+	static getSizeShortText (size) {
+		return (size || [Parser.SZ_VARIES]).map(sz => Parser.sizeAbvToShort(sz)).join("/");
 	}
 	// endregion
 

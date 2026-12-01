@@ -594,7 +594,7 @@ class UiUtil {
 			if (!UiUtil._MODAL_STACK.length) return;
 			if (EventUtil.isInInput(evt)) return;
 
-			const outerModalMeta = UiUtil._MODAL_STACK.last();
+			const outerModalMeta = UiUtil._MODAL_STACK.at(-1);
 			if (!outerModalMeta) return;
 			evt.stopPropagation();
 			if (!outerModalMeta.isPermanent) return outerModalMeta.pHandleCloseClick(false);
@@ -1791,7 +1791,7 @@ class SearchUiUtil {
 		if (options.additionalIndices) {
 			await Promise.all(options.additionalIndices.map(async add => {
 				additionalData[add] = Omnidexer.decompressIndex(await DataUtil.loadJSON(`${Renderer.get().baseUrl}search/index-${add}.json`));
-				const maxId = additionalData[add].last().id;
+				const maxId = additionalData[add].at(-1).id;
 
 				const prereleaseIndex = await PrereleaseUtil.pGetAdditionalSearchIndices(maxId, add);
 				if (prereleaseIndex.length) additionalData[add] = additionalData[add].concat(prereleaseIndex);
@@ -1805,7 +1805,7 @@ class SearchUiUtil {
 		if (options.alternateIndices) {
 			await Promise.all(options.alternateIndices.map(async alt => {
 				alternateData[alt] = Omnidexer.decompressIndex(await DataUtil.loadJSON(`${Renderer.get().baseUrl}search/index-alt-${alt}.json`));
-				const maxId = alternateData[alt].last().id;
+				const maxId = alternateData[alt].at(-1).id;
 
 				const prereleaseIndex = await BrewUtil2.pGetAlternateSearchIndices(maxId, alt);
 				if (prereleaseIndex.length) alternateData[alt] = alternateData[alt].concat(prereleaseIndex);
@@ -4804,7 +4804,7 @@ function MixinComponentHistory (Cls) {
 
 				const curState = this._histStackUndo.pop();
 				this._histStackRedo.push(curState);
-				const toApply = MiscUtil.copyFast(this._histStackUndo.last() || this._histInitialState);
+				const toApply = MiscUtil.copyFast(this._histStackUndo.at(-1) || this._histInitialState);
 				this._histAddExcludedProperties(toApply);
 				this._setState(toApply);
 

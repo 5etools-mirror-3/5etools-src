@@ -977,7 +977,7 @@ RendererMarkdown.exporting = class {
 
 		entryMetas
 			.forEach(({entries, pageBreakMode}) => {
-				const lastGroup = groups.last();
+				const lastGroup = groups.at(-1);
 				if (lastGroup?.pageBreakMode === pageBreakMode) {
 					lastGroup.entriesByEntity.push(entries);
 					return;
@@ -2815,15 +2815,15 @@ class MarkdownConverter {
 						const list = {type: "list", items: [lText]};
 						stack.push(list);
 					} else {
-						if (depth === getStackDepth()) stack.last().items.push(lText);
+						if (depth === getStackDepth()) stack.at(-1).items.push(lText);
 						else if (depth > getStackDepth()) {
 							const list = {type: "list", items: [lText]};
-							stack.last().items.push(list);
+							stack.at(-1).items.push(list);
 							stack.push(list);
 						} else if (depth < getStackDepth()) {
 							while (depth < getStackDepth()) stack.pop();
 
-							if (stack.length) stack.last().items.push(lText);
+							if (stack.length) stack.at(-1).items.push(lText);
 							else stack.push({type: "list", items: [lText]});
 						}
 					}
@@ -2948,7 +2948,7 @@ class MarkdownConverter {
 				else {
 					buf.splice(i._--, 1);
 
-					stack.last().entries.push(line);
+					stack.at(-1).entries.push(line);
 					continue;
 				}
 			} else line = line.trim();
@@ -2976,12 +2976,12 @@ class MarkdownConverter {
 				const name = mInline[1];
 				const text = mInline[2];
 				this._coalesceHeaders_addBlock(buf, i, stack, 2, name.replace(/[.?!:]\s*$/, ""));
-				stack.last().entries.push(text);
+				stack.at(-1).entries.push(text);
 			} else {
 				if (!stack.length) continue;
 
 				buf.splice(i._--, 1);
-				stack.last().entries.push(line);
+				stack.at(-1).entries.push(line);
 			}
 		}
 	}
@@ -3013,7 +3013,7 @@ class MarkdownConverter {
 			while (stack.length) stack.pop();
 
 			buf[i._] = this._coalesceHeaders_getRoot(stack, depth);
-			if (depth <= 0) stack.last().name = name;
+			if (depth <= 0) stack.at(-1).name = name;
 			else this._coalesceHeaders_handleTooShallow(stack, targetDepth, name);
 		} else {
 			if (curDepth === targetDepth) {
@@ -3053,21 +3053,21 @@ class MarkdownConverter {
 		if (stack.length) {
 			buf.splice(i._--, 1);
 			const nxtBlock = {type: depth < 0 ? "section" : "entries", name, entries: []};
-			stack.last().entries.push(nxtBlock);
+			stack.at(-1).entries.push(nxtBlock);
 			stack.push(nxtBlock);
 		} else {
 			buf[i._] = this._coalesceHeaders_getRoot(stack, depth);
-			stack.last().name = name;
+			stack.at(-1).name = name;
 		}
 	}
 
 	static _coalesceHeaders_handleTooShallow (stack, targetDepth, name) {
 		while (this._coalesceHeaders_getStackDepth(stack) < targetDepth) {
 			const nxt = {type: "entries", name: "", entries: []};
-			stack.last().entries.push(nxt);
+			stack.at(-1).entries.push(nxt);
 			stack.push(nxt);
 		}
-		stack.last().name = name;
+		stack.at(-1).name = name;
 	}
 
 	static _coalesceHeaders_handleTooDeep (buf, i, stack, depth, targetDepth, name) {

@@ -41,7 +41,7 @@ export class StatGenUiRenderableCollectionPbRules extends RenderableCollectionGe
 		`;
 
 		const hkRules = () => {
-			btnDelete.vee.toggle((parentComp.state.pb_rules[0] === entity || parentComp.state.pb_rules.last() === entity) && parentComp.state.pb_isCustom);
+			btnDelete.vee.toggle((parentComp.state.pb_rules[0] === entity || parentComp.state.pb_rules.at(-1) === entity) && parentComp.state.pb_isCustom);
 		};
 		parentComp._addHookBase("pb_rules", hkRules);
 		parentComp._addHookBase("pb_isCustom", hkRules);
