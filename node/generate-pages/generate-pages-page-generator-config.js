@@ -10,8 +10,8 @@ class _PageGeneratorMaps extends PageGeneratorGeneric {
 	_filename = "page/template-page-maps.hbs";
 	_page = UrlUtil.PG_MAPS;
 
-	_pageTitle = "Maps";
-	_navbarDescription = "Browse maps from adventures and books.";
+	_pageTitle = "Peta";
+	_navbarDescription = "Telusuri peta dari petualangan dan buku.";
 
 	_stylesheets = [
 		"maps",
@@ -28,8 +28,8 @@ class _PageGeneratorDmscreen extends PageGeneratorGeneric {
 	_filename = "page/template-page-dmscreen.hbs";
 	_page = UrlUtil.PG_DM_SCREEN;
 
-	_pageTitle = "DM Screen";
-	_navbarDescription = "Build a personalised DM screen.";
+	_pageTitle = "Layar DM";
+	_navbarDescription = "Buat layar DM sesuai kebutuhanmu.";
 
 	_isFontAwesome = true;
 	_stylesheets = [
@@ -56,8 +56,8 @@ class _PageGeneratorBlocklist extends PageGeneratorGeneric {
 	_filename = "page/template-page-blocklist.hbs";
 	_page = "blocklist.html";
 
-	_pageTitle = "Content Blocklist";
-	_navbarDescription = "Exclude content and export configurations.";
+	_pageTitle = "Daftar Blokir Konten";
+	_navbarDescription = "Blokir konten dan ekspor pengaturannya.";
 
 	_scripts = [
 		"blocklist-ui.js",
@@ -69,8 +69,8 @@ class _PageGeneratorChangelog extends PageGeneratorGeneric {
 	_filename = "page/template-page-changelog.hbs";
 	_page = "changelog.html";
 
-	_pageTitle = "Changelog";
-	_navbarDescription = "See what changed.";
+	_pageTitle = "Riwayat Perubahan";
+	_navbarDescription = "Lihat perubahan terbaru.";
 
 	_stylesheets = [
 		"changelog",
@@ -89,8 +89,8 @@ class _PageGeneratorConverter extends PageGeneratorGeneric {
 	_filename = "page/template-page-converter.hbs";
 	_page = "converter.html";
 
-	_pageTitle = "Text Converter";
-	_navbarDescription = "Input text on left, hit parse, copy JSON from right.";
+	_pageTitle = "Konverter Teks";
+	_navbarDescription = "Masukkan teks di kiri, klik Parse, lalu salin JSON di kanan.";
 
 	_stylesheets = [
 		"converter",
@@ -113,8 +113,8 @@ class _PageGeneratorCrcalculator extends PageGeneratorGeneric {
 	_filename = "page/template-page-crcalculator.hbs";
 	_page = "crcalculator.html";
 
-	_pageTitle = "CR Calculator (5e/2014)";
-	_navbarDescription = "Easily build custom creatures.";
+	_pageTitle = "Kalkulator CR (5e/2014)";
+	_navbarDescription = "Hitung CR untuk makhluk buatanmu.";
 
 	_stylesheets = [
 		"crcalculator",
@@ -128,10 +128,10 @@ class _PageGeneratorCrcalculator extends PageGeneratorGeneric {
 class _PageGeneratorIndex extends PageGeneratorGeneric {
 	_filename = "page/template-page-index.hbs";
 	_page = "index.html";
-	_pageDescription = "A suite of tools for 5th Edition Dungeons & Dragons players and Dungeon Masters.";
+	_pageDescription = "Perangkat untuk pemain dan Dungeon Master Dungeons & Dragons Edisi ke-5.";
 
 	_navbarTitleHtml = `5e<span>tools</span>`;
-	_navbarDescription = "A suite of tools for 5th Edition Dungeons & Dragons players and Dungeon Masters.";
+	_navbarDescription = this._pageDescription;
 	_navbarPageTitleStyleAdditional = "page__title--home";
 
 	_isFontAwesome = true;
@@ -148,8 +148,8 @@ class _PageGeneratorInittrackerplayerview extends PageGeneratorGeneric {
 	_filename = "page/template-page-inittrackerplayerview.hbs";
 	_page = "inittrackerplayerview.html";
 
-	_pageTitle = "Initiative Tracker Player View";
-	_navbarDescription = "Press F to toggle fullscreen. Good luck.";
+	_pageTitle = "Pelacak Inisiatif untuk Pemain";
+	_navbarDescription = "Tekan F untuk masuk atau keluar dari layar penuh. Semoga berhasil!";
 
 	_stylesheets = [
 		"inittrackerplayerview",
@@ -173,8 +173,8 @@ class _PageGeneratorLangdemo extends PageGeneratorGeneric {
 	_filename = "page/template-page-langdemo.hbs";
 	_page = "langdemo.html";
 
-	_pageTitle = "RoLang Demo";
-	_navbarDescription = "Edit the input and context, and hit Run";
+	_pageTitle = "Demo RoLang";
+	_navbarDescription = "Ubah masukan dan konteks, lalu klik Run.";
 
 	_stylesheets = [
 		"langdemo",
@@ -199,8 +199,8 @@ class _PageGeneratorLifegen extends PageGeneratorGeneric {
 	_filename = "page/template-page-lifegen.hbs";
 	_page = "lifegen.html";
 
-	_pageTitle = "This Is Your Life";
-	_navbarDescription = "Select options, and hit generate.";
+	_pageTitle = "Kisah Hidup Karakter";
+	_navbarDescription = "Pilih opsi, lalu klik Generate.";
 
 	_stylesheets = [
 		"lifegen",
@@ -219,8 +219,8 @@ class _PageGeneratorLootgen extends PageGeneratorGeneric {
 	_filename = "page/template-page-lootgen.hbs";
 	_page = "lootgen.html";
 
-	_pageTitle = "Loot Generator";
-	_navbarDescription = "Configure the generator, then Roll Loot!";
+	_pageTitle = "Generator Harta";
+	_navbarDescription = "Atur generator, lalu klik Roll Loot!";
 
 	_stylesheets = [
 		"lootgen-bundle",
@@ -242,8 +242,8 @@ class _PageGeneratorMakebrew extends PageGeneratorGeneric {
 	_filename = "page/template-page-makebrew.hbs";
 	_page = "makebrew.html";
 
-	_pageTitle = "Homebrew Builder";
-	_navbarDescription = "Input values on left, view the results on the right.";
+	_pageTitle = "Pembuat Homebrew";
+	_navbarDescription = "Isi nilai di kiri dan lihat hasilnya di kanan.";
 
 	_stylesheets = [
 		"makebrew",
@@ -266,8 +266,8 @@ class _PageGeneratorMakecards extends PageGeneratorGeneric {
 	_filename = "page/template-page-makecards.hbs";
 	_page = "makecards.html";
 
-	_pageTitle = "RPG Cards JSON Builder";
-	_navbarDescription = "Build and export card JSON data.";
+	_pageTitle = "Pembuat JSON Kartu RPG";
+	_navbarDescription = "Buat kartu dan ekspor datanya dalam format JSON.";
 
 	_stylesheets = [
 		"makecards",
@@ -301,8 +301,8 @@ class _PageGeneratorPlutonium extends PageGeneratorGeneric {
 	_filename = "page/template-page-plutonium.hbs";
 	_page = "plutonium.html";
 
-	_pageTitle = "Plutonium Features";
-	_navbarDescription = "An overview of the 5etools integration for Foundry VTT.";
+	_pageTitle = "Fitur Plutonium";
+	_navbarDescription = "Kenali integrasi 5etools untuk Foundry VTT.";
 
 	_stylesheets = [
 		"plutonium",
@@ -317,8 +317,8 @@ class _PageGeneratorPrivacyPolicy extends PageGeneratorGeneric {
 	_filename = "page/template-page-privacy-policy.hbs";
 	_page = "privacy-policy.html";
 
-	_pageTitle = "Privacy Policy";
-	_navbarDescription = `Just click "Accept."`;
+	_pageTitle = "Kebijakan Privasi";
+	_navbarDescription = `Baca kebijakan privasi 5etools.`;
 
 	_scripts = [
 		"privacy-policy.js",
@@ -329,8 +329,8 @@ class _PageGeneratorRenderdemo extends PageGeneratorGeneric {
 	_filename = "page/template-page-renderdemo.hbs";
 	_page = "renderdemo.html";
 
-	_pageTitle = "Renderer Demo";
-	_navbarDescription = "Edit the JSON on the left, and see the results on the right.";
+	_pageTitle = "Demo Perender";
+	_navbarDescription = "Ubah JSON di kiri dan lihat hasilnya di kanan.";
 
 	_stylesheets = [
 		"renderdemo",
@@ -354,8 +354,8 @@ class _PageGeneratorSearch extends PageGeneratorGeneric {
 	_filename = "page/template-page-search.hbs";
 	_page = "search.html";
 
-	_pageTitle = "Search";
-	_navbarDescription = "A search engine to add to your browser.";
+	_pageTitle = "Pencarian";
+	_navbarDescription = "Cari konten 5etools atau tambahkan pencarian ini ke perambanmu.";
 
 	_stylesheets = [
 		"search",
@@ -370,8 +370,8 @@ class _PageGeneratorStatgen extends PageGeneratorGeneric {
 	_filename = "page/template-page-statgen.hbs";
 	_page = "statgen.html";
 
-	_pageTitle = "Statgen";
-	_navbarDescription = "Change method on the left, refer to method that appears on the right.";
+	_pageTitle = "Generator Atribut";
+	_navbarDescription = "Pilih metode di kiri dan ikuti petunjuk di kanan.";
 
 	_isFontAwesome = true;
 	_stylesheets = [

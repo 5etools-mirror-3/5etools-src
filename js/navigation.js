@@ -3,15 +3,15 @@
 class NavBar {
 	static _DROP_TIME = 250;
 	static _MIN_MOVE_PX = 3;
-	static _CAT_RULES = "Rules";
-	static _CAT_BOOKS = "Books";
-	static _CAT_PLAYER = "Player";
+	static _CAT_RULES = "Aturan";
+	static _CAT_BOOKS = "Buku";
+	static _CAT_PLAYER = "Pemain";
 	static _CAT_DUNGEON_MASTER = "Dungeon Master";
-	static _CAT_ADVENTURES = "Adventures";
-	static _CAT_REFERENCES = "References";
-	static _CAT_UTILITIES = "Utilities";
-	static _CAT_SETTINGS = "Settings";
-	static _CAT_CACHE = "Preload Data";
+	static _CAT_ADVENTURES = "Petualangan";
+	static _CAT_REFERENCES = "Referensi";
+	static _CAT_UTILITIES = "Alat";
+	static _CAT_SETTINGS = "Pengaturan";
+	static _CAT_CACHE = "Data Luring";
 
 	static _navbar = null;
 
@@ -65,74 +65,74 @@ class NavBar {
 		};
 		document.getElementById("navigation").prepend(btnShowHide);
 
-		this._addElement_li({page: "index.html", aText: "Home"});
+		this._addElement_li({page: "index.html", aText: "Beranda"});
 
 		this._addElement_dropdown({category: NavBar._CAT_RULES});
-		this._addElement_li({keyPath: [NavBar._CAT_RULES], page: "variantrules.html", aText: "Rules Glossary"});
-		this._addElement_li({keyPath: [NavBar._CAT_RULES], page: "tables.html", aText: "Tables"});
+		this._addElement_li({keyPath: [NavBar._CAT_RULES], page: "variantrules.html", aText: "Glosarium Aturan"});
+		this._addElement_li({keyPath: [NavBar._CAT_RULES], page: "tables.html", aText: "Tabel"});
 		this._addElement_divider({keyPath: [NavBar._CAT_RULES]});
 		this._addElement_dropdown({keyPath: [NavBar._CAT_RULES], category: NavBar._CAT_BOOKS, isSide: true, page: "books.html"});
-		this._addElement_li({keyPath: [NavBar._CAT_RULES, NavBar._CAT_BOOKS], page: "books.html", aText: "View All/Homebrew"});
+		this._addElement_li({keyPath: [NavBar._CAT_RULES, NavBar._CAT_BOOKS], page: "books.html", aText: "Lihat Semua/Homebrew"});
 		this._addElement_divider({keyPath: [NavBar._CAT_RULES]});
-		this._addElement_li({keyPath: [NavBar._CAT_RULES], page: "quickreference.html", aText: "Quick Reference (5e/2014)"});
+		this._addElement_li({keyPath: [NavBar._CAT_RULES], page: "quickreference.html", aText: "Referensi Cepat (5e/2014)"});
 
 		this._addElement_dropdown({category: NavBar._CAT_PLAYER});
-		this._addElement_li({keyPath: [NavBar._CAT_PLAYER], page: "classes.html", aText: "Classes"});
-		this._addElement_li({keyPath: [NavBar._CAT_PLAYER], page: "backgrounds.html", aText: "Backgrounds"});
-		this._addElement_li({keyPath: [NavBar._CAT_PLAYER], page: "feats.html", aText: "Feats"});
-		this._addElement_li({keyPath: [NavBar._CAT_PLAYER], page: "races.html", aText: "Species"});
-		this._addElement_li({keyPath: [NavBar._CAT_PLAYER], page: "charcreationoptions.html", aText: "Other Character Creation Options"});
-		this._addElement_li({keyPath: [NavBar._CAT_PLAYER], page: "optionalfeatures.html", aText: "Other Options & Features"});
+		this._addElement_li({keyPath: [NavBar._CAT_PLAYER], page: "classes.html", aText: "Kelas"});
+		this._addElement_li({keyPath: [NavBar._CAT_PLAYER], page: "backgrounds.html", aText: "Latar Belakang"});
+		this._addElement_li({keyPath: [NavBar._CAT_PLAYER], page: "feats.html", aText: "Feat"});
+		this._addElement_li({keyPath: [NavBar._CAT_PLAYER], page: "races.html", aText: "Spesies"});
+		this._addElement_li({keyPath: [NavBar._CAT_PLAYER], page: "charcreationoptions.html", aText: "Opsi Pembuatan Karakter Lainnya"});
+		this._addElement_li({keyPath: [NavBar._CAT_PLAYER], page: "optionalfeatures.html", aText: "Opsi & Fitur Lainnya"});
 		this._addElement_divider({keyPath: [NavBar._CAT_PLAYER]});
-		this._addElement_li({keyPath: [NavBar._CAT_PLAYER], page: "statgen.html", aText: "Stat Generator"});
+		this._addElement_li({keyPath: [NavBar._CAT_PLAYER], page: "statgen.html", aText: "Generator Atribut"});
 		this._addElement_divider({keyPath: [NavBar._CAT_PLAYER]});
-		this._addElement_li({keyPath: [NavBar._CAT_PLAYER], page: "lifegen.html", aText: "This Is Your Life"});
-		this._addElement_li({keyPath: [NavBar._CAT_PLAYER], page: "names.html", aText: "Names"});
+		this._addElement_li({keyPath: [NavBar._CAT_PLAYER], page: "lifegen.html", aText: "Kisah Hidup Karakter"});
+		this._addElement_li({keyPath: [NavBar._CAT_PLAYER], page: "names.html", aText: "Nama"});
 
 		this._addElement_dropdown({category: NavBar._CAT_DUNGEON_MASTER});
-		this._addElement_li({keyPath: [NavBar._CAT_DUNGEON_MASTER], page: "dmscreen.html", aText: "DM Screen"});
+		this._addElement_li({keyPath: [NavBar._CAT_DUNGEON_MASTER], page: "dmscreen.html", aText: "Layar DM"});
 		this._addElement_divider({keyPath: [NavBar._CAT_DUNGEON_MASTER]});
 		this._addElement_dropdown({keyPath: [NavBar._CAT_DUNGEON_MASTER], category: NavBar._CAT_ADVENTURES, isSide: true, page: "adventures.html"});
-		this._addElement_li({keyPath: [NavBar._CAT_DUNGEON_MASTER, NavBar._CAT_ADVENTURES], page: "adventures.html", aText: "View All/Homebrew"});
-		this._addElement_li({keyPath: [NavBar._CAT_DUNGEON_MASTER], page: "cultsboons.html", aText: "Cults & Supernatural Boons"});
-		this._addElement_li({keyPath: [NavBar._CAT_DUNGEON_MASTER], page: "objects.html", aText: "Objects"});
-		this._addElement_li({keyPath: [NavBar._CAT_DUNGEON_MASTER], page: "trapshazards.html", aText: "Traps & Hazards"});
+		this._addElement_li({keyPath: [NavBar._CAT_DUNGEON_MASTER, NavBar._CAT_ADVENTURES], page: "adventures.html", aText: "Lihat Semua/Homebrew"});
+		this._addElement_li({keyPath: [NavBar._CAT_DUNGEON_MASTER], page: "cultsboons.html", aText: "Kultus & Anugerah Gaib"});
+		this._addElement_li({keyPath: [NavBar._CAT_DUNGEON_MASTER], page: "objects.html", aText: "Objek"});
+		this._addElement_li({keyPath: [NavBar._CAT_DUNGEON_MASTER], page: "trapshazards.html", aText: "Jebakan & Bahaya"});
 		this._addElement_divider({keyPath: [NavBar._CAT_DUNGEON_MASTER]});
-		this._addElement_li({keyPath: [NavBar._CAT_DUNGEON_MASTER], page: "crcalculator.html", aText: "CR Calculator (5e/2014)"});
-		this._addElement_li({keyPath: [NavBar._CAT_DUNGEON_MASTER], page: "encountergen.html", aText: "Encounter Generator"});
-		this._addElement_li({keyPath: [NavBar._CAT_DUNGEON_MASTER], page: "lootgen.html", aText: "Loot Generator"});
+		this._addElement_li({keyPath: [NavBar._CAT_DUNGEON_MASTER], page: "crcalculator.html", aText: "Kalkulator CR (5e/2014)"});
+		this._addElement_li({keyPath: [NavBar._CAT_DUNGEON_MASTER], page: "encountergen.html", aText: "Generator Pertemuan"});
+		this._addElement_li({keyPath: [NavBar._CAT_DUNGEON_MASTER], page: "lootgen.html", aText: "Generator Harta"});
 		this._addElement_divider({keyPath: [NavBar._CAT_DUNGEON_MASTER]});
-		this._addElement_li({keyPath: [NavBar._CAT_DUNGEON_MASTER], page: "maps.html", aText: "Maps"});
+		this._addElement_li({keyPath: [NavBar._CAT_DUNGEON_MASTER], page: "maps.html", aText: "Peta"});
 
 		this._addElement_dropdown({category: NavBar._CAT_REFERENCES});
-		this._addElement_li({keyPath: [NavBar._CAT_REFERENCES], page: "actions.html", aText: "Actions"});
-		this._addElement_li({keyPath: [NavBar._CAT_REFERENCES], page: "bastions.html", aText: "Bastions"});
-		this._addElement_li({keyPath: [NavBar._CAT_REFERENCES], page: "bestiary.html", aText: "Bestiary"});
-		this._addElement_li({keyPath: [NavBar._CAT_REFERENCES], page: "conditionsdiseases.html", aText: "Conditions & Diseases"});
-		this._addElement_li({keyPath: [NavBar._CAT_REFERENCES], page: "decks.html", aText: "Decks"});
-		this._addElement_li({keyPath: [NavBar._CAT_REFERENCES], page: "deities.html", aText: "Deities"});
-		this._addElement_li({keyPath: [NavBar._CAT_REFERENCES], page: "items.html", aText: "Items"});
-		this._addElement_li({keyPath: [NavBar._CAT_REFERENCES], page: "languages.html", aText: "Languages"});
-		this._addElement_li({keyPath: [NavBar._CAT_REFERENCES], page: "rewards.html", aText: "Supernatural Gifts & Rewards"});
-		this._addElement_li({keyPath: [NavBar._CAT_REFERENCES], page: "psionics.html", aText: "Psionics"});
-		this._addElement_li({keyPath: [NavBar._CAT_REFERENCES], page: "spells.html", aText: "Spells"});
-		this._addElement_li({keyPath: [NavBar._CAT_REFERENCES], page: "vehicles.html", aText: "Vehicles"});
+		this._addElement_li({keyPath: [NavBar._CAT_REFERENCES], page: "actions.html", aText: "Tindakan"});
+		this._addElement_li({keyPath: [NavBar._CAT_REFERENCES], page: "bastions.html", aText: "Bastion"});
+		this._addElement_li({keyPath: [NavBar._CAT_REFERENCES], page: "bestiary.html", aText: "Daftar Monster"});
+		this._addElement_li({keyPath: [NavBar._CAT_REFERENCES], page: "conditionsdiseases.html", aText: "Kondisi & Penyakit"});
+		this._addElement_li({keyPath: [NavBar._CAT_REFERENCES], page: "decks.html", aText: "Dek Kartu"});
+		this._addElement_li({keyPath: [NavBar._CAT_REFERENCES], page: "deities.html", aText: "Dewa-Dewi"});
+		this._addElement_li({keyPath: [NavBar._CAT_REFERENCES], page: "items.html", aText: "Barang"});
+		this._addElement_li({keyPath: [NavBar._CAT_REFERENCES], page: "languages.html", aText: "Bahasa"});
+		this._addElement_li({keyPath: [NavBar._CAT_REFERENCES], page: "rewards.html", aText: "Karunia Gaib & Hadiah"});
+		this._addElement_li({keyPath: [NavBar._CAT_REFERENCES], page: "psionics.html", aText: "Psionik"});
+		this._addElement_li({keyPath: [NavBar._CAT_REFERENCES], page: "spells.html", aText: "Mantra"});
+		this._addElement_li({keyPath: [NavBar._CAT_REFERENCES], page: "vehicles.html", aText: "Kendaraan"});
 		this._addElement_divider({keyPath: [NavBar._CAT_REFERENCES]});
-		this._addElement_li({keyPath: [NavBar._CAT_REFERENCES], page: "recipes.html", aText: "Recipes"});
-		this._addElement_li({keyPath: [NavBar._CAT_REFERENCES], page: "homecrafts.html", aText: "Home Crafts"});
+		this._addElement_li({keyPath: [NavBar._CAT_REFERENCES], page: "recipes.html", aText: "Resep"});
+		this._addElement_li({keyPath: [NavBar._CAT_REFERENCES], page: "homecrafts.html", aText: "Kerajinan"});
 
 		this._addElement_dropdown({category: NavBar._CAT_UTILITIES});
-		this._addElement_li({keyPath: [NavBar._CAT_UTILITIES], page: "search.html", aText: "Search"});
+		this._addElement_li({keyPath: [NavBar._CAT_UTILITIES], page: "search.html", aText: "Pencarian"});
 		this._addElement_divider({keyPath: [NavBar._CAT_UTILITIES]});
-		this._addElement_li({keyPath: [NavBar._CAT_UTILITIES], page: "blocklist.html", aText: "Content Blocklist"});
-		this._addElement_li({keyPath: [NavBar._CAT_UTILITIES], page: "manageprerelease.html", aText: "Prerelease Content Manager"});
-		this._addElement_li({keyPath: [NavBar._CAT_UTILITIES], page: "managebrew.html", aText: "Homebrew Manager"});
+		this._addElement_li({keyPath: [NavBar._CAT_UTILITIES], page: "blocklist.html", aText: "Daftar Blokir Konten"});
+		this._addElement_li({keyPath: [NavBar._CAT_UTILITIES], page: "manageprerelease.html", aText: "Kelola Konten Prapeluncuran"});
+		this._addElement_li({keyPath: [NavBar._CAT_UTILITIES], page: "managebrew.html", aText: "Kelola Homebrew"});
 		this._addElement_buttonSplit(
 			{
 				keyPath: [NavBar._CAT_UTILITIES],
 				metas: [
 					{
-						html: "Load All Partnered Content",
+						html: "Muat Semua Konten Mitra",
 						click: async evt => {
 							evt.stopPropagation();
 							evt.preventDefault();
@@ -142,7 +142,7 @@ class NavBar {
 					},
 					{
 						html: `<span class="glyphicon glyphicon-link"></span>`,
-						title: `Export Prerelease Content/Homebrew List as URL`,
+						title: `Ekspor Daftar Konten Prapeluncuran dan Homebrew sebagai URL`,
 						click: async evt => {
 							evt.stopPropagation();
 							evt.preventDefault();
@@ -155,27 +155,27 @@ class NavBar {
 			},
 		);
 		this._addElement_divider({keyPath: [NavBar._CAT_UTILITIES]});
-		this._addElement_li({keyPath: [NavBar._CAT_UTILITIES], page: "inittrackerplayerview.html", aText: "Initiative Tracker Player View"});
+		this._addElement_li({keyPath: [NavBar._CAT_UTILITIES], page: "inittrackerplayerview.html", aText: "Pelacak Inisiatif untuk Pemain"});
 		this._addElement_divider({keyPath: [NavBar._CAT_UTILITIES]});
-		this._addElement_li({keyPath: [NavBar._CAT_UTILITIES], page: "renderdemo.html", aText: "Renderer Demo"});
-		this._addElement_li({keyPath: [NavBar._CAT_UTILITIES], page: "makebrew.html", aText: "Homebrew Builder"});
-		this._addElement_li({keyPath: [NavBar._CAT_UTILITIES], page: "makecards.html", aText: "RPG Cards JSON Builder"});
-		this._addElement_li({keyPath: [NavBar._CAT_UTILITIES], page: "converter.html", aText: "Text Converter"});
+		this._addElement_li({keyPath: [NavBar._CAT_UTILITIES], page: "renderdemo.html", aText: "Demo Perender"});
+		this._addElement_li({keyPath: [NavBar._CAT_UTILITIES], page: "makebrew.html", aText: "Pembuat Homebrew"});
+		this._addElement_li({keyPath: [NavBar._CAT_UTILITIES], page: "makecards.html", aText: "Pembuat JSON Kartu RPG"});
+		this._addElement_li({keyPath: [NavBar._CAT_UTILITIES], page: "converter.html", aText: "Konverter Teks"});
 		this._addElement_divider({keyPath: [NavBar._CAT_UTILITIES]});
-		this._addElement_li({keyPath: [NavBar._CAT_UTILITIES], page: "plutonium.html", aText: "Plutonium (Foundry Module) Features"});
+		this._addElement_li({keyPath: [NavBar._CAT_UTILITIES], page: "plutonium.html", aText: "Fitur Plutonium (Modul Foundry)"});
 		this._addElement_divider({keyPath: [NavBar._CAT_UTILITIES]});
-		this._addElement_li({keyPath: [NavBar._CAT_UTILITIES], page: "https://wiki.tercept.net/en/betteR20", aText: "Roll20 Script Help", isExternal: true, isExternalMark: true});
+		this._addElement_li({keyPath: [NavBar._CAT_UTILITIES], page: "https://wiki.tercept.net/en/betteR20", aText: "Bantuan Skrip Roll20", isExternal: true, isExternalMark: true});
 		this._addElement_divider({keyPath: [NavBar._CAT_UTILITIES]});
-		this._addElement_li({keyPath: [NavBar._CAT_UTILITIES], page: "changelog.html", aText: "Changelog"});
-		this._addElement_li({keyPath: [NavBar._CAT_UTILITIES], page: NavBar._getCurrentWikiHelpPage(), aText: "Page Help", isExternal: true, isExternalMark: true});
+		this._addElement_li({keyPath: [NavBar._CAT_UTILITIES], page: "changelog.html", aText: "Riwayat Perubahan"});
+		this._addElement_li({keyPath: [NavBar._CAT_UTILITIES], page: NavBar._getCurrentWikiHelpPage(), aText: "Bantuan Halaman", isExternal: true, isExternalMark: true});
 		this._addElement_divider({keyPath: [NavBar._CAT_UTILITIES]});
-		this._addElement_li({keyPath: [NavBar._CAT_UTILITIES], page: "privacy-policy.html", aText: "Privacy Policy"});
+		this._addElement_li({keyPath: [NavBar._CAT_UTILITIES], page: "privacy-policy.html", aText: "Kebijakan Privasi"});
 
 		this._addElement_dropdown({category: NavBar._CAT_SETTINGS});
 		this._addElement_button(
 			{
 				keyPath: [NavBar._CAT_SETTINGS],
-				html: "Preferences",
+				html: "Preferensi",
 				click: () => {
 					ConfigUi.show();
 					NavBar._closeAllDropdowns();
@@ -186,81 +186,81 @@ class NavBar {
 		this._addElement_button(
 			{
 				keyPath: [NavBar._CAT_SETTINGS],
-				html: "Save State to File",
+				html: "Simpan Data ke Berkas",
 				click: async (evt) => NavBar.InteractionManager._pOnClick_button_saveStateFile(evt),
-				title: "Save any locally-stored data (loaded homebrew, active blocklists, DM Screen configuration,...) to a file.",
+				title: "Simpan data lokal ke berkas, termasuk homebrew yang dimuat, daftar blokir aktif, dan pengaturan Layar DM.",
 			},
 		);
 		this._addElement_button(
 			{
 				keyPath: [NavBar._CAT_SETTINGS],
-				html: "Load State from File",
+				html: "Muat Data dari Berkas",
 				click: async (evt) => NavBar.InteractionManager._pOnClick_button_loadStateFile(evt),
-				title: "Load previously-saved data (loaded homebrew, active blocklists, DM Screen configuration,...) from a file.",
+				title: "Muat kembali data dari berkas, termasuk homebrew, daftar blokir, dan pengaturan Layar DM.",
 			},
 		);
 		this._addElement_divider({keyPath: [NavBar._CAT_SETTINGS]});
 		this._addElement_button(
 			{
 				keyPath: [NavBar._CAT_SETTINGS],
-				html: "Add as App",
+				html: "Pasang sebagai Aplikasi",
 				click: async (evt) => NavBar.InteractionManager._pOnClick_button_addApp(evt),
-				title: "Add the site to your home screen. When used in conjunction with the Preload Offline Data option, this can create a functional offline copy of the site.",
+				title: "Tambahkan situs ke layar utama. Unduh data luring agar situs dapat digunakan tanpa internet.",
 			},
 		);
 		this._addElement_dropdown({keyPath: [NavBar._CAT_SETTINGS], category: NavBar._CAT_CACHE, isSide: true});
-		this._addElement_label({keyPath: [NavBar._CAT_SETTINGS, NavBar._CAT_CACHE], html: `<p>Preload data for offline use.</p><p>Note that visiting a page will automatically preload data for that page.</p><p>Note that data which is already preloaded will not be overwritten, unless it is out of date.</p>`});
+		this._addElement_label({keyPath: [NavBar._CAT_SETTINGS, NavBar._CAT_CACHE], html: `<p>Unduh data agar bisa diakses tanpa internet.</p><p>Saat kamu membuka halaman, datanya otomatis diunduh.</p><p>Data yang sudah diunduh hanya diganti jika ada versi terbaru.</p>`});
 		this._addElement_button(
 			{
 				keyPath: [NavBar._CAT_SETTINGS, NavBar._CAT_CACHE],
-				html: "Preload Adventure Text <small>(50MB+)</small>",
+				html: "Unduh Teks Petualangan <small>(50MB+)</small>",
 				click: (evt) => NavBar.InteractionManager._pOnClick_button_preloadOffline(evt, {route: /data\/adventure/}),
-				title: "Preload adventure text for offline use.",
+				title: "Unduh teks petualangan untuk dibaca tanpa internet.",
 			},
 		);
 		this._addElement_button(
 			{
 				keyPath: [NavBar._CAT_SETTINGS, NavBar._CAT_CACHE],
-				html: "Preload Book Images <small>(1GB+)</small>",
+				html: "Unduh Gambar Buku <small>(1GB+)</small>",
 				click: (evt) => NavBar.InteractionManager._pOnClick_button_preloadOffline(evt, {route: /img\/book/, isRequireImages: true}),
-				title: "Preload book images offline use. Note that book text is preloaded automatically.",
+				title: "Unduh gambar buku untuk dilihat tanpa internet. Teks buku diunduh secara otomatis.",
 			},
 		);
 		this._addElement_button(
 			{
 				keyPath: [NavBar._CAT_SETTINGS, NavBar._CAT_CACHE],
-				html: "Preload Adventure Text and Images <small>(2GB+)</small>",
+				html: "Unduh Teks dan Gambar Petualangan <small>(2GB+)</small>",
 				click: (evt) => NavBar.InteractionManager._pOnClick_button_preloadOffline(evt, {route: /(?:data|img)\/adventure/, isRequireImages: true}),
-				title: "Preload adventure text and images for offline use.",
+				title: "Unduh teks dan gambar petualangan untuk diakses tanpa internet.",
 			},
 		);
 		this._addElement_button(
 			{
 				keyPath: [NavBar._CAT_SETTINGS, NavBar._CAT_CACHE],
-				html: "Preload All Images <small>(4GB+)</small>",
+				html: "Unduh Semua Gambar <small>(4GB+)</small>",
 				click: (evt) => NavBar.InteractionManager._pOnClick_button_preloadOffline(evt, {route: /img/, isRequireImages: true}),
-				title: "Preload all images for offline use.",
+				title: "Unduh semua gambar untuk dilihat tanpa internet.",
 			},
 		);
 		this._addElement_button(
 			{
 				keyPath: [NavBar._CAT_SETTINGS, NavBar._CAT_CACHE],
-				html: "Preload All <small>(5GB+)</small>",
+				html: "Unduh Semua Data <small>(5GB+)</small>",
 				click: (evt) => NavBar.InteractionManager._pOnClick_button_preloadOffline(evt, {route: /./, isRequireImages: true}),
-				title: "Preload everything for offline use.",
+				title: "Unduh semua data untuk diakses tanpa internet.",
 			},
 		);
 		this._addElement_divider({keyPath: [NavBar._CAT_SETTINGS, NavBar._CAT_CACHE]});
 		this._addElement_button(
 			{
 				keyPath: [NavBar._CAT_SETTINGS, NavBar._CAT_CACHE],
-				html: "Reset Preloaded Data",
+				html: "Hapus Data Luring",
 				click: (evt) => NavBar.InteractionManager._pOnClick_button_clearOffline(evt),
-				title: "Remove all preloaded data, and clear away any caches.",
+				title: "Hapus semua data luring dan kosongkan cache.",
 			},
 		);
 
-		this._addElement_li({page: "https://wiki.tercept.net/en/5eTools", aText: "Help", isExternal: true});
+		this._addElement_li({page: "https://wiki.tercept.net/en/5eTools", aText: "Bantuan", isExternal: true});
 	}
 
 	/**
@@ -894,7 +894,7 @@ NavBar.InteractionManager = class {
 			globalThis.styleSwitcher.constructor.syncSetFromStorageDump(dump.syncStyle);
 			location.reload();
 		} catch (e) {
-			JqueryUtil.doToast({type: "danger", content: `Failed to load state! ${VeCt.STR_SEE_CONSOLE}`});
+			JqueryUtil.doToast({type: "danger", content: `Gagal memuat data. Lihat konsol untuk detailnya.`});
 			throw e;
 		}
 	}
@@ -907,7 +907,7 @@ NavBar.InteractionManager = class {
 		//  - https://developer.mozilla.org/en-US/docs/Web/API/BeforeInstallPromptEvent
 		//  - https://developer.mozilla.org/en-US/docs/Web/API/Window/beforeinstallprompt_event
 		if (!NavBar._cachedInstallEvent) {
-			JqueryUtil.doToast({type: "warning", content: `Could not install app! Your browser may not support this feature.`});
+			JqueryUtil.doToast({type: "warning", content: `Aplikasi gagal dipasang. Perambanmu mungkin tidak mendukung fitur ini.`});
 			return;
 		}
 
@@ -922,14 +922,14 @@ NavBar.InteractionManager = class {
 		evt.preventDefault();
 
 		if (globalThis.swCacheRoutes === undefined) {
-			JqueryUtil.doToast(`The loader was not yet available! Reload the page and try again. If this problem persists, your browser may not support preloading.`);
+			JqueryUtil.doToast(`Pengunduh belum tersedia. Muat ulang halaman dan coba lagi. Jika masalah berlanjut, perambanmu mungkin tidak mendukung pengunduhan data luring.`);
 			return;
 		}
 
 		if (isRequireImages && globalThis.DEPLOYED_IMG_ROOT) {
 			JqueryUtil.doToast({
 				type: "danger",
-				content: `The "${evt.currentTarget.innerText.split("(")[0].trim()}" option is not currently supported on this site version. Try again some other time!`,
+				content: `Opsi "${evt.currentTarget.innerText.split("(")[0].trim()}" belum tersedia di versi situs ini. Coba lagi lain kali.`,
 			});
 			return;
 		}
@@ -941,7 +941,7 @@ NavBar.InteractionManager = class {
 		evt.preventDefault();
 
 		if (globalThis.swResetAll === undefined) {
-			JqueryUtil.doToast(`The loader was not yet available! Reload the page and try again. If this problem persists, your browser may not support preloading.`);
+			JqueryUtil.doToast(`Pengunduh belum tersedia. Muat ulang halaman dan coba lagi. Jika masalah berlanjut, perambanmu mungkin tidak mendukung pengunduhan data luring.`);
 			return;
 		}
 

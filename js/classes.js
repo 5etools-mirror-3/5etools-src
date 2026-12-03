@@ -617,7 +617,7 @@ class ClassesPage extends MixinComponentGlobalState(MixinBaseComponent(MixinProx
 			if (target._ !== ixToLoad) {
 				Hist.lastLoadedId = ixToLoad;
 				const cls = this._dataList[ixToLoad];
-				document.title = `${cls ? cls.name : "Classes"} - 5etools`;
+				document.title = `${cls ? cls.name : "Kelas"} - 5etools`;
 				this._updateSelected();
 				target._ = ixToLoad;
 			} else {
@@ -2118,7 +2118,7 @@ class ClassesPage extends MixinComponentGlobalState(MixinBaseComponent(MixinProx
 				if (this._state.isViewActiveScComp) await this._subclassComparisonView.pOpen();
 				else {
 					this._subclassComparisonView.teardown();
-					document.title = `${cls ? cls.name : "Classes"} - 5etools`;
+					document.title = `${cls ? cls.name : "Kelas"} - 5etools`;
 				}
 			} finally {
 				this._unlock("sc-comparison");
@@ -2141,7 +2141,7 @@ class ClassesPage extends MixinComponentGlobalState(MixinBaseComponent(MixinProx
 				if (this._state.isViewActiveBook) await this._classBookView.pOpen();
 				else {
 					this._classBookView.teardown();
-					document.title = `${cls ? cls.name : "Classes"} - 5etools`;
+					document.title = `${cls ? cls.name : "Kelas"} - 5etools`;
 				}
 			} finally {
 				this._unlock("view-book");
@@ -2399,7 +2399,7 @@ ClassesPage._DEFAULT_STATE = {
 
 ClassesPage.SubclassComparisonBookView = class extends BookModeViewBase {
 	_stateKey = "isViewActiveScComp";
-	_pageTitle = "Subclass Comparison";
+	_pageTitle = "Perbandingan Subkelas";
 	_isColumns = false;
 
 	constructor ({classPage, pageFilter, listSubclass}) {
@@ -2668,7 +2668,7 @@ ClassesPage.SubclassComparisonBookView = class extends BookModeViewBase {
 
 ClassesPage.ClassBookView = class extends BookModeViewBase {
 	_stateKey = "isViewActiveBook";
-	_pageTitle = "Book View";
+	_pageTitle = "Tampilan Buku";
 	_isColumns = false;
 
 	constructor ({classPage, pageFilter}) {

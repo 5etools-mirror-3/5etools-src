@@ -3,35 +3,35 @@ export class OmnisearchConsts {
 		propOmnisearch: "isShowBrew",
 		fnAddHookOmnisearch: "addHookBrew",
 		fnDoToggleOmnisearch: "doToggleBrew",
-		title: "Include Homebrew",
+		title: "Sertakan homebrew",
 		text: "Homebrew",
 	};
 	static BTN_META_UA = {
 		propOmnisearch: "isShowUa",
 		fnAddHookOmnisearch: "addHookUa",
 		fnDoToggleOmnisearch: "doToggleUa",
-		title: "Include Unearthed Arcana and other unofficial source results",
-		text: "UA/Etc.",
+		title: "Sertakan Unearthed Arcana dan sumber tidak resmi lainnya",
+		text: "UA/dll.",
 	};
 	static BTN_META_BLOCKLISTED = {
 		propOmnisearch: "isShowBlocklisted",
 		fnAddHookOmnisearch: "addHookBlocklisted",
 		fnDoToggleOmnisearch: "doToggleBlocklisted",
-		title: "Include blocklisted content results",
-		text: "Blocklisted",
+		title: "Sertakan konten yang diblokir",
+		text: "Diblokir",
 	};
 	static BTN_META_LEGACY = {
 		propOmnisearch: "isShowLegacy",
 		fnAddHookOmnisearch: "addHookLegacy",
 		fnDoToggleOmnisearch: "doToggleLegacy",
-		title: "Include legacy content results",
-		text: "Legacy",
+		title: "Sertakan konten dari versi lama",
+		text: "Versi Lama",
 	};
 	static BTN_META_SRD_ONLY = {
 		propOmnisearch: "isSrdOnly",
 		fnAddHookOmnisearch: "addHookSrdOnly",
 		fnDoToggleOmnisearch: "doToggleSrdOnly",
-		title: "Exclude non- Systems Reference Document results",
+		title: "Tampilkan hanya konten dalam Systems Reference Document",
 		text: "SRD",
 	};
 	static BTN_METAS = [
@@ -54,13 +54,13 @@ export const PARTNERED_CONTENT_MODES = [
 ];
 
 export const PARTNERED_CONTENT_MODE_TOOLTIP = {
-	[PARTNERED_CONTENT_MODE_NONE]: "Do Not Include Partnered Content",
-	[PARTNERED_CONTENT_MODE_LOCAL]: "Include Locally-Loaded Partnered Content",
-	[PARTNERED_CONTENT_MODE_ALL]: "Include All Partnered Content",
+	[PARTNERED_CONTENT_MODE_NONE]: "Sembunyikan konten mitra",
+	[PARTNERED_CONTENT_MODE_LOCAL]: "Sertakan konten mitra yang dimuat secara lokal",
+	[PARTNERED_CONTENT_MODE_ALL]: "Sertakan semua konten mitra",
 };
 
 export const PARTNERED_CONTENT_MODE_TEXT = {
-	[PARTNERED_CONTENT_MODE_ALL]: "Partnered (All)",
-	[PARTNERED_CONTENT_MODE_LOCAL]: "Partnered (Local)",
-	[PARTNERED_CONTENT_MODE_NONE]: "Partnered",
+	[PARTNERED_CONTENT_MODE_ALL]: "Mitra (Semua)",
+	[PARTNERED_CONTENT_MODE_LOCAL]: "Mitra (Lokal)",
+	[PARTNERED_CONTENT_MODE_NONE]: "Mitra",
 };

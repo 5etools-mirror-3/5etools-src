@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="id">
 
 <head>
 	<!--5ETOOLS_CMP-->
@@ -11,7 +11,7 @@
 	<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 	<meta name="mobile-web-app-capable" content="yes">
 
-	<title>Classes - 5etools</title>
+	<title>Kelas - 5etools</title>
 
 	<link rel="stylesheet" href="css/bootstrap.css">
 	<link rel="stylesheet" href="css/main.css">
@@ -48,7 +48,7 @@
 	<link rel="mask-icon" href="safari-pinned-tab.svg" color="#006bc4">
 
 	<!-- OpenSearch -->
-	<link rel="search" href="open-search.xml" title="Search 5etools" type="application/opensearchdescription+xml">
+	<link rel="search" href="open-search.xml" title="Cari di 5etools" type="application/opensearchdescription+xml">
 
 	<script type="text/javascript" src="sw-injector.js"></script>
 
@@ -64,14 +64,14 @@
 <div class="cancer__wrp-leaderboard cancer__anchor"><div class="cancer__disp-cancer"></div><div class="cancer__wrp-leaderboard-inner cancer__wrp-interactive"><!--5ETOOLS_AD_LEADERBOARD--></div></div>
 
 <div class="ve-flex-col" data-cancer-id="cancer-header">
-	<header class="ve-mobile-sm__hidden page__header">
+	<header lang="id" class="ve-mobile-sm__hidden page__header">
 		<div class="container ve-flex-v-baseline">
-			<h1 class="page__title ve-no-wrap ve-my-0" id="page__title">Classes</h1>
-			<p class="page__subtitle ve-no-wrap ve-my-0" id="page__subtitle">Search by name on the left, click a name to display on the right.</p>
+			<h1 class="page__title ve-no-wrap ve-my-0" id="page__title">Kelas</h1>
+			<p class="page__subtitle ve-no-wrap ve-my-0" id="page__subtitle">Cari nama di kiri, lalu pilih untuk melihat detailnya di kanan.</p>
 		</div>
 	</header>
 
-	<nav class="container page__nav" id="navigation">
+	<nav lang="id" aria-label="Navigasi utama" class="container page__nav" id="navigation">
 		<ul class="nav nav-pills page__nav-inner" id="navbar"></ul>
 	</nav>
 </div>
@@ -85,15 +85,15 @@
 			<div class="night__shadow-big">
 				<div class="ve-lst__form-top" id="filter-search-group">
 					<div class="ve-w-100 ve-relative">
-						<input type="search" id="lst__search" autocomplete="off" autocapitalize="off" spellcheck="false" class="search ve-form-control ve-lst__search ve-lst__search--no-border-h">
+						<input type="search" id="lst__search" aria-label="Cari kelas" autocomplete="off" autocapitalize="off" spellcheck="false" class="search ve-form-control ve-lst__search ve-lst__search--no-border-h">
 						<div id="lst__search-glass" class="ve-lst__wrp-search-glass ve-no-events ve-flex-vh-center"><span class="glyphicon glyphicon-search"></span></div>
 						<div class="ve-lst__wrp-search-visible ve-no-events ve-flex-vh-center"></div>
 					</div>
 					<button class="ve-btn ve-btn-default ve-px-2" id="reset"><span class="glyphicon glyphicon-refresh"></span></button>
 				</div>
 				<div id="filtertools" class="ve-input-group ve-input-group--bottom ve-flex ve-no-shrink">
-					<button class="ve-col-8 sort ve-btn ve-btn-default ve-btn-xs" data-sort="name">Name</button>
-					<button class="sort ve-btn ve-btn-default ve-btn-xs ve-grow" data-sort="source">Source</button>
+					<button class="ve-col-8 sort ve-btn ve-btn-default ve-btn-xs" data-sort="name">Nama</button>
+					<button class="sort ve-btn ve-btn-default ve-btn-xs ve-grow" data-sort="source">Sumber</button>
 				</div>
 
 				<div class="list list--stats classes cls__list" id="list"></div>
@@ -101,9 +101,9 @@
 
 			<div class="ve-flex-vh-center ve-my-3">
 				<div class="ve-flex-v-center ve-btn-group" id="btngroup-manager">
-					<button type="button" class="ve-btn ve-btn-xs ve-btn-primary" name="manage-content">Manage Content</button>
-					<button type="button" class="ve-btn ve-btn-xs ve-btn-primary" name="manage-prerelease" title="Manage Prerelease Content"><span class="glyphicon glyphicon-wrench"></span></button>
-					<button type="button" class="ve-btn ve-btn-xs ve-btn-info" name="manage-brew" title="Manage Homebrew"><span class="glyphicon glyphicon-glass"></span></button>
+					<button type="button" class="ve-btn ve-btn-xs ve-btn-primary" name="manage-content">Kelola Konten</button>
+					<button type="button" class="ve-btn ve-btn-xs ve-btn-primary" name="manage-prerelease" title="Kelola Konten Prapeluncuran"><span class="glyphicon glyphicon-wrench"></span></button>
+					<button type="button" class="ve-btn ve-btn-xs ve-btn-info" name="manage-brew" title="Kelola Homebrew"><span class="glyphicon glyphicon-glass"></span></button>
 				</div>
 			</div>
 		</div>
@@ -115,11 +115,11 @@
 	<div class="row ve-flex ve-mobile-md__flex-col">
 		<div class="ve-col-3 ve-mobile-md__col-12 ve-px-4">
 			<div class="ve-flex-vh-center ve-text-center wrp-btn-readmode ve-mb-3">
-				<button class="ve-btn ve-btn-default ve-btn-xs no-print ve-mr-1" id="btn-comparemode" title="A pop-up table which can be used to compare subclass features.">Subclass Comparison</button>
-				<button class="ve-btn ve-btn-default ve-btn-xs no-print ve-mr-1" id="btn-readmode" title="A pop-up reading mode with a layout and content order matching that of the books.">Book View</button>
+				<button class="ve-btn ve-btn-default ve-btn-xs no-print ve-mr-1" id="btn-comparemode" title="Bandingkan fitur subkelas dalam tabel.">Bandingkan Subkelas</button>
+				<button class="ve-btn ve-btn-default ve-btn-xs no-print ve-mr-1" id="btn-readmode" title="Baca dengan tata letak dan urutan isi seperti di buku.">Tampilan Buku</button>
 				<div class=" ve-flex-v-center ve-btn-group">
 					<button class="ve-btn ve-btn-default ve-btn-xs" id="btn-link-export"><span class="glyphicon glyphicon-magnet"></span></button>
-					<button class="ve-btn ve-btn-default ve-btn-xs" id="btn-sidebar-settings" title="Settings"><span class="glyphicon glyphicon-cog"></span></button>
+					<button class="ve-btn ve-btn-default ve-btn-xs" id="btn-sidebar-settings" title="Pengaturan"><span class="glyphicon glyphicon-cog"></span></button>
 				</div>
 			</div>
 
@@ -133,7 +133,7 @@
 			<div id="subclasstabs" class="ve-w-100 ve-flex ve-mb-2 cls-tabs__wrp"></div>
 			<table id="pagecontent" class="ve-w-100 ve-stats shadow-big cls__stats">
 				<tr><th class="ve-tbl-border" colspan="6"></th></tr>
-				<tr><td colspan="6" class="initial-message initial-message--med">Loading...</td></tr>
+				<tr><td colspan="6" class="initial-message initial-message--med">Memuat…</td></tr>
 				<tr><th class="ve-tbl-border" colspan="6"></th></tr>
 			</table>
 		</div>

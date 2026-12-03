@@ -5,7 +5,7 @@ import {OmnisearchBacking} from "./omnisearch/omnisearch-backing.js";
 import {OmnisearchUtilsUi} from "./omnisearch/omnisearch-utils-ui.js";
 
 class OmnisearchUi {
-	static _PLACEHOLDER_TEXT = "Search everywhere...";
+	static _PLACEHOLDER_TEXT = "Cari di 5etools…";
 
 	static _MAX_RESULTS = 20;
 
@@ -73,7 +73,7 @@ class OmnisearchUi {
 			tag: "input",
 			clazz: "ve-form-control search omni__input",
 			placeholder: this._PLACEHOLDER_TEXT,
-			title: `Search Everywhere. Hotkey: F. Disclaimer: unlikely to search everywhere. Use with caution.`,
+			title: `Cari di 5etools. Tekan F untuk membuka pencarian.`,
 			type: "search",
 		})
 			.disableSpellcheck();
@@ -91,6 +91,7 @@ class OmnisearchUi {
 		const btnSearchSubmit = e_({
 			tag: "button",
 			clazz: "ve-btn ve-btn-default omni__submit",
+			title: "Cari",
 			tabindex: -1,
 			html: `<span class="glyphicon glyphicon-search"></span>`,
 			click: evt => this._handleClick_pSubmit({evt, rdState}),
@@ -161,14 +162,14 @@ class OmnisearchUi {
 		const btnHelp = e_({
 			tag: "button",
 			clazz: "ve-btn ve-btn-default ve-btn-xs ve-ml-2",
-			title: "Help",
+			title: "Bantuan",
 			html: `<span class="glyphicon glyphicon-info-sign"></span>`,
 			click: () => OmnisearchUtilsUi.doShowHelp({isIncludeHotkeys: true}),
 		});
 
 		ee(rdState.wrpSearchFilters)`
 			<div class="ve-flex-v-center ve-mr-2 ve-mobile-sm__mr-0 ve-mobile-sm__mb-2 ve-mobile-sm__w-100 ve-mobile-sm__flex-h-right">
-				<span class="ve-mr-2 ve-italic ve-relative ve-top-1p">Include</span>
+				<span class="ve-mr-2 ve-italic ve-relative ve-top-1p">Sertakan</span>
 				<div class="ve-btn-group ve-flex-v-center">
 					${btnCyclePartneredMode}
 					${btnToggleBrew}
@@ -414,7 +415,7 @@ class OmnisearchUi {
 		rdState.wrpSearchResults.empty();
 
 		if (!results.length) {
-			rdState.wrpSearchResults.appends(`<div class="ve-muted"><i>No results found.</i></div>`);
+			rdState.wrpSearchResults.appends(`<div class="ve-muted"><i>Tidak ada hasil.</i></div>`);
 			rdState.wrpSearchOutput.showVe();
 			return {rowMetas: [], results, ixPage};
 		}
@@ -442,7 +443,7 @@ class OmnisearchUi {
 					sourceFull,
 				} = UtilsOmnisearch.getUnpackedSearchResult(resultDoc);
 
-				const ptPageInner = page ? `p${page}` : "";
+				const ptPageInner = page ? `hlm. ${page}` : "";
 				const adventureBookSourceHref = SourceUtil.getAdventureBookSourceHref(source, page);
 				const ptPage = ptPageInner && adventureBookSourceHref
 					? `<a href="${adventureBookSourceHref}">${ptPageInner}</a>`
@@ -459,8 +460,8 @@ class OmnisearchUi {
 					${lnk}
 					<div class="ve-flex-v-center">
 						${ptSource}
-						${isSrd && category !== Parser.CAT_ID_PAGE ? `<span class="ve-muted omni__disp-srd ve-help-subtle ve-relative" title="Available in the Systems Reference Document (5.1)">[SRD]</span>` : ""}
-						${isSrd52 && category !== Parser.CAT_ID_PAGE ? `<span class="ve-muted omni__disp-srd ve-help-subtle ve-relative" title="Available in the Systems Reference Document (5.2)">[SRD]</span>` : ""}
+						${isSrd && category !== Parser.CAT_ID_PAGE ? `<span class="ve-muted omni__disp-srd ve-help-subtle ve-relative" title="Tersedia di Systems Reference Document (5.1)">[SRD]</span>` : ""}
+						${isSrd52 && category !== Parser.CAT_ID_PAGE ? `<span class="ve-muted omni__disp-srd ve-help-subtle ve-relative" title="Tersedia di Systems Reference Document (5.2)">[SRD]</span>` : ""}
 						${Parser.sourceJsonToMarkerHtml(source, {isAddBrackets: true, additionalStyles: "omni__disp-source-marker"})}
 						${ptPage ? `<span class="omni__wrp-page ve-small-caps">${ptPage}</span>` : ""}
 					</div>
@@ -501,7 +502,7 @@ class OmnisearchUi {
 
 		return ee`<div class="omni__wrp-paginate">
 			${elePagePrev}
-			<span class="paginate-count">Page ${ixPage + 1}/${this._getNumPages({results})} (${results.length} results)</span>
+			<span class="paginate-count">Halaman ${ixPage + 1}/${this._getNumPages({results})} (${results.length} hasil)</span>
 			${elePageNext}
 		</div>`;
 	}

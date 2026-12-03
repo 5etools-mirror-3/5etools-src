@@ -560,18 +560,18 @@ globalThis.CleanUtil = class {
 // SOURCES =============================================================================================================
 globalThis.SourceUtil = class {
 	static ADV_BOOK_GROUPS = [
-		{group: "core", displayName: "Core"},
-		{group: "supplement", displayName: "Supplements"},
-		{group: "setting", displayName: "Settings"},
-		{group: "setting-alt", displayName: "Additional Settings"},
-		{group: "supplement-alt", displayName: "Extras"},
-		{group: "organized-play", displayName: "Organized Play"},
-		{group: "prerelease", displayName: "Prerelease"},
+		{group: "core", displayName: "Buku Inti"},
+		{group: "supplement", displayName: "Suplemen"},
+		{group: "setting", displayName: "Latar Dunia"},
+		{group: "setting-alt", displayName: "Latar Dunia Tambahan"},
+		{group: "supplement-alt", displayName: "Tambahan"},
+		{group: "organized-play", displayName: "Permainan Terorganisasi"},
+		{group: "prerelease", displayName: "Prapeluncuran"},
 		{group: "homebrew", displayName: "Homebrew"},
-		{group: "screen", displayName: "Screens"},
-		{group: "recipe", displayName: "Recipes"},
-		{group: "homecraft", displayName: "Home Crafts"},
-		{group: "other", displayName: "Miscellaneous"},
+		{group: "screen", displayName: "Layar DM"},
+		{group: "recipe", displayName: "Resep"},
+		{group: "homecraft", displayName: "Kerajinan"},
+		{group: "other", displayName: "Lain-lain"},
 	];
 
 	static _subclassReprintLookup = {};

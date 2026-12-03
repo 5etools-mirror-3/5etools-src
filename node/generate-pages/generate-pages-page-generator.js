@@ -127,7 +127,7 @@ export class PageGeneratorGeneric extends PageGeneratorBase {
 export class PageGeneratorListBase extends PageGeneratorGeneric {
 	_filename = "list/template-list.hbs";
 
-	_navbarDescription = "Search by name on the left, click a name to display on the right.";
+	_navbarDescription = "Cari nama di kiri, lalu pilih untuk melihat detailnya di kanan.";
 
 	_isStyleBook = false;
 	_scriptIdentList;

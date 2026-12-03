@@ -231,7 +231,7 @@ export class FilterBox extends ProxyBase {
 
 		if (this._wrpFormTop || this._btnToggleSummaryHidden) {
 			if (!this._btnToggleSummaryHidden) {
-				this._btnToggleSummaryHidden = ee`<button class="ve-btn ve-btn-default ${this._isCompact ? "ve-p-2" : ""}" title="Toggle Filter Summary"><span class="glyphicon glyphicon-resize-small"></span></button>`
+				this._btnToggleSummaryHidden = ee`<button class="ve-btn ve-btn-default ${this._isCompact ? "ve-p-2" : ""}" title="Tampilkan atau sembunyikan ringkasan filter"><span class="glyphicon glyphicon-resize-small"></span></button>`
 					.prependTo(this._wrpFormTop);
 			} else if (!this._btnToggleSummaryHidden.parente()) {
 				this._btnToggleSummaryHidden.prependTo(this._wrpFormTop);
@@ -251,7 +251,7 @@ export class FilterBox extends ProxyBase {
 
 		if (this._wrpFormTop || this._btnOpen) {
 			if (!this._btnOpen) {
-				this._btnOpen = ee`<button class="ve-btn ve-btn-default ${this._isCompact ? "ve-px-2" : ""}">Filter</button>`
+				this._btnOpen = ee`<button class="ve-btn ve-btn-default ${this._isCompact ? "ve-px-2" : ""}">Saring</button>`
 					.prependTo(this._wrpFormTop);
 			} else if (!this._btnOpen.parente()) {
 				this._btnOpen.prependTo(this._wrpFormTop);
@@ -300,27 +300,27 @@ export class FilterBox extends ProxyBase {
 
 		this._metaIptSearch = ComponentUiUtil.getIptStr(
 			this._compSearch, "search",
-			{decorationRight: "clear", asMeta: true, html: `<input class="ve-form-control ve-input-xs" placeholder="Search...">`},
+			{decorationRight: "clear", asMeta: true, html: `<input class="ve-form-control ve-input-xs" placeholder="Cari filter…">`},
 		);
 		this._compSearch._addHookBase("search", () => {
 			const searchTerm = this._compSearch._state.search.toLowerCase();
 			this._filters.forEach(f => f.handleSearch(searchTerm));
 		});
 
-		const btnShowAllFilters = ee`<button class="ve-btn ve-btn-xs ve-btn-default">Show All</button>`
+		const btnShowAllFilters = ee`<button class="ve-btn ve-btn-xs ve-btn-default">Tampilkan Semua</button>`
 			.onn("click", () => this.showAllFilters());
-		const btnHideAllFilters = ee`<button class="ve-btn ve-btn-xs ve-btn-default">Hide All</button>`
+		const btnHideAllFilters = ee`<button class="ve-btn ve-btn-xs ve-btn-default">Sembunyikan Semua</button>`
 			.onn("click", () => this.hideAllFilters());
 
-		const btnReset = ee`<button class="ve-btn ve-btn-xs ve-btn-default ve-mr-3" title="${TITLE_BTN_RESET}">Reset</button>`
+		const btnReset = ee`<button class="ve-btn ve-btn-xs ve-btn-default ve-mr-3" title="${TITLE_BTN_RESET}">Atur Ulang</button>`
 			.onn("click", evt => this.reset(evt.shiftKey));
 
 		const btnSnapshotManager = this._snapshotManager.getBtn();
 
-		const btnSettings = ee`<button class="ve-btn ve-btn-xs ve-btn-default" title="Settings"><span class="glyphicon glyphicon-cog"></span></button>`
+		const btnSettings = ee`<button class="ve-btn ve-btn-xs ve-btn-default" title="Pengaturan"><span class="glyphicon glyphicon-cog"></span></button>`
 			.onn("click", () => this._pOpenSettingsModal());
 
-		const btnSaveAlt = ee`<button class="ve-btn ve-btn-xs ve-btn-primary" title="Save"><span class="glyphicon glyphicon-ok"></span></button>`
+		const btnSaveAlt = ee`<button class="ve-btn ve-btn-xs ve-btn-primary" title="Simpan"><span class="glyphicon glyphicon-ok"></span></button>`
 			.onn("click", () => this._modalMeta.doClose(true));
 
 		const wrpBtnCombineFilters = ee`<div class="ve-btn-group ve-mr-3"></div>`;
@@ -331,11 +331,11 @@ export class FilterBox extends ProxyBase {
 			tag: "button",
 			clazz: `ve-btn ve-btn-xs ve-btn-default`,
 			click: () => this._meta.modeCombineFilters = FilterBox._COMBINE_MODES.getNext(this._meta.modeCombineFilters),
-			title: `"AND" requires every filter to match. "OR" requires any filter to match. "Custom" allows you to specify a combination (every "AND" filter must match; only one "OR" filter must match) .`,
+			title: `AND mewajibkan semua filter cocok. OR hanya memerlukan satu filter yang cocok. Pilih mode Kustom untuk menggabungkan keduanya.`,
 		}).appendTo(wrpBtnCombineFilters);
 
 		const hook = () => {
-			btnCombineFiltersAs.innerText = this._meta.modeCombineFilters === "custom" ? this._meta.modeCombineFilters.uppercaseFirst() : this._meta.modeCombineFilters.toUpperCase();
+			btnCombineFiltersAs.innerText = this._meta.modeCombineFilters === "custom" ? "Kustom" : this._meta.modeCombineFilters.toUpperCase();
 			if (this._meta.modeCombineFilters === "custom") wrpBtnCombineFilters.appends(btnCombineFilterSettings);
 			else btnCombineFilterSettings.detach();
 			this._doSaveStateThrottled();
@@ -343,20 +343,20 @@ export class FilterBox extends ProxyBase {
 		this._addHook("meta", "modeCombineFilters", hook);
 		hook();
 
-		const btnSave = ee`<button class="ve-btn ve-btn-primary ve-fltr__btn-close ve-mr-2">Save</button>`
+		const btnSave = ee`<button class="ve-btn ve-btn-primary ve-fltr__btn-close ve-mr-2">Simpan</button>`
 			.onn("click", () => this._modalMeta.doClose(true));
 
-		const btnCancel = ee`<button class="ve-btn ve-btn-default ve-fltr__btn-close">Cancel</button>`
+		const btnCancel = ee`<button class="ve-btn ve-btn-default ve-fltr__btn-close">Batal</button>`
 			.onn("click", () => this._modalMeta.doClose(false));
 
 		ee(this._modalMeta.eleModal)`<div class="ve-split ve-mb-2 ve-mt-2 ve-flex-v-center ve-mobile-sm__flex-col">
 			<div class="ve-flex-v-baseline ve-mobile-sm__flex-col">
-				<h4 class="ve-m-0 ve-mr-2 ve-mobile-sm__mb-2">Filters</h4>
+				<h4 class="ve-m-0 ve-mr-2 ve-mobile-sm__mb-2">Filter</h4>
 				${this._metaIptSearch.wrp.addClass("ve-mobile-sm__mb-2")}
 			</div>
 			<div class="ve-flex-v-center ve-mobile-sm__flex-col">
 				<div class="ve-flex-v-center ve-mobile-sm__m-1">
-					<div class="ve-mr-2">Combine as</div>
+					<div class="ve-mr-2">Gabungkan dengan</div>
 					${wrpBtnCombineFilters}
 				</div>
 				<div class="ve-flex-v-center ve-mobile-sm__m-1">
@@ -383,36 +383,36 @@ export class FilterBox extends ProxyBase {
 	}
 
 	async _pOpenSettingsModal () {
-		const {eleModalInner} = await UiUtil.pGetShowModal({title: "Settings"});
+		const {eleModalInner} = await UiUtil.pGetShowModal({title: "Pengaturan"});
 
-		UiUtil.getAddModalRowCb(eleModalInner, "Deselect Prerelease Content Sources by Default", this._meta, "isPrereleaseDefaultHidden");
-		UiUtil.getAddModalRowCb(eleModalInner, "Deselect Homebrew Sources by Default", this._meta, "isBrewDefaultHidden");
+		UiUtil.getAddModalRowCb(eleModalInner, "Jangan pilih sumber konten prapeluncuran secara bawaan", this._meta, "isPrereleaseDefaultHidden");
+		UiUtil.getAddModalRowCb(eleModalInner, "Jangan pilih sumber homebrew secara bawaan", this._meta, "isBrewDefaultHidden");
 
 		UiUtil.addModalSep(eleModalInner);
 
-		UiUtil.getAddModalRowHeader(eleModalInner, "Hide summary for filter...", {helpText: "The summary is the small red and blue button panel which appear below the search bar."});
+		UiUtil.getAddModalRowHeader(eleModalInner, "Sembunyikan ringkasan untuk filter…", {helpText: "Ringkasan tampil sebagai tombol kecil berwarna merah dan biru di bawah kolom pencarian."});
 		this._filters.forEach(f => UiUtil.getAddModalRowCb(eleModalInner, f.header, this._minisHidden, f.header));
 
 		UiUtil.addModalSep(eleModalInner);
 
 		const rowResetAlwaysSave = UiUtil.getAddModalRow(eleModalInner, "div").addClass("ve-pr-2");
-		rowResetAlwaysSave.appends(`<span>Always Save on Close</span>`);
-		ee`<button class="ve-btn ve-btn-xs ve-btn-default">Reset</button>`
+		rowResetAlwaysSave.appends(`<span>Selalu simpan saat ditutup</span>`);
+		ee`<button class="ve-btn ve-btn-xs ve-btn-default">Atur Ulang</button>`
 			.appendTo(rowResetAlwaysSave)
 			.onn("click", async () => {
 				await StorageUtil.pRemove(FilterBox._STORAGE_KEY_ALWAYS_SAVE_UNCHANGED);
-				JqueryUtil.doToast("Saved!");
+				JqueryUtil.doToast("Tersimpan.");
 			});
 	}
 
 	async _pOpenCombineAsModal () {
-		const {eleModalInner} = await UiUtil.pGetShowModal({title: "Filter Combination Logic"});
-		const btnReset = ee`<button class="ve-btn ve-btn-xs ve-btn-default">Reset</button>`
+		const {eleModalInner} = await UiUtil.pGetShowModal({title: "Cara Menggabungkan Filter"});
+		const btnReset = ee`<button class="ve-btn ve-btn-xs ve-btn-default">Atur Ulang</button>`
 			.onn("click", () => {
 				Object.keys(this._combineAs).forEach(k => this._combineAs[k] = "and");
 				sels.forEach(sel => sel.val("0"));
 			});
-		UiUtil.getAddModalRowHeader(eleModalInner, "Combine filters as...", {eleRhs: btnReset});
+		UiUtil.getAddModalRowHeader(eleModalInner, "Gabungkan filter dengan…", {eleRhs: btnReset});
 		const sels = this._filters.map(f => UiUtil.getAddModalRowSel(eleModalInner, f.header, this._combineAs, f.header, ["and", "or"], {fnDisplay: (it) => it.toUpperCase()}));
 	}
 
@@ -487,10 +487,10 @@ export class FilterBox extends ProxyBase {
 
 			if (hasChanges) {
 				const isSave = await InputUiUtil.pGetUserBoolean({
-					title: "Unsaved Changes",
-					textYesRemember: "Always Save",
-					textYes: "Save",
-					textNo: "Discard",
+					title: "Perubahan Belum Disimpan",
+					textYesRemember: "Selalu Simpan",
+					textYes: "Simpan",
+					textNo: "Buang",
 					storageKey: FilterBox._STORAGE_KEY_ALWAYS_SAVE_UNCHANGED,
 					isGlobal: true,
 				});

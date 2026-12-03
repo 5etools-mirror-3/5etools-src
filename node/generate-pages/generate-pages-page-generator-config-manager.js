@@ -3,8 +3,8 @@ import {PageGeneratorManagerBase} from "./generate-pages-page-generator.js";
 class _PageGeneratorManagebrew extends PageGeneratorManagerBase {
 	_page = "managebrew.html";
 
-	_pageTitle = "Manage Homebrew";
-	_navbarDescription = "View, Add, and Delete Homebrew.";
+	_pageTitle = "Kelola Homebrew";
+	_navbarDescription = "Lihat, tambahkan, dan hapus homebrew.";
 
 	_scriptsModules = [
 		"manageexternal/manageexternal-utils.js",
@@ -15,8 +15,8 @@ class _PageGeneratorManagebrew extends PageGeneratorManagerBase {
 class _PageGeneratorManageprerelease extends PageGeneratorManagerBase {
 	_page = "manageprerelease.html";
 
-	_pageTitle = "Manage Prerelease Content";
-	_navbarDescription = "View, Add, and Delete Prerelease Content.";
+	_pageTitle = "Kelola Konten Prapeluncuran";
+	_navbarDescription = "Lihat, tambahkan, dan hapus konten prapeluncuran.";
 
 	_scriptsModules = [
 		"manageexternal/manageexternal-utils.js",

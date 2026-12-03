@@ -59,21 +59,21 @@ class SearchPage {
 	}
 
 	static _render () {
-		const iptSearch = ee`<input class="ve-form-control pg-search__ipt" placeholder="Search everywhere..." title="Disclaimer: unlikely to search everywhere. Use with caution.">`
+		const iptSearch = ee`<input class="ve-form-control pg-search__ipt" placeholder="Cari di 5etools…" aria-label="Cari di 5etools">`
 			.onn("keydown", evt => {
 				if (evt.key !== "Enter") return;
 				btnSearch.trigger("click");
 			})
 			.val(this._getSearchParams()[this._PARAM_QUERY]);
 
-		const btnSearch = ee`<button class="ve-btn ve-btn-default"><span class="glyphicon glyphicon-search"></span></button>`
+		const btnSearch = ee`<button class="ve-btn ve-btn-default" aria-label="Cari"><span class="glyphicon glyphicon-search"></span></button>`
 			.onn("click", () => {
 				this._setSearchParams({
 					[this._PARAM_QUERY]: iptSearch.val().trim().toLowerCase(),
 				});
 			});
 
-		const btnHelp = ee`<button class="ve-btn ve-btn-default ve-mr-2 ve-mobile-sm__hidden" title="Help"><span class="glyphicon glyphicon-info-sign"></span></button>`
+		const btnHelp = ee`<button class="ve-btn ve-btn-default ve-mr-2 ve-mobile-sm__hidden" title="Bantuan"><span class="glyphicon glyphicon-info-sign"></span></button>`
 			.onn("click", () => OmnisearchUtilsUi.doShowHelp());
 
 		const btnCyclePartneredMode = ee`<button class="ve-btn ve-btn-default pg-search__btn-partnered-mode"></button>`;
@@ -102,13 +102,13 @@ class SearchPage {
 				.forEach(meta => meta.setIsExpanded(mode));
 		};
 
-		const btnCollapseAll = ee`<button class="ve-btn ve-btn-default" title="Collapse All Results"><span class="glyphicon glyphicon-minus"></span></button>`
+		const btnCollapseAll = ee`<button class="ve-btn ve-btn-default" title="Ciutkan Semua Hasil"><span class="glyphicon glyphicon-minus"></span></button>`
 			.onn("click", () => handleMassExpandCollapse(false));
 
-		const btnExpandAll = ee`<button class="ve-btn ve-btn-default" title="Expand All Results"><span class="glyphicon glyphicon-plus"></span></button>`
+		const btnExpandAll = ee`<button class="ve-btn ve-btn-default" title="Bentangkan Semua Hasil"><span class="glyphicon glyphicon-plus"></span></button>`
 			.onn("click", () => handleMassExpandCollapse(true));
 
-		SearchPage._wrpResults = ee`<div class="ve-flex-col ve-w-100">${this._getWrpResult_message("Loading...")}</div>`;
+		SearchPage._wrpResults = ee`<div class="ve-flex-col ve-w-100">${this._getWrpResult_message("Memuat…")}</div>`;
 
 		ee(SearchPage._wrp)`<div class="ve-flex-col ve-w-100 pg-search__wrp">
 			<div class="ve-flex-v-center ve-mb-2 ve-mobile-lg__flex-col">
@@ -116,7 +116,7 @@ class SearchPage {
 
 				<div class="ve-flex-v-center ve-mobile-sm__flex-col ve-mobile-lg__flex-ai-start ve-mobile-lg__w-100">
 					${btnHelp}
-					<div class="ve-mr-2 ve-ml-1 ve-mobile-sm__ml-0 ve-mobile-sm__mb-2 ve-italic">Include</div>
+					<div class="ve-mr-2 ve-ml-1 ve-mobile-sm__ml-0 ve-mobile-sm__mb-2 ve-italic">Sertakan</div>
 					<div class="ve-flex-v-center ve-btn-group ve-mr-2 ve-mobile-sm__mb-2 ve-mobile-sm__mr-0">
 						${btnCyclePartneredMode}
 						${btnToggleBrew}
@@ -163,7 +163,7 @@ class SearchPage {
 		const params = this._getSearchParams();
 
 		if (!params[this._PARAM_QUERY]) {
-			SearchPage._wrpResults.empty().appends(this._getWrpResult_message("Enter a search to view results"));
+			SearchPage._wrpResults.empty().appends(this._getWrpResult_message("Masukkan kata kunci untuk melihat hasil."));
 			return;
 		}
 
@@ -172,7 +172,7 @@ class SearchPage {
 		SearchPage._wrpResults.empty();
 
 		if (!results.length) {
-			SearchPage._wrpResults.appends(this._getWrpResult_message("No results found."));
+			SearchPage._wrpResults.appends(this._getWrpResult_message("Tidak ada hasil."));
 			return;
 		}
 
@@ -205,14 +205,14 @@ class SearchPage {
 				sourceFull,
 			} = UtilsOmnisearch.getUnpackedSearchResult(r);
 
-			const ptPageInner = page ? `page ${page}` : "";
+			const ptPageInner = page ? `hlm. ${page}` : "";
 			const adventureBookSourceHref = SourceUtil.getAdventureBookSourceHref(source, page);
 			const ptPage = ptPageInner && adventureBookSourceHref
 				? `<a href="${adventureBookSourceHref}">${ptPageInner}</a>`
 				: ptPageInner;
 
-			const ptSrd = isSrd ? `<span class="ve-muted ve-relative ve-help-subtle pg-search__disp-srd" title="Available in the Systems Reference Document (5.1)">[SRD]</span>` : "";
-			const ptSrd52 = isSrd52 ? `<span class="ve-muted ve-relative ve-help-subtle pg-search__disp-srd" title="Available in the Systems Reference Document (5.2)">[SRD]</span>` : "";
+			const ptSrd = isSrd ? `<span class="ve-muted ve-relative ve-help-subtle pg-search__disp-srd" title="Tersedia di Systems Reference Document (5.1)">[SRD]</span>` : "";
+			const ptSrd52 = isSrd52 ? `<span class="ve-muted ve-relative ve-help-subtle pg-search__disp-srd" title="Tersedia di Systems Reference Document (5.2)">[SRD]</span>` : "";
 
 			const ptSourceInner = source
 				? `<i>${sourceFull}</i> (<span class="${Parser.sourceJsonToSourceClassname(source)}">${sourceAbv}</span>)${ptSrd}${ptSrd52}${Parser.sourceJsonToMarkerHtml(source, {isAddBrackets: true, additionalStyles: "pg-search__disp-source-marker"})}`
@@ -256,7 +256,7 @@ class SearchPage {
 					handleIsExpanded();
 				};
 
-				const btnTogglePreview = ee`<button class="ve-btn ve-btn-default ve-btn-xs ve-h-100" title="Toggle Preview"></button>`
+				const btnTogglePreview = ee`<button class="ve-btn ve-btn-default ve-btn-xs ve-h-100" title="Tampilkan atau Sembunyikan Pratinjau"></button>`
 					.onn("click", () => {
 						out.isExpanded = !out.isExpanded;
 						handleIsExpanded();

@@ -55,7 +55,7 @@ export class OmnisearchUtilsUi {
 
 	static addScrollTopFloat () {
 		// "To top" button
-		const btnToTop = ee`<button class="ve-btn ve-btn-sm ve-btn-default" title="To Top"><span class="glyphicon glyphicon-arrow-up"></span></button>`
+		const btnToTop = ee`<button class="ve-btn ve-btn-sm ve-btn-default" title="Ke Atas"><span class="glyphicon glyphicon-arrow-up"></span></button>`
 			.onn("click", () => MiscUtil.scrollPageTop());
 
 		const wrpTop = ee`<div class="bk__to-top no-print">
@@ -74,7 +74,7 @@ export class OmnisearchUtilsUi {
 
 	static doShowHelp ({isIncludeHotkeys = false} = {}) {
 		const {eleModalInner} = UiUtil.getShowModal({
-			title: "Help",
+			title: "Bantuan Pencarian",
 			isMinHeight0: true,
 			isUncappedHeight: true,
 			isMaxWidth640p: true,
@@ -92,21 +92,21 @@ export class OmnisearchUtilsUi {
 			.join("");
 
 		eleModalInner.appends(`
-			<p>The following search syntax is available:</p>
+			<p>Gunakan sintaks berikut untuk menyaring hasil pencarian.</p>
 			<ul>
-				<li><code>source:&lt;abbreviation&gt;</code> where <code>&lt;abbreviation&gt;</code> is an abbreviated source/book name (&quot;PHB&quot;, &quot;MM&quot;, etc.)</li>
-				<li><code>page:&lt;number&gt;</code> or <code>page:&lt;rangeStart&gt;-&lt;rangeEnd&gt;</code></li>
+				<li><code>source:&lt;abbreviation&gt;</code> dengan <code>&lt;abbreviation&gt;</code> berupa singkatan sumber, misalnya &quot;PHB&quot; atau &quot;MM&quot;.</li>
+				<li><code>page:&lt;number&gt;</code> atau <code>page:&lt;rangeStart&gt;-&lt;rangeEnd&gt;</code></li>
 				<li>
-					<code>in:&lt;category&gt;</code> where <code>&lt;category&gt;</code> can be &quot;spell&quot;, &quot;item&quot;, &quot;bestiary&quot;, etc.
+					<code>in:&lt;category&gt;</code> dengan <code>&lt;category&gt;</code> berupa kategori seperti &quot;spell&quot;, &quot;item&quot;, atau &quot;bestiary&quot;.
 					<br>
-					The following short-hand <code>&lt;category&gt;</code> values are available:
+					Kamu juga bisa memakai singkatan kategori berikut.
 				</li>
 				<ul>
 					${ptCategoriesShort}
 				</ul>
 			</ul>
 			${this._doShowHelp_getPtHotkeys({isIncludeHotkeys})}
-			<p>Syntax values may be inverted with a <code>!</code> prefix, for example <code>in:!bestiary</code>, or <code>page:!1-100</code>.</p>
+			<p>Awali nilai dengan <code>!</code> untuk mengecualikannya, misalnya <code>in:!bestiary</code> atau <code>page:!1-100</code>.</p>
 		`);
 	}
 
@@ -114,22 +114,22 @@ export class OmnisearchUtilsUi {
 		if (!isIncludeHotkeys) return ``;
 
 		const keysInput = [
-			{keys: ["↵"], description: `Visit first result`},
-			{keys: ["CTRL", "↵"], description: `<span>${Renderer.get().render(`View results in {@5etools search|search.html} page`)}</span>`},
-			{keys: ["↓"], description: `Select first result`},
-			{keys: ["PgUp"], description: `View previous results page`},
-			{keys: ["PgDn"], description: `View next results page`},
+			{keys: ["↵"], description: `Buka hasil pertama`},
+			{keys: ["CTRL", "↵"], description: `<span>${Renderer.get().render(`Lihat hasil di halaman {@5etools pencarian|search.html}`)}</span>`},
+			{keys: ["↓"], description: `Pilih hasil pertama`},
+			{keys: ["PgUp"], description: `Buka halaman hasil sebelumnya`},
+			{keys: ["PgDn"], description: `Buka halaman hasil berikutnya`},
 		];
 
 		const keysResults = [
-			{keys: ["↑"], description: `Select previous result`},
-			{keys: ["↓"], description: `Select next result`},
-			{keys: ["←"], description: `Go to previous results page`},
-			{keys: ["→"], description: `Go to next results page`},
-			{keys: ["PgUp"], description: `Go to previous results page`},
-			{keys: ["PgDn"], description: `Go to next results page`},
-			{keys: ["Home"], description: `Go to first results page`},
-			{keys: ["End"], description: `Go to last results page`},
+			{keys: ["↑"], description: `Pilih hasil sebelumnya`},
+			{keys: ["↓"], description: `Pilih hasil berikutnya`},
+			{keys: ["←"], description: `Buka halaman hasil sebelumnya`},
+			{keys: ["→"], description: `Buka halaman hasil berikutnya`},
+			{keys: ["PgUp"], description: `Buka halaman hasil sebelumnya`},
+			{keys: ["PgDn"], description: `Buka halaman hasil berikutnya`},
+			{keys: ["Home"], description: `Buka halaman hasil pertama`},
+			{keys: ["End"], description: `Buka halaman hasil terakhir`},
 		];
 
 		const getPtKeys = keys => {
@@ -145,10 +145,10 @@ export class OmnisearchUtilsUi {
 		};
 
 		return `<hr class="ve-hr-2">
-		<div class="ve-mb-1">The following hotkeys are available:</div>
-		<div class="ve-ml-2 ve-mb-1"><i>When search input is focused:</i></div>
+		<div class="ve-mb-1">Pintasan papan ketik</div>
+		<div class="ve-ml-2 ve-mb-1"><i>Saat kursor berada di kolom pencarian</i></div>
 		<div class="ve-pl-80p ve-mb-2">${getPtKeys(keysInput)}</div>
-		<div class="ve-ml-2 ve-mb-1"><i>When result link is focused:</i></div>
+		<div class="ve-ml-2 ve-mb-1"><i>Saat tautan hasil dipilih</i></div>
 		<div class="ve-pl-80p ve-mb-2">${getPtKeys(keysResults)}</div>`;
 	}
 }

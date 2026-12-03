@@ -697,7 +697,7 @@ export class BookUtil {
 	static async _booksHashChange_pHandleFound ({fromIndex, homebrewData, bookId, hashParts, wrpContents, isNewBook}) {
 		document.title = `${fromIndex.name} - 5etools`;
 		es(`#page__title`).html(this._booksHashChange_getCleanName(fromIndex));
-		es(`#page__subtitle`).html("Browse content. Press F to find, and G to go to page.");
+		es(`#page__subtitle`).html("Telusuri isi buku. Tekan F untuk mencari atau G untuk membuka halaman tertentu.");
 		await this._pLoadChapter(fromIndex, bookId, hashParts, homebrewData, wrpContents);
 		NavBar.highlightCurrentPage();
 		if (isNewBook) MiscUtil.scrollPageTop();
