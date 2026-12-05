@@ -407,10 +407,13 @@
 						"types": [
 							"temphp"
 						],
+						"custom": {
+							"enabled": true,
+							"formula": "@prof"
+						},
 						"scaling": {
 							"number": 1
-						},
-						"bonus": "@prof"
+						}
 					}
 				}
 			],
@@ -3860,6 +3863,7 @@
 					"name": "Heavenly Wings",
 					"type": "utility",
 					"img": "systems/dnd5e/icons/svg/trait-damage-immunities.svg",
+					"description": "Two spectral wings sprout from your back temporarily. Until the transformation ends, you have a Fly Speed equal to your &Reference[Speed].",
 					"activation": {
 						"type": "bonus"
 					},
@@ -3889,6 +3893,7 @@
 				{
 					"name": "Inner Radiance",
 					"type": "damage",
+					"description": "Searing light temporarily radiates from your eyes and mouth. For the duration, you shed &Reference[Bright Light] in a 10-foot radius and &Reference[Dim Light] for an additional 10 feet, and at the end of each of your turns, each creature within 10 feet of you takes Radiant damage equal to your Proficiency Bonus.",
 					"activation": {
 						"type": "bonus"
 					},
@@ -3936,6 +3941,7 @@
 				{
 					"name": "Necrotic Shroud",
 					"type": "save",
+					"description": "Your eyes briefly become pools of darkness, and flightless wings sprout from your back temporarily. Creatures other than your allies within 10 feet of you must succeed on a Charisma saving throw (DC 8 plus your Charisma modifier and Proficiency Bonus) or have the &Reference[Frightened apply=false] condition until the end of your next turn.",
 					"activation": {
 						"type": "bonus"
 					},
@@ -3970,7 +3976,8 @@
 						],
 						"dc": {
 							"calculation": "cha"
-						}
+						},
+						"visible": true
 					},
 					"effects": [
 						{
@@ -3991,6 +3998,11 @@
 							"key": "system.attributes.movement.fly",
 							"mode": "UPGRADE",
 							"value": 1
+						},
+						{
+							"key": "system.attributes.movement.speeds.fly",
+							"value": "@attributes.movement.speed",
+							"mode": "OVERRIDE"
 						}
 					]
 				},
@@ -3999,7 +4011,19 @@
 					"name": "Searing Radiance",
 					"duration": {
 						"seconds": 60
-					}
+					},
+					"changes": [
+						{
+							"key": "token.light.bright",
+							"value": 10,
+							"mode": "OVERRIDE"
+						},
+						{
+							"key": "token.light.dim",
+							"value": 20,
+							"mode": "OVERRIDE"
+						}
+					]
 				},
 				{
 					"foundryId": "celestialRevela2",
@@ -4240,6 +4264,9 @@
 						"affects": {
 							"type": "self"
 						}
+					},
+					"visibility": {
+						"requireMagic": true
 					},
 					"effects": [
 						{
@@ -4865,6 +4892,9 @@
 						"scaling": {
 							"number": 1
 						}
+					},
+					"visibility": {
+						"requireMagic": true
 					}
 				}
 			],
@@ -5178,14 +5208,19 @@
 					},
 					"changes": [
 						{
-							"key": "system.attributes.movement.walk",
-							"mode": "ADD",
-							"value": 10
+							"key": "system.attributes.movement.bonus",
+							"value": 10,
+							"mode": "ADD"
 						},
 						{
 							"key": "system.abilities.str.check.roll.mode",
-							"mode": "ADD",
-							"value": 1
+							"value": 1,
+							"mode": "ADD"
+						},
+						{
+							"key": "system.traits.size",
+							"value": "large",
+							"mode": "UPGRADE"
 						}
 					],
 					"description": "For the duration, you have Advantage on Strength checks, and your Speed increases by 10 feet. Once you use this trait, you can't use it again until you finish a Long Rest."
@@ -5665,9 +5700,9 @@
 					},
 					"changes": [
 						{
-							"key": "system.attributes.senses.tremorsense",
-							"mode": "ADD",
-							"value": 60
+							"key": "system.attributes.senses.ranges.tremorsense",
+							"value": 60,
+							"mode": "UPGRADE"
 						}
 					]
 				}

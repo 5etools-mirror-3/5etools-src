@@ -66,24 +66,11 @@ export class UtilsBlocklist {
 				return Renderer.item.isExcluded(ent);
 			}
 
-			case "race": {
-				return this._isExcludedRaceSubrace(ent)
-					|| this._isExcludedEntityGeneric({ent, propEnt, hashBuilder});
+			default: {
+				if (Renderer[propEnt]?.isExcluded) return Renderer[propEnt].isExcluded(ent, {isNoCount: true});
+				return this._isExcludedEntityGeneric({ent, propEnt, hashBuilder});
 			}
-
-			default: return this._isExcludedEntityGeneric({ent, propEnt, hashBuilder});
 		}
-	}
-
-	static _isExcludedRaceSubrace ({ent, propEnt}) {
-		if (propEnt !== "race") return false;
-		return ent._subraceName
-			&& ExcludeUtil.isExcluded(
-				UrlUtil.URL_TO_HASH_BUILDER["subrace"]({name: ent._subraceName, source: ent.source, raceName: ent._baseName, raceSource: ent._baseSource}),
-				"subrace",
-				SourceUtil.getEntitySource(ent),
-				{isNoCount: true},
-			);
 	}
 
 	static _isExcludedEntityGeneric ({ent, propEnt, hashBuilder}) {

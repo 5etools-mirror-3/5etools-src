@@ -3527,8 +3527,10 @@ Renderer.utils = class {
 			if (!ExcludeUtil.isInitialised) return "";
 			if (page && !UrlUtil.URL_TO_HASH_BUILDER[page]) return "";
 			const hash = page ? UrlUtil.URL_TO_HASH_BUILDER[page](entity) : UrlUtil.autoEncodeHash(entity);
-			isExcluded = isExcluded
-				|| dataProp === "item" ? Renderer.item.isExcluded(entity, {hash}) : ExcludeUtil.isExcluded(hash, dataProp, entity.source);
+
+			isExcluded = Renderer[dataProp]?.isExcluded
+				? Renderer[dataProp].isExcluded(entity, {hash})
+				: ExcludeUtil.isExcluded(hash, dataProp, entity.source);
 		}
 		return isExcluded ? `<div class="ve-text-center text-danger"><b><i>Warning: This content has been <a href="blocklist.html">blocklisted</a>.</i></b></div>` : "";
 	}
@@ -9525,6 +9527,28 @@ Renderer.race = class {
 		return nxtData;
 	}
 
+	/* -------------------------------------------- */
+
+	static isExcluded (race, {hash = null, isNoCount = false} = {}) {
+		hash ||= UrlUtil.URL_TO_HASH_BUILDER[UrlUtil.PG_RACES](race);
+		return ExcludeUtil.isExcluded(hash, "race", SourceUtil.getEntitySource(race), {isNoCount})
+			|| this.isExcludedSubrace(race, {isNoCount});
+	}
+
+	static isExcludedSubrace (race, {isNoCount = false} = {}) {
+		if (race._subraceName == null && !race._isSubRace) return false;
+
+		const source = SourceUtil.getEntitySource(race);
+		return ExcludeUtil.isExcluded(
+			UrlUtil.URL_TO_HASH_BUILDER["subrace"]({name: race._subraceName, source, raceName: race._baseName, raceSource: race._baseSource}),
+			"subrace",
+			source,
+			{isNoCount},
+		);
+	}
+
+	/* -------------------------------------------- */
+
 	static bindListenersHeightAndWeight (race, ele) {
 		if (!race.heightAndWeight) return;
 		if (race._isBaseRace) return;
@@ -11441,13 +11465,13 @@ Renderer.monster = class {
 		}
 	}
 
-	static _getChallengeRatingPart_classic_getBasicCrRender ({cr = null, xp = null, isMythic = false} = {}) {
+	static _getChallengeRatingPart_classic_getBasicCrRender ({cr = null, xp = null, xpMythic = null, isMythic = false} = {}) {
 		if (cr == null && xp == null) return null;
 
 		xp ??= Parser.crToNumber(cr) < VeCt.CR_CUSTOM
 			? Parser.crToXpNumber(cr)
 			: null;
-		const xpMythic = xp != null && isMythic
+		xpMythic ??= xp != null && isMythic
 			? Parser.crToXpNumber(cr) != null ? (Parser.crToXpNumber(cr) * 2) : null
 			: null;
 
@@ -11475,7 +11499,7 @@ Renderer.monster = class {
 
 		if (typeof mon.cr === "string") return this._getChallengeRatingPart_classic_getBasicCrRender({cr: mon.cr, isMythic: Renderer.monster.hasMythicActions(mon)});
 
-		const stack = [this._getChallengeRatingPart_classic_getBasicCrRender({cr: mon.cr.cr, xp: mon.cr.xp, isMythic: Renderer.monster.hasMythicActions(mon)})];
+		const stack = [this._getChallengeRatingPart_classic_getBasicCrRender({cr: mon.cr.cr, xp: mon.cr.xp, xpMythic: mon.cr.xpMythic, isMythic: Renderer.monster.hasMythicActions(mon)})];
 		if (mon.cr.lair || mon.cr.xpLair) stack.push(`${this._getChallengeRatingPart_classic_getBasicCrRender({cr: mon.cr.lair, xp: mon.cr.xpLair})} when encountered in lair`);
 		if (mon.cr.coven || mon.cr.xpCoven) stack.push(`${this._getChallengeRatingPart_classic_getBasicCrRender({cr: mon.cr.coven, xp: mon.cr.xpCoven})} when part of a coven`);
 		return stack
@@ -11494,7 +11518,7 @@ Renderer.monster = class {
 			// TODO(ODND) speculative text; revise
 			: [
 				xpBase ? xpBase.toLocaleStringVe() : null,
-				Renderer.monster.hasMythicActions(mon) ? `${(xpBase * 2).toLocaleStringVe()} as a mythic encounter` : null,
+				Renderer.monster.hasMythicActions(mon) ? `${(mon.cr?.xpMythic ?? xpBase * 2).toLocaleStringVe()} as a mythic encounter` : null,
 			]
 				.filter(Boolean);
 

@@ -102,7 +102,7 @@ class _FileHandlerInit extends _FileHandlerBase {
 								const identifier = advancement.configuration?.identifier || Parser.stringToSlug(advancement.title);
 								if (!identifier) throw new Error(`Expected "ScaleValue" to include "configuration.identifier" or "title"!`);
 
-								const meta = MiscUtil.getOrSet(this._scaleValues, Parser.stringToSlug(ent.name), identifier, {cntUses: 0, sources: new Set()});
+								const meta = MiscUtil.getOrSet(this._scaleValues, ent.identifier || Parser.stringToSlug(ent.name), identifier, {cntUses: 0, sources: new Set()});
 								meta.sources.add(SourceUtil.getEntitySource(ent));
 							});
 					});
@@ -199,7 +199,7 @@ class TestFoundry {
 				"@scale.eldritch-knight.prepared",
 			]),
 			[Parser.SRC_RHW]: new Set([
-				"@scale.tokens-of-the-departed.max", // "Soul Trinkets"
+				"@scale.tokens-departed.max", // "Soul Trinkets"
 			]),
 		},
 	};
@@ -229,6 +229,7 @@ class TestFoundry {
 				arr
 					.forEach(ent => {
 						this._pTestFile_testScaleValueUtilization_entity({
+							foundryPath,
 							walker,
 							ent,
 							ignoresNotFound,
@@ -242,6 +243,7 @@ class TestFoundry {
 
 	static _pTestFile_testScaleValueUtilization_entity (
 		{
+			foundryPath,
 			walker,
 			ent,
 			ignoresNotFound,
@@ -263,7 +265,7 @@ class TestFoundry {
 
 								const valCur = MiscUtil.get(scaleValues, nameSlug, scaleValueIdentifier);
 								if (valCur == null) {
-									return errors.push(`\t"${prop}" ${ent.name} (${ent.source}) scale reference "${m[0]}" not found!`);
+									return errors.push(`\t"${prop}" ${ent.name} (${ent.source}) scale reference "${m[0]}" not found in file ${foundryPath}!`);
 								}
 
 								valCur.cntUses += 1;
@@ -273,9 +275,37 @@ class TestFoundry {
 			);
 	}
 
+	static _pTestFile_testRegionEffectReferences ({foundryPath, foundryData, errors}) {
+		Object.entries(foundryData)
+			.forEach(([prop, arr]) => {
+				if (!(arr instanceof Array)) return;
+
+				arr
+					.forEach(ent => {
+						const effectIds = (ent.effects || [])
+							.map(effect => effect.foundryId)
+							.filter(Boolean);
+
+						(ent.activities || [])
+							.forEach(activity => (
+								(activity.behaviors || [])
+									.filter(behavior => behavior.type === "applyActiveEffect")
+									.forEach(behavior => (
+										(behavior.config?.effects || [])
+											.forEach(effectInfo => {
+												if (effectIds.includes(effectInfo.foundryId)) return;
+												errors.push(`\t"${prop}" ${ent.name} (${ent.source}) region effect "${effectInfo.foundryId}" not found in effects in file ${foundryPath}!`);
+											})
+									))
+							));
+					});
+			});
+	}
+
 	static async pTestFile ({foundryPath, foundryData, originalDatas, errors, scaleValues}) {
 		await this._pTestFile_pTestMatchingEntitiesExist({foundryPath, foundryData, originalDatas, errors});
 		this._pTestFile_testScaleValueUtilization({foundryPath, foundryData, originalDatas, errors, scaleValues});
+		this._pTestFile_testRegionEffectReferences({foundryPath, foundryData, errors});
 	}
 
 	static async pPostProcess ({errors, scaleValues}) {

@@ -43,17 +43,24 @@
 					"foundryId": "agonizingBlast",
 					"type": "enchantment",
 					"disabled": true,
-					"transfer": true,
+					"duration": {
+						"units": "seconds"
+					},
 					"changes": [
 						{
 							"key": "name",
-							"mode": "ADD",
-							"value": ", Agonizing"
+							"value": "{} (Agonizing)",
+							"mode": "OVERRIDE"
 						},
 						{
 							"key": "system.damage.bonus",
-							"mode": "ADD",
-							"value": "@abilities.cha.mod"
+							"value": "@abilities.cha.mod",
+							"mode": "ADD"
+						},
+						{
+							"key": "system.description.value",
+							"value": "{}<hr><p>You can add your Charisma modifier to this spell's damage rolls.</p>",
+							"mode": "OVERRIDE"
 						}
 					],
 					"description": "Choose one of your known Warlock cantrips that deals damage. You can add your Charisma modifier to that spell's damage rolls."
@@ -68,9 +75,11 @@
 			"source": "XPHB",
 			"activities": [
 				{
+					"name": "Add Bonus",
 					"type": "utility",
 					"activation": {
-						"type": ""
+						"type": "special",
+						"condition": "When you make a Dexterity (Stealth) check or an Initiative roll"
 					},
 					"consumption": {
 						"targets": [
@@ -86,7 +95,7 @@
 						]
 					},
 					"roll": {
-						"name": "Bonus",
+						"name": "Roll Bonus",
 						"formula": "@scale.battle-master.superiority.die"
 					}
 				}
@@ -399,8 +408,11 @@
 					"name": "Switch Places",
 					"type": "utility",
 					"activation": {
-						"type": "",
+						"type": "special",
 						"condition": "When you're within 5 feet of a creature on your turn"
+					},
+					"duration": {
+						"expiry": "sourceStart"
 					},
 					"consumption": {
 						"targets": [
@@ -429,6 +441,9 @@
 						"name": "Armor Class Bonus",
 						"formula": "@scale.battle-master.superiority.die"
 					},
+					"visibility": {
+						"identifier": "fighter"
+					},
 					"effects": [
 						{
 							"foundryId": "baitAndSwitch"
@@ -455,16 +470,28 @@
 							"foundryId": "baitAndSwitch7"
 						},
 						{
-							"foundryId": "baitAndSwitch8"
+							"foundryId": "baitAndSwitch8",
+							"level": {
+								"min": 10
+							}
 						},
 						{
-							"foundryId": "baitAndSwitch9"
+							"foundryId": "baitAndSwitch9",
+							"level": {
+								"min": 10
+							}
 						},
 						{
-							"foundryId": "baitAndSwitch10"
+							"foundryId": "baitAndSwitch10",
+							"level": {
+								"min": 18
+							}
 						},
 						{
-							"foundryId": "baitAndSwitch11"
+							"foundryId": "baitAndSwitch11",
+							"level": {
+								"min": 18
+							}
 						}
 					]
 				}
@@ -472,183 +499,171 @@
 			"effects": [
 				{
 					"foundryId": "baitAndSwitch",
-					"name": "Baited AC +1",
+					"name": "AC +1",
 					"duration": {
-						"rounds": 1
+						"units": "seconds"
 					},
 					"changes": [
 						{
 							"key": "system.attributes.ac.bonus",
-							"mode": "ADD",
-							"value": 1
+							"value": 1,
+							"mode": "ADD"
 						}
-					],
-					"description": "Until the start of your next turn, you or the other creature (your choice) gains a bonus to AC equal to the number rolled."
+					]
 				},
 				{
 					"foundryId": "baitAndSwitch1",
-					"name": "Baited AC +2",
+					"name": "AC +2",
 					"duration": {
-						"rounds": 1
+						"units": "seconds"
 					},
 					"changes": [
 						{
 							"key": "system.attributes.ac.bonus",
-							"mode": "ADD",
-							"value": 2
+							"value": 2,
+							"mode": "ADD"
 						}
-					],
-					"description": "Until the start of your next turn, you or the other creature (your choice) gains a bonus to AC equal to the number rolled."
+					]
 				},
 				{
 					"foundryId": "baitAndSwitch2",
-					"name": "Baited AC +3",
+					"name": "AC +3",
 					"duration": {
-						"rounds": 1
+						"units": "seconds"
 					},
 					"changes": [
 						{
 							"key": "system.attributes.ac.bonus",
-							"mode": "ADD",
-							"value": 3
+							"value": 3,
+							"mode": "ADD"
 						}
-					],
-					"description": "Until the start of your next turn, you or the other creature (your choice) gains a bonus to AC equal to the number rolled."
+					]
 				},
 				{
 					"foundryId": "baitAndSwitch3",
-					"name": "Baited AC +4",
+					"name": "AC +4",
 					"duration": {
-						"rounds": 1
+						"units": "seconds"
 					},
 					"changes": [
 						{
 							"key": "system.attributes.ac.bonus",
-							"mode": "ADD",
-							"value": 4
+							"value": 4,
+							"mode": "ADD"
 						}
-					],
-					"description": "Until the start of your next turn, you or the other creature (your choice) gains a bonus to AC equal to the number rolled."
+					]
 				},
 				{
 					"foundryId": "baitAndSwitch4",
-					"name": "Baited AC +5",
+					"name": "AC +5",
 					"duration": {
-						"rounds": 1
+						"units": "seconds"
 					},
 					"changes": [
 						{
 							"key": "system.attributes.ac.bonus",
-							"mode": "ADD",
-							"value": 5
+							"value": 5,
+							"mode": "ADD"
 						}
-					],
-					"description": "Until the start of your next turn, you or the other creature (your choice) gains a bonus to AC equal to the number rolled."
+					]
 				},
 				{
 					"foundryId": "baitAndSwitch5",
-					"name": "Baited AC +6",
+					"name": "AC +6",
 					"duration": {
-						"rounds": 1
+						"units": "seconds"
 					},
 					"changes": [
 						{
 							"key": "system.attributes.ac.bonus",
-							"mode": "ADD",
-							"value": 6
+							"value": 6,
+							"mode": "ADD"
 						}
-					],
-					"description": "Until the start of your next turn, you or the other creature (your choice) gains a bonus to AC equal to the number rolled."
+					]
 				},
 				{
 					"foundryId": "baitAndSwitch6",
-					"name": "Baited AC +7",
+					"name": "AC +7",
 					"duration": {
-						"rounds": 1
+						"units": "seconds"
 					},
 					"changes": [
 						{
 							"key": "system.attributes.ac.bonus",
-							"mode": "ADD",
-							"value": 7
+							"value": 7,
+							"mode": "ADD"
 						}
-					],
-					"description": "Until the start of your next turn, you or the other creature (your choice) gains a bonus to AC equal to the number rolled."
+					]
 				},
 				{
 					"foundryId": "baitAndSwitch7",
-					"name": "Baited AC +8",
+					"name": "AC +8",
 					"duration": {
-						"rounds": 1
+						"units": "seconds"
 					},
 					"changes": [
 						{
 							"key": "system.attributes.ac.bonus",
-							"mode": "ADD",
-							"value": 8
+							"value": 8,
+							"mode": "ADD"
 						}
-					],
-					"description": "Until the start of your next turn, you or the other creature (your choice) gains a bonus to AC equal to the number rolled."
+					]
 				},
 				{
 					"foundryId": "baitAndSwitch8",
-					"name": "Baited AC +9",
+					"name": "AC +9",
 					"duration": {
-						"rounds": 1
+						"units": "seconds"
 					},
 					"changes": [
 						{
 							"key": "system.attributes.ac.bonus",
-							"mode": "ADD",
-							"value": 9
+							"value": 9,
+							"mode": "ADD"
 						}
-					],
-					"description": "Until the start of your next turn, you or the other creature (your choice) gains a bonus to AC equal to the number rolled."
+					]
 				},
 				{
 					"foundryId": "baitAndSwitch9",
-					"name": "Baited AC +10",
+					"name": "AC +10",
 					"duration": {
-						"rounds": 1
+						"units": "seconds"
 					},
 					"changes": [
 						{
 							"key": "system.attributes.ac.bonus",
-							"mode": "ADD",
-							"value": 10
+							"value": 10,
+							"mode": "ADD"
 						}
-					],
-					"description": "Until the start of your next turn, you or the other creature (your choice) gains a bonus to AC equal to the number rolled."
+					]
 				},
 				{
 					"foundryId": "baitAndSwitch10",
-					"name": "Baited AC +11",
+					"name": "AC +11",
 					"duration": {
-						"rounds": 1
+						"units": "seconds"
 					},
 					"changes": [
 						{
 							"key": "system.attributes.ac.bonus",
-							"mode": "ADD",
-							"value": 11
+							"value": 11,
+							"mode": "ADD"
 						}
-					],
-					"description": "Until the start of your next turn, you or the other creature (your choice) gains a bonus to AC equal to the number rolled."
+					]
 				},
 				{
 					"foundryId": "baitAndSwitch11",
-					"name": "Baited AC +12",
+					"name": "AC +12",
 					"duration": {
-						"rounds": 1
+						"units": "seconds"
 					},
 					"changes": [
 						{
 							"key": "system.attributes.ac.bonus",
-							"mode": "ADD",
-							"value": 12
+							"value": 12,
+							"mode": "ADD"
 						}
-					],
-					"description": "Until the start of your next turn, you or the other creature (your choice) gains a bonus to AC equal to the number rolled."
+					]
 				}
 			],
 			"migrationVersion": 3
@@ -1113,9 +1128,12 @@
 					},
 					"target": {
 						"affects": {
-							"count": "@abilities.cha.mod",
+							"count": "max(1, @abilities.cha.mod)",
 							"type": "creature"
 						}
+					},
+					"visibility": {
+						"requireMagic": true
 					}
 				}
 			],
@@ -1161,7 +1179,7 @@
 					"name": "Directed Attack",
 					"type": "damage",
 					"activation": {
-						"type": "",
+						"type": "special",
 						"condition": "When you take the Attack action on your turn"
 					},
 					"consumption": {
@@ -1184,7 +1202,13 @@
 							"special": "Can see or hear you"
 						}
 					},
+					"range": {
+						"units": "any"
+					},
 					"damage": {
+						"critical": {
+							"allow": true
+						},
 						"parts": [
 							{
 								"custom": {
@@ -1192,18 +1216,18 @@
 									"formula": "@scale.battle-master.superiority.die"
 								},
 								"types": [
-									"acid",
 									"bludgeoning",
+									"piercing",
+									"slashing",
+									"acid",
 									"cold",
 									"fire",
 									"force",
 									"lightning",
 									"necrotic",
-									"piercing",
 									"poison",
 									"psychic",
 									"radiant",
-									"slashing",
 									"thunder"
 								]
 							}
@@ -1218,9 +1242,10 @@
 			"source": "XPHB",
 			"activities": [
 				{
+					"name": "Add Bonus",
 					"type": "utility",
 					"activation": {
-						"type": "",
+						"type": "special",
 						"condition": "When you make a Charisma (Intimidation, Performance, or Persuasion) check"
 					},
 					"consumption": {
@@ -1237,7 +1262,7 @@
 						]
 					},
 					"roll": {
-						"name": "Bonus",
+						"name": "Roll Bonus",
 						"formula": "@scale.battle-master.superiority.die"
 					}
 				}
@@ -1365,11 +1390,14 @@
 			"effects": [
 				{
 					"transfer": true,
+					"duration": {
+						"units": "seconds"
+					},
 					"changes": [
 						{
 							"key": "system.attributes.senses.darkvision",
-							"mode": "UPGRADE",
-							"value": 120
+							"value": 120,
+							"mode": "UPGRADE"
 						}
 					]
 				}
@@ -1383,9 +1411,38 @@
 			"source": "XPHB",
 			"activities": [
 				{
+					"name": "Disarm",
 					"type": "save",
 					"activation": {
-						"type": "",
+						"type": ""
+					},
+					"target": {
+						"affects": {
+							"count": "1",
+							"type": "creature"
+						}
+					},
+					"range": {
+						"units": "any"
+					},
+					"damage": {
+						"onSave": "full"
+					},
+					"save": {
+						"ability": [
+							"str"
+						],
+						"dc": {
+							"formula": "8 + max(@abilities.dex.mod, @abilities.str.mod) + @prof"
+						},
+						"visible": true
+					}
+				},
+				{
+					"name": "Extra Damage",
+					"type": "damage",
+					"activation": {
+						"type": "special",
 						"condition": "When you hit a creature with an attack roll"
 					},
 					"consumption": {
@@ -1407,7 +1464,13 @@
 							"type": "creature"
 						}
 					},
+					"range": {
+						"units": "any"
+					},
 					"damage": {
+						"critical": {
+							"allow": true
+						},
 						"parts": [
 							{
 								"custom": {
@@ -1415,31 +1478,22 @@
 									"formula": "@scale.battle-master.superiority.die"
 								},
 								"types": [
-									"acid",
 									"bludgeoning",
+									"piercing",
+									"slashing",
+									"acid",
 									"cold",
 									"fire",
 									"force",
 									"lightning",
 									"necrotic",
-									"piercing",
 									"poison",
 									"psychic",
 									"radiant",
-									"slashing",
 									"thunder"
 								]
 							}
-						],
-						"onSave": "full"
-					},
-					"save": {
-						"ability": [
-							"str"
-						],
-						"dc": {
-							"formula": "8 + max(@abilities.dex.mod, @abilities.str.mod) + @prof"
-						}
+						]
 					}
 				}
 			],
@@ -1480,9 +1534,15 @@
 			"source": "XPHB",
 			"activities": [
 				{
+					"name": "Extra Damage",
 					"type": "damage",
 					"activation": {
-						"type": ""
+						"type": "special",
+						"condition": "When you hit a creature with an attack roll"
+					},
+					"duration": {
+						"units": "round",
+						"value": "1"
 					},
 					"consumption": {
 						"targets": [
@@ -1503,7 +1563,13 @@
 							"type": "creature"
 						}
 					},
+					"range": {
+						"units": "any"
+					},
 					"damage": {
+						"critical": {
+							"allow": true
+						},
 						"parts": [
 							{
 								"custom": {
@@ -1511,18 +1577,18 @@
 									"formula": "@scale.battle-master.superiority.die"
 								},
 								"types": [
-									"acid",
 									"bludgeoning",
+									"piercing",
+									"slashing",
+									"acid",
 									"cold",
 									"fire",
 									"force",
 									"lightning",
 									"necrotic",
-									"piercing",
 									"poison",
 									"psychic",
 									"radiant",
-									"slashing",
 									"thunder"
 								]
 							}
@@ -1540,8 +1606,12 @@
 					"foundryId": "distractingStrik",
 					"name": "Distracted",
 					"duration": {
-						"turns": 1
-					}
+						"units": "rounds",
+						"expiry": "sourceStart"
+					},
+					"descriptionEntries": [
+						"Distracting Strike"
+					]
 				}
 			],
 			"migrationVersion": 3
@@ -1597,8 +1667,8 @@
 					"name": "Smite",
 					"type": "damage",
 					"activation": {
-						"type": "",
-						"condition": "Hit a creature with your pact weapon"
+						"type": "special",
+						"condition": "When you hit a creature with your pact weapon"
 					},
 					"consumption": {
 						"targets": [
@@ -1615,7 +1685,13 @@
 							"type": "creature"
 						}
 					},
+					"range": {
+						"units": "any"
+					},
 					"damage": {
+						"critical": {
+							"allow": true
+						},
 						"parts": [
 							{
 								"custom": {
@@ -1627,9 +1703,31 @@
 								]
 							}
 						]
-					}
+					},
+					"visibility": {
+						"requireMagic": true
+					},
+					"effects": [
+						{
+							"foundryId": "eldritchSmite"
+						}
+					]
 				}
 			],
+			"effects": [
+				{
+					"foundryId": "eldritchSmite",
+					"name": "Prone",
+					"duration": {
+						"units": "seconds"
+					},
+					"statuses": [
+						"prone"
+					]
+				}
+			],
+			"ignoreSrdActivities": true,
+			"ignoreSrdEffects": true,
 			"migrationVersion": 3
 		},
 		{
@@ -1657,17 +1755,24 @@
 					"foundryId": "eldritchSpear",
 					"type": "enchantment",
 					"disabled": true,
-					"transfer": true,
+					"duration": {
+						"units": "seconds"
+					},
 					"changes": [
 						{
 							"key": "system.range.value",
-							"mode": "ADD",
-							"value": "@classes.warlock.levels * 30"
+							"value": "@classes.warlock.levels * 30",
+							"mode": "ADD"
 						},
 						{
 							"key": "name",
-							"mode": "ADD",
-							"value": ", Eldritch Spear"
+							"value": "{} (Eldritch Spear)",
+							"mode": "OVERRIDE"
+						},
+						{
+							"key": "system.description.value",
+							"value": "{}<hr><p>When you cast that spell, its range increases by a number of feet equal to 30 times your Warlock level.</p>",
+							"mode": "OVERRIDE"
 						}
 					]
 				}
@@ -2272,6 +2377,9 @@
 					"activation": {
 						"type": "bonus"
 					},
+					"duration": {
+						"expiry": "sourceStart"
+					},
 					"consumption": {
 						"targets": [
 							{
@@ -2288,6 +2396,9 @@
 					"roll": {
 						"name": "AC Bonus",
 						"formula": "@scale.battle-master.superiority.die"
+					},
+					"visibility": {
+						"identifier": "fighter"
 					}
 				}
 			],
@@ -2364,9 +2475,14 @@
 			"source": "XPHB",
 			"activities": [
 				{
+					"name": "Extra Damage",
 					"type": "damage",
 					"activation": {
 						"type": "bonus"
+					},
+					"duration": {
+						"units": "turn",
+						"value": "1"
 					},
 					"consumption": {
 						"targets": [
@@ -2392,6 +2508,9 @@
 						"value": "5"
 					},
 					"damage": {
+						"critical": {
+							"allow": true
+						},
 						"parts": [
 							{
 								"custom": {
@@ -2399,18 +2518,18 @@
 									"formula": "@scale.battle-master.superiority.die"
 								},
 								"types": [
-									"acid",
 									"bludgeoning",
+									"piercing",
+									"slashing",
+									"acid",
 									"cold",
 									"fire",
 									"force",
 									"lightning",
 									"necrotic",
-									"piercing",
 									"poison",
 									"psychic",
 									"radiant",
-									"slashing",
 									"thunder"
 								]
 							}
@@ -2426,10 +2545,13 @@
 			"effects": [
 				{
 					"foundryId": "feintingAttack",
-					"name": "Feinted",
 					"duration": {
-						"turns": 1
-					}
+						"units": "seconds",
+						"expiry": "turnEnd"
+					},
+					"descriptionEntries": [
+						"Feinting Attack"
+					]
 				}
 			],
 			"migrationVersion": 3
@@ -2473,6 +2595,9 @@
 						"scaling": {
 							"number": 1
 						}
+					},
+					"visibility": {
+						"requireMagic": true
 					}
 				}
 			],
@@ -2632,13 +2757,15 @@
 					}
 				}
 			],
+			"ignoreSrdActivities": true,
+			"ignoreSrdEffects": true,
 			"migrationVersion": 3
 		},
 		{
 			"name": "Gift of the Protectors",
 			"source": "XPHB",
 			"system": {
-				"uses.max": "(max(1,@abilities.cha.mod))"
+				"uses.max": "max(1, @abilities.cha.mod)"
 			},
 			"activities": [
 				{
@@ -2709,6 +2836,8 @@
 					}
 				}
 			],
+			"ignoreSrdActivities": true,
+			"ignoreSrdEffects": true,
 			"migrationVersion": 3
 		},
 		{
@@ -2716,9 +2845,47 @@
 			"source": "XPHB",
 			"activities": [
 				{
+					"name": "Goad",
 					"type": "save",
 					"activation": {
-						"type": "",
+						"type": ""
+					},
+					"duration": {
+						"units": "round",
+						"value": "1"
+					},
+					"target": {
+						"affects": {
+							"count": "1",
+							"type": "creature"
+						}
+					},
+					"range": {
+						"units": "any"
+					},
+					"damage": {
+						"onSave": "half"
+					},
+					"save": {
+						"ability": [
+							"wis"
+						],
+						"dc": {
+							"formula": "8 + max(@abilities.dex.mod, @abilities.str.mod) + @prof"
+						},
+						"visible": true
+					},
+					"effects": [
+						{
+							"foundryId": "goadingAttack"
+						}
+					]
+				},
+				{
+					"name": "Extra Damage",
+					"type": "damage",
+					"activation": {
+						"type": "special",
 						"condition": "When you hit a creature with an attack roll"
 					},
 					"consumption": {
@@ -2736,11 +2903,17 @@
 					},
 					"target": {
 						"affects": {
-							"count": "1",
-							"type": "creature"
+							"type": "creature",
+							"count": "1"
 						}
 					},
+					"range": {
+						"units": "any"
+					},
 					"damage": {
+						"critical": {
+							"allow": true
+						},
 						"parts": [
 							{
 								"custom": {
@@ -2748,37 +2921,23 @@
 									"formula": "@scale.battle-master.superiority.die"
 								},
 								"types": [
-									"acid",
 									"bludgeoning",
+									"piercing",
+									"slashing",
+									"acid",
 									"cold",
 									"fire",
 									"force",
 									"lightning",
 									"necrotic",
-									"piercing",
 									"poison",
 									"psychic",
 									"radiant",
-									"slashing",
 									"thunder"
 								]
 							}
-						],
-						"onSave": "full"
-					},
-					"save": {
-						"ability": [
-							"wis"
-						],
-						"dc": {
-							"formula": "8 + max(@abilities.dex.mod, @abilities.str.mod) + @prof"
-						}
-					},
-					"effects": [
-						{
-							"foundryId": "goadingAttack"
-						}
-					]
+						]
+					}
 				}
 			],
 			"effects": [
@@ -2787,7 +2946,8 @@
 					"name": "Goaded",
 					"transfer": true,
 					"duration": {
-						"turns": 1
+						"units": "seconds",
+						"expiry": "sourceEnd"
 					},
 					"description": "The target has Disadvantage on attack rolls against targets other than you until the end of your next turn."
 				}
@@ -3331,209 +3491,262 @@
 			],
 			"effects": [
 				{
-					"foundryId": "investmentOfTheC",
-					"name": "Investment of Flight",
+					"foundryId": "investmentOfTh13",
+					"name": "Aerial",
+					"duration": {
+						"units": "seconds"
+					},
 					"changes": [
 						{
 							"key": "system.attributes.movement.fly",
-							"mode": "UPGRADE",
-							"value": 40
+							"value": 40,
+							"mode": "UPGRADE"
+						}
+					],
+					"descriptionEntries": [
+						{
+							"type": "entries",
+							"name": "Aerial or Aquatic",
+							"entries": [
+								"The familiar gains either a Fly Speed or a Swim Speed (your choice) of 40 feet."
+							]
 						}
 					]
 				},
 				{
-					"name": "Investment of Swimming",
+					"foundryId": "investmentOfTh14",
+					"name": "Aquatic",
+					"duration": {
+						"units": "seconds"
+					},
 					"changes": [
 						{
 							"key": "system.attributes.movement.swim",
-							"mode": "UPGRADE",
-							"value": 40
+							"value": 40,
+							"mode": "UPGRADE"
+						}
+					],
+					"descriptionEntries": [
+						{
+							"type": "entries",
+							"name": "Aerial or Aquatic",
+							"entries": [
+								"The familiar gains either a Fly Speed or a Swim Speed (your choice) of 40 feet."
+							]
+						}
+					]
+				},
+				{
+					"foundryId": "investmentOfTheC",
+					"name": "Resist Acid",
+					"duration": {
+						"value": 1,
+						"units": "turns",
+						"expiry": "turnStart"
+					},
+					"changes": [
+						{
+							"key": "system.traits.dr.value",
+							"value": "acid",
+							"mode": "ADD"
 						}
 					]
 				},
 				{
 					"foundryId": "investmentOfThe1",
-					"name": "Resist Acid",
+					"name": "Resist Bludgeoning",
 					"duration": {
-						"turns": 1
+						"value": 1,
+						"units": "turns",
+						"expiry": "turnStart"
 					},
 					"changes": [
 						{
 							"key": "system.traits.dr.value",
-							"mode": "ADD",
-							"value": "acid"
+							"value": "bludgeoning",
+							"mode": "ADD"
 						}
 					]
 				},
 				{
 					"foundryId": "investmentOfThe2",
-					"name": "Resist Bludgeoning",
+					"name": "Resist Cold",
 					"duration": {
-						"turns": 1
+						"value": 1,
+						"units": "turns",
+						"expiry": "turnStart"
 					},
 					"changes": [
 						{
 							"key": "system.traits.dr.value",
-							"mode": "ADD",
-							"value": "bludgeoning"
+							"value": "cold",
+							"mode": "ADD"
 						}
 					]
 				},
 				{
 					"foundryId": "investmentOfThe3",
-					"name": "Resist Cold",
+					"name": "Resist Fire",
 					"duration": {
-						"turns": 1
+						"value": 1,
+						"units": "turns",
+						"expiry": "turnStart"
 					},
 					"changes": [
 						{
 							"key": "system.traits.dr.value",
-							"mode": "ADD",
-							"value": "cold"
+							"value": "fire",
+							"mode": "ADD"
 						}
 					]
 				},
 				{
 					"foundryId": "investmentOfThe4",
-					"name": "Resist Fire",
+					"name": "Resist Force",
 					"duration": {
-						"turns": 1
+						"value": 1,
+						"units": "turns",
+						"expiry": "turnStart"
 					},
 					"changes": [
 						{
 							"key": "system.traits.dr.value",
-							"mode": "ADD",
-							"value": "fire"
+							"value": "force",
+							"mode": "ADD"
 						}
 					]
 				},
 				{
 					"foundryId": "investmentOfThe5",
-					"name": "Resist Force",
+					"name": "Resist Lightning",
 					"duration": {
-						"turns": 1
+						"value": 1,
+						"units": "turns",
+						"expiry": "turnStart"
 					},
 					"changes": [
 						{
 							"key": "system.traits.dr.value",
-							"mode": "ADD",
-							"value": "force"
+							"value": "lightning",
+							"mode": "ADD"
 						}
 					]
 				},
 				{
 					"foundryId": "investmentOfThe6",
-					"name": "Resist Lightning",
+					"name": "Resist Necrotic",
 					"duration": {
-						"turns": 1
+						"value": 1,
+						"units": "turns",
+						"expiry": "turnStart"
 					},
 					"changes": [
 						{
 							"key": "system.traits.dr.value",
-							"mode": "ADD",
-							"value": "lightning"
+							"value": "necrotic",
+							"mode": "ADD"
 						}
 					]
 				},
 				{
 					"foundryId": "investmentOfThe7",
-					"name": "Resist Necrotic",
+					"name": "Resist Piercing",
 					"duration": {
-						"turns": 1
+						"value": 1,
+						"units": "turns",
+						"expiry": "turnStart"
 					},
 					"changes": [
 						{
 							"key": "system.traits.dr.value",
-							"mode": "ADD",
-							"value": "necrotic"
+							"value": "piercing",
+							"mode": "ADD"
 						}
 					]
 				},
 				{
 					"foundryId": "investmentOfThe8",
-					"name": "Resist Piercing",
+					"name": "Resist Poison",
 					"duration": {
-						"turns": 1
+						"value": 1,
+						"units": "turns",
+						"expiry": "turnStart"
 					},
 					"changes": [
 						{
 							"key": "system.traits.dr.value",
-							"mode": "ADD",
-							"value": "piercing"
+							"value": "poison",
+							"mode": "ADD"
 						}
 					]
 				},
 				{
 					"foundryId": "investmentOfThe9",
-					"name": "Resist Poison",
+					"name": "Resist Psychic",
 					"duration": {
-						"turns": 1
+						"value": 1,
+						"units": "turns",
+						"expiry": "turnStart"
 					},
 					"changes": [
 						{
 							"key": "system.traits.dr.value",
-							"mode": "ADD",
-							"value": "poison"
+							"value": "psychic",
+							"mode": "ADD"
 						}
 					]
 				},
 				{
 					"foundryId": "investmentOfTh10",
-					"name": "Resist Psychic",
+					"name": "Resist Radiant",
 					"duration": {
-						"turns": 1
+						"value": 1,
+						"units": "turns",
+						"expiry": "turnStart"
 					},
 					"changes": [
 						{
 							"key": "system.traits.dr.value",
-							"mode": "ADD",
-							"value": "psychic"
+							"value": "radiant",
+							"mode": "ADD"
 						}
 					]
 				},
 				{
 					"foundryId": "investmentOfTh11",
-					"name": "Resist Radiant",
+					"name": "Resist Slashing",
 					"duration": {
-						"turns": 1
+						"value": 1,
+						"units": "turns",
+						"expiry": "turnStart"
 					},
 					"changes": [
 						{
 							"key": "system.traits.dr.value",
-							"mode": "ADD",
-							"value": "radiant"
+							"value": "slashing",
+							"mode": "ADD"
 						}
 					]
 				},
 				{
 					"foundryId": "investmentOfTh12",
-					"name": "Resist Slashing",
-					"duration": {
-						"turns": 1
-					},
-					"changes": [
-						{
-							"key": "system.traits.dr.value",
-							"mode": "ADD",
-							"value": "slashing"
-						}
-					]
-				},
-				{
-					"foundryId": "investmentOfTh13",
 					"name": "Resist Thunder",
 					"duration": {
-						"turns": 1
+						"value": 1,
+						"units": "turns",
+						"expiry": "turnStart"
 					},
 					"changes": [
 						{
 							"key": "system.traits.dr.value",
-							"mode": "ADD",
-							"value": "thunder"
+							"value": "thunder",
+							"mode": "ADD"
 						}
 					]
 				}
 			],
+			"ignoreSrdActivities": true,
+			"ignoreSrdEffects": true,
 			"migrationVersion": 3
 		},
 		{
@@ -3576,10 +3789,12 @@
 			"source": "XPHB",
 			"activities": [
 				{
+					"name": "Extra Damage",
 					"type": "damage",
+					"description": "Once per turn when you hit a creature with your pact weapon, you can deal an extra 1d6 Necrotic, Psychic, or Radiant damage (your choice) to the creature.",
 					"activation": {
-						"type": "",
-						"condition": "Once per turn when you hit a creature with your pact weapon"
+						"type": "special",
+						"condition": "When you hit a creature with your pact weapon"
 					},
 					"target": {
 						"affects": {
@@ -3587,7 +3802,13 @@
 							"type": "creature"
 						}
 					},
+					"range": {
+						"units": "any"
+					},
 					"damage": {
+						"critical": {
+							"allow": true
+						},
 						"parts": [
 							{
 								"number": 1,
@@ -3604,8 +3825,9 @@
 				{
 					"name": "Heal (Largest Hit Die)",
 					"type": "heal",
+					"description": "You can expend one of your Hit Point Dice to roll it and regain a number of Hit Points equal to the roll plus your Constitution modifier (minimum of 1 Hit Point).",
 					"activation": {
-						"type": "",
+						"type": "special",
 						"condition": "Once per turn when you hit a creature with your pact weapon"
 					},
 					"consumption": {
@@ -3628,7 +3850,7 @@
 						],
 						"custom": {
 							"enabled": true,
-							"formula": "@attributes.hd.largestAvailable + (max(1,@abilities.con.mod))"
+							"formula": "@consumed.hd + max(1, @abilities.con.mod)"
 						},
 						"scaling": {
 							"number": 1
@@ -3638,8 +3860,9 @@
 				{
 					"name": "Heal (Smallest Hit Die)",
 					"type": "heal",
+					"description": "You can expend one of your Hit Point Dice to roll it and regain a number of Hit Points equal to the roll plus your Constitution modifier (minimum of 1 Hit Point).",
 					"activation": {
-						"type": "",
+						"type": "special",
 						"condition": "Once per turn when you hit a creature with your pact weapon"
 					},
 					"consumption": {
@@ -3662,7 +3885,7 @@
 						],
 						"custom": {
 							"enabled": true,
-							"formula": "@attributes.hd.smallestAvailable + (max(1,@abilities.con.mod))"
+							"formula": "@consumed.hd + max(1, @abilities.con.mod)"
 						},
 						"scaling": {
 							"number": 1
@@ -3679,6 +3902,7 @@
 			"source": "XPHB",
 			"activities": [
 				{
+					"name": "Extra Damage",
 					"type": "damage",
 					"activation": {
 						"type": "bonus"
@@ -3697,6 +3921,9 @@
 						]
 					},
 					"damage": {
+						"critical": {
+							"allow": true
+						},
 						"parts": [
 							{
 								"custom": {
@@ -3704,18 +3931,18 @@
 									"formula": "@scale.battle-master.superiority.die"
 								},
 								"types": [
-									"acid",
 									"bludgeoning",
+									"piercing",
+									"slashing",
+									"acid",
 									"cold",
 									"fire",
 									"force",
 									"lightning",
 									"necrotic",
-									"piercing",
 									"poison",
 									"psychic",
 									"radiant",
-									"slashing",
 									"thunder"
 								]
 							}
@@ -3730,10 +3957,10 @@
 			"source": "XPHB",
 			"activities": [
 				{
-					"name": "Maneuver",
-					"type": "utility",
+					"name": "Extra Damage",
+					"type": "damage",
 					"activation": {
-						"type": "",
+						"type": "special",
 						"condition": "When you hit a creature with an attack roll"
 					},
 					"consumption": {
@@ -3752,13 +3979,39 @@
 					"target": {
 						"affects": {
 							"count": "1",
-							"type": "willing",
-							"special": "Can see or hear you"
+							"type": "creature"
 						}
 					},
-					"roll": {
-						"name": "Attack Bonus",
-						"formula": "@scale.battle-master.superiority.die"
+					"range": {
+						"units": "any"
+					},
+					"damage": {
+						"critical": {
+							"allow": true
+						},
+						"parts": [
+							{
+								"custom": {
+									"enabled": true,
+									"formula": "@scale.battle-master.superiority.die"
+								},
+								"types": [
+									"bludgeoning",
+									"piercing",
+									"slashing",
+									"acid",
+									"cold",
+									"fire",
+									"force",
+									"lightning",
+									"necrotic",
+									"poison",
+									"psychic",
+									"radiant",
+									"thunder"
+								]
+							}
+						]
 					}
 				}
 			],
@@ -4037,9 +4290,48 @@
 			"source": "XPHB",
 			"activities": [
 				{
+					"name": "Menace",
 					"type": "save",
 					"activation": {
-						"type": "",
+						"type": ""
+					},
+					"duration": {
+						"units": "round",
+						"value": "1",
+						"expiry": "sourceEnd"
+					},
+					"target": {
+						"affects": {
+							"count": "1",
+							"type": "creature"
+						}
+					},
+					"range": {
+						"units": "any"
+					},
+					"damage": {
+						"onSave": "half"
+					},
+					"save": {
+						"ability": [
+							"wis"
+						],
+						"dc": {
+							"formula": "8 + max(@abilities.dex.mod, @abilities.str.mod) + @prof"
+						},
+						"visible": true
+					},
+					"effects": [
+						{
+							"foundryId": "menacingAttack"
+						}
+					]
+				},
+				{
+					"name": "Extra Damage",
+					"type": "damage",
+					"activation": {
+						"type": "special",
 						"condition": "When you hit a creature with an attack roll"
 					},
 					"consumption": {
@@ -4061,7 +4353,13 @@
 							"type": "creature"
 						}
 					},
+					"range": {
+						"units": "any"
+					},
 					"damage": {
+						"critical": {
+							"allow": true
+						},
 						"parts": [
 							{
 								"custom": {
@@ -4069,45 +4367,31 @@
 									"formula": "@scale.battle-master.superiority.die"
 								},
 								"types": [
-									"acid",
 									"bludgeoning",
+									"piercing",
+									"slashing",
+									"acid",
 									"cold",
 									"fire",
 									"force",
 									"lightning",
 									"necrotic",
-									"piercing",
 									"poison",
 									"psychic",
 									"radiant",
-									"slashing",
 									"thunder"
 								]
 							}
-						],
-						"onSave": "full"
-					},
-					"save": {
-						"ability": [
-							"wis"
-						],
-						"dc": {
-							"formula": "8 + max(@abilities.dex.mod, @abilities.str.mod) + @prof"
-						}
-					},
-					"effects": [
-						{
-							"foundryId": "menacingAttack"
-						}
-					]
+						]
+					}
 				}
 			],
 			"effects": [
 				{
 					"foundryId": "menacingAttack",
-					"name": "Menaced",
+					"name": "Frightened",
 					"duration": {
-						"turns": 1
+						"units": "seconds"
 					},
 					"statuses": [
 						"frightened"
@@ -4491,52 +4775,39 @@
 					"name": "Pact Weapon",
 					"type": "enchantment",
 					"disabled": true,
-					"transfer": true,
+					"duration": {
+						"units": "seconds"
+					},
 					"changes": [
 						{
 							"key": "name",
-							"mode": "ADD",
-							"value": ", Pact Weapon"
+							"value": "{} (Pact Weapon)",
+							"mode": "OVERRIDE"
 						},
 						{
 							"key": "system.proficient",
-							"mode": "OVERRIDE",
-							"value": 1
+							"value": 1,
+							"mode": "OVERRIDE"
 						},
 						{
 							"key": "system.properties",
-							"mode": "ADD",
-							"value": "foc"
+							"value": "foc",
+							"mode": "ADD"
 						},
 						{
-							"key": "system.damage.base.types",
-							"mode": "ADD",
-							"value": "necrotic"
+							"key": "system.damage.types",
+							"value": "necrotic",
+							"mode": "ADD"
 						},
 						{
-							"key": "system.damage.base.types",
-							"mode": "ADD",
-							"value": "psychic"
+							"key": "system.damage.types",
+							"value": "psychic",
+							"mode": "ADD"
 						},
 						{
-							"key": "system.damage.base.types",
-							"mode": "ADD",
-							"value": "radiant"
-						},
-						{
-							"key": "system.damage.versatile.types",
-							"mode": "ADD",
-							"value": "necrotic"
-						},
-						{
-							"key": "system.damage.versatile.types",
-							"mode": "ADD",
-							"value": "psychic"
-						},
-						{
-							"key": "system.damage.versatile.types",
-							"mode": "ADD",
-							"value": "radiant"
+							"key": "system.damage.types",
+							"value": "radiant",
+							"mode": "ADD"
 						}
 					]
 				}
@@ -4566,6 +4837,9 @@
 						"value": "10",
 						"units": "ft"
 					},
+					"visibility": {
+						"requireMagic": true
+					},
 					"profiles": [
 						{
 							"cr": "0",
@@ -4582,7 +4856,10 @@
 						"celestial",
 						"fey",
 						"fiend"
-					]
+					],
+					"match": {
+						"disposition": true
+					}
 				},
 				{
 					"name": "Find Familiar (Expanded Options)",
@@ -4600,6 +4877,9 @@
 					"range": {
 						"value": "10",
 						"units": "ft"
+					},
+					"visibility": {
+						"requireMagic": true
 					},
 					"profiles": [
 						{
@@ -4631,7 +4911,10 @@
 						"celestial",
 						"fey",
 						"fiend"
-					]
+					],
+					"match": {
+						"disposition": true
+					}
 				}
 			],
 			"ignoreSrdActivities": true,
@@ -4785,9 +5068,10 @@
 			"source": "XPHB",
 			"activities": [
 				{
+					"name": "Add Bonus",
 					"type": "utility",
 					"activation": {
-						"type": "",
+						"type": "special",
 						"condition": "When you miss with an attack roll"
 					},
 					"consumption": {
@@ -4804,7 +5088,7 @@
 						]
 					},
 					"roll": {
-						"name": "Bonus",
+						"name": "Attack Bonus",
 						"formula": "@scale.battle-master.superiority.die"
 					}
 				}
@@ -4816,9 +5100,38 @@
 			"source": "XPHB",
 			"activities": [
 				{
+					"name": "Push",
 					"type": "save",
 					"activation": {
-						"type": "",
+						"type": ""
+					},
+					"target": {
+						"affects": {
+							"count": "1",
+							"type": "creature"
+						}
+					},
+					"range": {
+						"units": "any"
+					},
+					"damage": {
+						"onSave": "half"
+					},
+					"save": {
+						"ability": [
+							"str"
+						],
+						"dc": {
+							"formula": "8 + max(@abilities.dex.mod, @abilities.str.mod) + @prof"
+						},
+						"visible": true
+					}
+				},
+				{
+					"name": "Extra Damage",
+					"type": "damage",
+					"activation": {
+						"type": "special",
 						"condition": "When you hit a creature with an attack roll"
 					},
 					"consumption": {
@@ -4840,7 +5153,13 @@
 							"type": "creature"
 						}
 					},
+					"range": {
+						"units": "any"
+					},
 					"damage": {
+						"critical": {
+							"allow": true
+						},
 						"parts": [
 							{
 								"custom": {
@@ -4848,31 +5167,22 @@
 									"formula": "@scale.battle-master.superiority.die"
 								},
 								"types": [
-									"acid",
 									"bludgeoning",
+									"piercing",
+									"slashing",
+									"acid",
 									"cold",
 									"fire",
 									"force",
 									"lightning",
 									"necrotic",
-									"piercing",
 									"poison",
 									"psychic",
 									"radiant",
-									"slashing",
 									"thunder"
 								]
 							}
-						],
-						"onSave": "full"
-					},
-					"save": {
-						"ability": [
-							"str"
-						],
-						"dc": {
-							"formula": "8 + max(@abilities.dex.mod, @abilities.str.mod) + @prof"
-						}
+						]
 					}
 				}
 			],
@@ -5026,13 +5336,17 @@
 							"special": "Can see or hear you"
 						}
 					},
+					"range": {
+						"units": "ft",
+						"value": "30"
+					},
 					"healing": {
 						"types": [
 							"temphp"
 						],
 						"custom": {
 							"enabled": true,
-							"formula": "@scale.battle-master.superiority.die + (floor(@classes.fighter.levels/2))"
+							"formula": "@scale.battle-master.superiority.die + floor(@classes.fighter.levels / 2)"
 						},
 						"scaling": {
 							"number": 1
@@ -5117,7 +5431,8 @@
 						"type": ""
 					},
 					"restrictions": {
-						"allowMagical": true
+						"allowMagical": true,
+						"type": "spell"
 					},
 					"effects": [
 						{
@@ -5130,13 +5445,19 @@
 				{
 					"foundryId": "repellingBlast",
 					"type": "enchantment",
-					"disabled": true,
-					"transfer": true,
+					"duration": {
+						"units": "seconds"
+					},
 					"changes": [
 						{
 							"key": "name",
-							"mode": "ADD",
-							"value": ", Repelling"
+							"value": "{} (Repelling)",
+							"mode": "OVERRIDE"
+						},
+						{
+							"key": "system.description.value",
+							"value": "{}<hr><p>When you hit a Large or smaller creature with that cantrip, you can push the creature up to 10 feet straight away from you.</p>",
+							"mode": "OVERRIDE"
 						}
 					],
 					"description": "Choose one of your known Warlock cantrips that requires an attack roll. When you hit a Large or smaller creature with that cantrip, you can push the creature up to 10 feet straight away from you."
@@ -5908,7 +6229,7 @@
 			"source": "XPHB",
 			"activities": [
 				{
-					"name": "Riposte Damage",
+					"name": "Extra Damage",
 					"type": "damage",
 					"activation": {
 						"type": "reaction",
@@ -5933,7 +6254,13 @@
 							"type": "creature"
 						}
 					},
+					"range": {
+						"units": "touch"
+					},
 					"damage": {
+						"critical": {
+							"allow": true
+						},
 						"parts": [
 							{
 								"custom": {
@@ -5941,18 +6268,18 @@
 									"formula": "@scale.battle-master.superiority.die"
 								},
 								"types": [
-									"acid",
 									"bludgeoning",
+									"piercing",
+									"slashing",
+									"acid",
 									"cold",
 									"fire",
 									"force",
 									"lightning",
 									"necrotic",
-									"piercing",
 									"poison",
 									"psychic",
 									"radiant",
-									"slashing",
 									"thunder"
 								]
 							}
@@ -6056,6 +6383,8 @@
 					}
 				}
 			],
+			"ignoreSrdActivities": true,
+			"ignoreSrdEffects": true,
 			"migrationVersion": 3
 		},
 		{
@@ -6309,9 +6638,11 @@
 			"source": "XPHB",
 			"activities": [
 				{
+					"name": "Extra Damage",
 					"type": "damage",
 					"activation": {
-						"type": ""
+						"type": "special",
+						"condition": "When you hit a creature with a melee attack roll using a weapon or an Unarmed Strike"
 					},
 					"consumption": {
 						"targets": [
@@ -6341,18 +6672,18 @@
 									"formula": "@scale.battle-master.superiority.die"
 								},
 								"types": [
-									"acid",
 									"bludgeoning",
+									"piercing",
+									"slashing",
+									"acid",
 									"cold",
 									"fire",
 									"force",
 									"lightning",
 									"necrotic",
-									"piercing",
 									"poison",
 									"psychic",
 									"radiant",
-									"slashing",
 									"thunder"
 								]
 							}
@@ -6367,9 +6698,10 @@
 			"source": "XPHB",
 			"activities": [
 				{
+					"name": "Add Bonus",
 					"type": "utility",
 					"activation": {
-						"type": "",
+						"type": "special",
 						"condition": "When you make an Intelligence (History or Investigation) check or a Wisdom (Insight) check"
 					},
 					"consumption": {
@@ -6386,7 +6718,7 @@
 						]
 					},
 					"roll": {
-						"name": "Bonus",
+						"name": "Check Bonus",
 						"formula": "@scale.battle-master.superiority.die"
 					}
 				}
@@ -6432,6 +6764,8 @@
 					}
 				}
 			],
+			"ignoreSrdActivities": true,
+			"ignoreSrdEffects": true,
 			"migrationVersion": 3
 		},
 		{
@@ -6525,6 +6859,9 @@
 								}
 							}
 						]
+					},
+					"visibility": {
+						"requireMagic": true
 					}
 				}
 			],

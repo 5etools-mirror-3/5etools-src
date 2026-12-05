@@ -1,0 +1,899 @@
+{
+	"monster": [
+		{
+			"name": "Dire Elephant Seal",
+			"source": "MisMV2",
+			"page": 4,
+			"size": [
+				"H"
+			],
+			"type": "beast",
+			"alignment": [
+				"U"
+			],
+			"ac": [
+				16
+			],
+			"hp": {
+				"average": 136,
+				"formula": "13d12 + 52"
+			},
+			"speed": {
+				"walk": 30,
+				"swim": 60
+			},
+			"str": 22,
+			"dex": 11,
+			"con": 19,
+			"int": 2,
+			"wis": 12,
+			"cha": 8,
+			"passive": 11,
+			"cr": "6",
+			"trait": [
+				{
+					"name": "Hold Breath",
+					"entries": [
+						"The seal can hold its breath for 1 hour."
+					]
+				},
+				{
+					"name": "Stench",
+					"entries": [
+						"{@actSave con} {@dc 15}, any creature (other than a seal) that starts its turn in a 5-foot {@variantrule Emanation [Area of Effect]|XPHB|Emanation} originating from the seal. {@actSaveFail} The target has the {@condition Poisoned|XPHB} condition until the start of its next turn. {@actSaveSuccess} The target is immune to the Stench of all dire elephant seals for 1 hour."
+					]
+				}
+			],
+			"action": [
+				{
+					"name": "Multiattack",
+					"entries": [
+						"The seal makes two Slam attacks."
+					]
+				},
+				{
+					"name": "Slam",
+					"entries": [
+						"{@atkr m} {@hit 9}, reach 5 ft. {@h}17 ({@damage 2d10 + 6}) Bludgeoning damage."
+					]
+				},
+				{
+					"name": "Roar {@recharge 5}",
+					"entries": [
+						"{@actSave con} {@dc 15}, each creature in a 30-foot {@variantrule Emanation [Area of Effect]|XPHB|Emanation} originating from the seal. {@actSaveFail} 23 ({@damage 3d12 + 4}) Thunder damage, and the target has the {@condition Deafened|XPHB} condition until the start of the seal's next turn. {@actSaveSuccess} Half damage only."
+					]
+				}
+			],
+			"environment": [
+				"arctic",
+				"coastal"
+			],
+			"traitTags": [
+				"Hold Breath"
+			],
+			"actionTags": [
+				"Multiattack"
+			],
+			"damageTags": [
+				"B",
+				"T"
+			],
+			"miscTags": [
+				"AOE",
+				"MA"
+			],
+			"conditionInflict": [
+				"deafened",
+				"poisoned"
+			],
+			"savingThrowForced": [
+				"constitution"
+			],
+			"hasToken": true,
+			"hasFluff": true,
+			"hasFluffImages": true
+		},
+		{
+			"name": "Elea the Monster",
+			"isNamedCreature": true,
+			"source": "MisMV2",
+			"page": 6,
+			"size": [
+				"S"
+			],
+			"type": "monstrosity",
+			"alignment": [
+				"C",
+				"G"
+			],
+			"ac": [
+				13
+			],
+			"hp": {
+				"average": 31,
+				"formula": "7d6 + 7"
+			},
+			"speed": {
+				"walk": 30,
+				"climb": 30
+			},
+			"str": 12,
+			"dex": 16,
+			"con": 13,
+			"int": 10,
+			"wis": 17,
+			"cha": 15,
+			"skill": {
+				"perception": "+7",
+				"persuasion": "+6"
+			},
+			"senses": [
+				"Blindsight 30 ft.",
+				"Darkvision 60 ft."
+			],
+			"passive": 17,
+			"languages": [
+				"Common",
+				"Dwarvish"
+			],
+			"cr": "1",
+			"trait": [
+				{
+					"name": "Eye for Illusions",
+					"entries": [
+						"Elea automatically succeeds on Intelligence ({@skill Investigation|XPHB}) checks made to discern whether something is an illusion."
+					]
+				}
+			],
+			"action": [
+				{
+					"name": "Swipe",
+					"entries": [
+						"{@atkr m} {@hit 5}, reach 5 ft. {@h}6 ({@damage 1d6 + 3}) Slashing damage."
+					]
+				},
+				{
+					"name": "Cryptic Chant {@recharge}",
+					"entries": [
+						"{@actSave int} {@dc 13}, each creature in a 60-foot {@variantrule Emanation [Area of Effect]|XPHB|Emanation} originating from Elea. {@actSaveFail} 7 ({@damage 1d8 + 3}) Psychic damage. {@actSaveSuccess} Half damage."
+					]
+				}
+			],
+			"bonus": [
+				{
+					"name": "Big Grin",
+					"entries": [
+						"{@actSave wis} {@dc 13}, one creature Elea can see within 30 feet of themselves. {@actSaveFail} The target has the {@condition Charmed|XPHB} condition for 1 minute. While {@condition Charmed|XPHB}, the target peppers its ordinary speech with lucky numbers. The effect ends early if the target takes any damage."
+					]
+				}
+			],
+			"senseTags": [
+				"B",
+				"D"
+			],
+			"languageTags": [
+				"C",
+				"D"
+			],
+			"damageTags": [
+				"S",
+				"Y"
+			],
+			"miscTags": [
+				"AOE",
+				"MA"
+			],
+			"conditionInflict": [
+				"charmed"
+			],
+			"savingThrowForced": [
+				"intelligence",
+				"wisdom"
+			],
+			"hasToken": true,
+			"hasFluff": true,
+			"hasFluffImages": true
+		},
+		{
+			"name": "Minnie",
+			"isNamedCreature": true,
+			"source": "MisMV2",
+			"page": 11,
+			"size": [
+				"T"
+			],
+			"type": "monstrosity",
+			"alignment": [
+				"U"
+			],
+			"ac": [
+				13
+			],
+			"hp": {
+				"average": 7,
+				"formula": "3d4"
+			},
+			"speed": {
+				"walk": 60,
+				"climb": 30
+			},
+			"str": 3,
+			"dex": 16,
+			"con": 10,
+			"int": 5,
+			"wis": 10,
+			"cha": 12,
+			"save": {
+				"dex": "+5"
+			},
+			"skill": {
+				"perception": "+2",
+				"stealth": "+5"
+			},
+			"senses": [
+				"Darkvision 60 ft."
+			],
+			"passive": 12,
+			"resist": [
+				"cold"
+			],
+			"languages": [
+				"understands Common but can't speak"
+			],
+			"cr": "1/8",
+			"trait": [
+				{
+					"name": "Jumps So High",
+					"entries": [
+						"Minnie's {@variantrule Long Jump|XPHB} is up to 20 feet, and her {@variantrule High Jump|XPHB} is up to 10 feet with or without a running start."
+					]
+				}
+			],
+			"action": [
+				{
+					"name": "Scratch",
+					"entries": [
+						"{@atkr m} {@hit 5}, reach 5 ft. {@h}5 ({@damage 1d4 + 3}) Slashing damage, or 8 ({@damage 2d4 + 3}) Slashing damage while under the effect of Fur-ious."
+					]
+				},
+				{
+					"name": "Looks So Cute",
+					"entries": [
+						"{@actSave wis} {@dc 11}, each creature in a 5-foot {@variantrule Emanation [Area of Effect]|XPHB|Emanation} originating from Minnie. {@actSaveFail} The target has the {@condition Charmed|XPHB} condition until the start of Minnie's next turn. While {@condition Charmed|XPHB}, the target has the {@condition Incapacitated|XPHB} condition and moves on its turn toward Minnie by the shortest and most direct route, trying to get within 5 feet of her to pet her. The effect ends on the target if it takes any damage. {@actSaveSuccess} The target is immune to Minnie's Looks So Cute for 24 hours."
+					]
+				}
+			],
+			"bonus": [
+				{
+					"name": "Runs So Fast",
+					"entries": [
+						"Minnie takes the {@action Dash|XPHB} action."
+					]
+				}
+			],
+			"reaction": [
+				{
+					"name": "Fur-ious",
+					"entries": [
+						"{@actTrigger} A creature Minnie can see leaves her reach using its action, its {@variantrule Bonus Action|XPHB}, its {@variantrule Reaction|XPHB}, or one of its speeds. {@actResponse} Minnie puffs out her fur until the end of her next turn, changing in size from Tiny to Small. While Small, Minnie doubles her damage dice for Scratch (included in Scratch). If Minnie lacks the room to become Small, she attains the maximum size possible in the space available."
+					]
+				}
+			],
+			"senseTags": [
+				"D"
+			],
+			"languageTags": [
+				"C",
+				"CS"
+			],
+			"damageTags": [
+				"S"
+			],
+			"miscTags": [
+				"AOE",
+				"MA"
+			],
+			"conditionInflict": [
+				"charmed",
+				"incapacitated"
+			],
+			"savingThrowForced": [
+				"wisdom"
+			],
+			"hasToken": true,
+			"hasFluff": true,
+			"hasFluffImages": true
+		},
+		{
+			"name": "Monster Ball",
+			"source": "MisMV2",
+			"page": 13,
+			"size": [
+				"L"
+			],
+			"type": "monstrosity",
+			"alignment": [
+				"U"
+			],
+			"ac": [
+				14
+			],
+			"hp": {
+				"average": 91,
+				"formula": "14d10 + 14"
+			},
+			"speed": {
+				"walk": 40,
+				"climb": 40
+			},
+			"str": 18,
+			"dex": 14,
+			"con": 12,
+			"int": 3,
+			"wis": 11,
+			"cha": 8,
+			"senses": [
+				"Blindsight 60 ft."
+			],
+			"passive": 10,
+			"cr": "5",
+			"trait": [
+				{
+					"name": "Spider Climb",
+					"entries": [
+						"The monster ball can climb difficult surfaces, including along ceilings, without needing to make an ability check."
+					]
+				},
+				{
+					"name": "Sticky Ball",
+					"entries": [
+						"The monster ball adheres to anything that touches it. A Huge or smaller creature adhered to the monster ball has the {@condition Grappled|XPHB} condition (escape {@dc 15}). Ability checks made to escape this grapple have {@variantrule Disadvantage|XPHB}."
+					]
+				}
+			],
+			"action": [
+				{
+					"name": "Multiattack",
+					"entries": [
+						"The monster ball makes two Tendril attacks."
+					]
+				},
+				{
+					"name": "Tendril",
+					"entries": [
+						"{@atkr m} {@hit 7} (with {@variantrule Advantage|XPHB} if the target is {@condition Grappled|XPHB} by the monster ball), reach 5 ft. {@h}11 ({@damage 2d6 + 4}) Bludgeoning damage plus 2 ({@damage 1d4}) Acid damage, and if the target is a Huge or smaller creature that isn't already {@condition Grappled|XPHB} by the monster ball, it has the {@condition Grappled|XPHB} condition (escape {@dc 15}) from one of the monster ball's four tendrils. Ability checks made to escape this grapple have {@variantrule Disadvantage|XPHB}."
+					]
+				}
+			],
+			"bonus": [
+				{
+					"name": "Luring Aroma",
+					"entries": [
+						"{@actSave wis} {@dc 12}, each creature in a 30-foot {@variantrule Emanation [Area of Effect]|XPHB|Emanation} originating from the monster ball. {@actSaveFail} The target has the {@condition Charmed|XPHB} condition until the end of its next turn. While {@condition Charmed|XPHB}, the target has the {@condition Incapacitated|XPHB} condition, and if the target is more than 5 feet from the monster ball, the target moves on its turn toward the monster ball by the shortest and most direct route, trying to get within 5 feet of the monster ball. {@actSaveSuccess} The target is immune to this monster ball's Luring Aroma for 24 hours."
+					]
+				}
+			],
+			"environment": [
+				"underdark",
+				"urban"
+			],
+			"traitTags": [
+				"Spider Climb"
+			],
+			"senseTags": [
+				"B"
+			],
+			"actionTags": [
+				"Multiattack"
+			],
+			"damageTags": [
+				"A",
+				"B"
+			],
+			"miscTags": [
+				"AOE",
+				"MA"
+			],
+			"conditionInflict": [
+				"charmed",
+				"grappled",
+				"incapacitated"
+			],
+			"savingThrowForced": [
+				"wisdom"
+			],
+			"hasToken": true,
+			"hasFluff": true,
+			"hasFluffImages": true
+		},
+		{
+			"name": "Octo-Plus",
+			"source": "MisMV2",
+			"page": 15,
+			"size": [
+				"G"
+			],
+			"type": "aberration",
+			"alignment": [
+				"C",
+				"E"
+			],
+			"ac": [
+				16
+			],
+			"hp": {
+				"average": 212,
+				"formula": "17d20 + 34"
+			},
+			"speed": {
+				"walk": 60,
+				"swim": 90
+			},
+			"initiative": {
+				"proficiency": 1
+			},
+			"str": 21,
+			"dex": 20,
+			"con": 14,
+			"int": 18,
+			"wis": 15,
+			"cha": 10,
+			"save": {
+				"str": "+9",
+				"dex": "+9",
+				"con": "+6",
+				"int": "+8"
+			},
+			"skill": {
+				"perception": "+6",
+				"stealth": "+9"
+			},
+			"senses": [
+				"Blindsight 120 ft."
+			],
+			"passive": 16,
+			"cr": "12",
+			"trait": [
+				{
+					"name": "Amphibious",
+					"entries": [
+						"The octo-plus can breathe air and water."
+					]
+				},
+				{
+					"name": "Pack Tactics",
+					"entries": [
+						"The octo-plus has {@variantrule Advantage|XPHB} on an attack roll against a creature if at least one of the octo-plus's allies is within 5 feet of the creature and the ally doesn't have the {@condition Incapacitated|XPHB} condition."
+					]
+				}
+			],
+			"action": [
+				{
+					"name": "Multiattack",
+					"entries": [
+						"The octo-plus makes three Tentacle attacks."
+					]
+				},
+				{
+					"name": "Tentacle",
+					"entries": [
+						"{@atkr m} {@hit 9}, reach 15 ft. {@h}23 ({@damage 4d8 + 5}) Bludgeoning damage, and if the target is Huge or smaller, it has the {@condition Grappled|XPHB} condition (escape {@dc 17}) from one of the octo-plus's five tentacles."
+					]
+				}
+			],
+			"bonus": [
+				{
+					"name": "Swallow",
+					"entries": [
+						"{@actSave str} {@dc 17}, one target {@condition Grappled|XPHB} by the octo-plus (the octo-plus can have up to one Huge target or three Large or smaller targets swallowed at a time). {@actSaveFail} The target is swallowed by the octo-plus and no longer {@condition Grappled|XPHB}. A swallowed target has the {@condition Restrained|XPHB} condition and {@variantrule Cover|XPHB|Total Cover} against attacks and other effects originating outside the octo-plus; a swallowed creature is {@hazard Suffocation|XPHB|suffocating} and takes 17 ({@damage 5d6}) Acid damage at the start of each of its turns. A swallowed nonmagical object is destroyed after 1 minute.",
+						"If the octo-plus takes 25 damage or more on a single turn from a target inside it, the octo-plus must succeed on a {@dc 17} Constitution saving throw at the end of that turn or regurgitate all swallowed targets, each of which falls in a space within 10 feet of the octo-plus with the {@condition Prone|XPHB} condition. If the octo-plus dies, any swallowed creature no longer has the {@condition Restrained|XPHB} condition and can escape from the corpse using 15 feet of movement, exiting {@condition Prone|XPHB}."
+					]
+				}
+			],
+			"reaction": [
+				{
+					"name": "Ravenous Sprint",
+					"entries": [
+						"{@actTrigger} The octo-plus takes damage from a creature it can see within 60 feet of itself. {@actResponse} The octo-plus moves up to its {@variantrule Speed|XPHB} toward the triggering creature and makes one Tentacle attack against it."
+					]
+				}
+			],
+			"environment": [
+				"coastal",
+				"underwater"
+			],
+			"treasure": [
+				"any"
+			],
+			"traitTags": [
+				"Amphibious",
+				"Pack Tactics"
+			],
+			"senseTags": [
+				"B"
+			],
+			"actionTags": [
+				"Multiattack",
+				"Swallow",
+				"Tentacles"
+			],
+			"damageTags": [
+				"A",
+				"B"
+			],
+			"miscTags": [
+				"MA",
+				"RCH"
+			],
+			"conditionInflict": [
+				"grappled",
+				"prone",
+				"restrained"
+			],
+			"savingThrowForced": [
+				"constitution",
+				"strength"
+			],
+			"hasToken": true,
+			"hasFluff": true,
+			"hasFluffImages": true
+		},
+		{
+			"name": "Pengu-Z",
+			"isNamedCreature": true,
+			"source": "MisMV2",
+			"page": 18,
+			"size": [
+				"S"
+			],
+			"type": "undead",
+			"alignment": [
+				"N"
+			],
+			"ac": [
+				15
+			],
+			"hp": {
+				"average": 58,
+				"formula": "13d6 + 13"
+			},
+			"speed": {
+				"walk": 30
+			},
+			"str": 16,
+			"dex": 17,
+			"con": 12,
+			"int": 12,
+			"wis": 15,
+			"cha": 13,
+			"save": {
+				"wis": "+4"
+			},
+			"skill": {
+				"perception": "+4",
+				"survival": "+4"
+			},
+			"senses": [
+				"Darkvision 60 ft."
+			],
+			"passive": 14,
+			"immune": [
+				"cold",
+				"poison"
+			],
+			"conditionImmune": [
+				"exhaustion",
+				"poisoned"
+			],
+			"languages": [
+				"Common"
+			],
+			"cr": "4",
+			"trait": [
+				{
+					"name": "Ice Walk",
+					"entries": [
+						"Pengu-Z can move across and climb icy surfaces without needing to make an ability check. Additionally, {@variantrule Difficult Terrain|XPHB} composed of ice or snow doesn't cost him extra movement."
+					]
+				},
+				{
+					"name": "Undead Fortitude",
+					"entries": [
+						"If damage reduces Pengu-Z to 0 {@variantrule Hit Points|XPHB}, he makes a Constitution saving throw ({@dc 5} plus the damage taken) unless the damage is Radiant or from a {@variantrule Critical Hit|XPHB}. On a successful save, Pengu-Z drops to 1 {@variantrule Hit Points|XPHB|Hit Point} instead."
+					]
+				}
+			],
+			"action": [
+				{
+					"name": "Multiattack",
+					"entries": [
+						"Pengu-Z makes two Frosty Feather attacks."
+					]
+				},
+				{
+					"name": "Frosty Feather",
+					"entries": [
+						"{@atkr m} {@hit 5}, reach 5 ft. {@h}10 ({@damage 2d6 + 3}) Slashing damage plus 4 ({@damage 1d8}) Cold damage."
+					]
+				},
+				{
+					"name": "Deep Freeze {@recharge 5}",
+					"entries": [
+						"Pengu-Z freezes the air in a 5-foot {@variantrule Cube [Area of Effect]|XPHB|Cube} he can see within 60 feet, making that area {@variantrule Difficult Terrain|XPHB}. This effect lasts while Pengu-Z maintains {@status Concentration|XPHB} on it, up to 1 minute. {@actSave con} {@dc 11}, any creature that starts its turn in that area or enters it for the first time on a turn. {@actSaveFail} 7 ({@damage 2d6}) Cold damage, and the target has the {@condition Paralyzed|XPHB} condition. The target repeats the save at the end of each of its turns, ending the effect on itself on a success or when the effect ends."
+					]
+				}
+			],
+			"bonus": [
+				{
+					"name": "Freeze Tree",
+					"entries": [
+						"Pengu-Z uses his Frosty Feather to magically mark a tree within 5 feet of himself for 1 hour. The ground surrounding that tree freezes in a 10-foot {@variantrule Emanation [Area of Effect]|XPHB|Emanation} originating from the tree. That area is {@variantrule Difficult Terrain|XPHB}."
+					]
+				},
+				{
+					"name": "Unusual Zombie Sounds",
+					"entries": [
+						"{@actSave wis} {@dc 12}, each creature in a 30-foot {@variantrule Emanation [Area of Effect]|XPHB|Emanation} originating from Pengu-Z that can hear Pengu-Z. {@actSaveFail} The target has the {@condition Frightened|XPHB} condition until the start of Pengu-Z's next turn."
+					]
+				}
+			],
+			"traitTags": [
+				"Undead Fortitude"
+			],
+			"senseTags": [
+				"D"
+			],
+			"actionTags": [
+				"Multiattack"
+			],
+			"languageTags": [
+				"C"
+			],
+			"damageTags": [
+				"C",
+				"S"
+			],
+			"miscTags": [
+				"AOE",
+				"MA"
+			],
+			"conditionInflict": [
+				"frightened",
+				"paralyzed"
+			],
+			"savingThrowForced": [
+				"constitution",
+				"wisdom"
+			],
+			"hasToken": true,
+			"hasFluff": true,
+			"hasFluffImages": true
+		},
+		{
+			"name": "Retanglosaurus",
+			"source": "MisMV2",
+			"page": 20,
+			"size": [
+				"G"
+			],
+			"type": "dragon",
+			"alignment": [
+				"C",
+				"N"
+			],
+			"ac": [
+				16
+			],
+			"hp": {
+				"average": 175,
+				"formula": "14d20 + 28"
+			},
+			"speed": {
+				"walk": 40,
+				"climb": 30
+			},
+			"str": 15,
+			"dex": 19,
+			"con": 14,
+			"int": 12,
+			"wis": 8,
+			"cha": 18,
+			"save": {
+				"dex": "+8",
+				"con": "+6"
+			},
+			"skill": {
+				"acrobatics": "+8",
+				"perception": "+3",
+				"stealth": "+8"
+			},
+			"senses": [
+				"Blindsight 60 ft.",
+				"Darkvision 120 ft."
+			],
+			"passive": 13,
+			"immune": [
+				"fire"
+			],
+			"languages": [
+				"Common",
+				"Draconic"
+			],
+			"cr": "9",
+			"trait": [
+				{
+					"name": "Magic Resistance",
+					"entries": [
+						"The retanglosaurus has {@variantrule Advantage|XPHB} on saving throws against spells and other magical effects."
+					]
+				},
+				{
+					"name": "Snack Sensitivity",
+					"entries": [
+						"When presented with a snack, the retanglosaurus has {@variantrule Disadvantage|XPHB} on ability checks and attack rolls until the end of its next turn."
+					]
+				}
+			],
+			"action": [
+				{
+					"name": "Multiattack",
+					"entries": [
+						"The retanglosaurus makes three Rend attacks. It can replace one attack with a use of Flaming Hairball."
+					]
+				},
+				{
+					"name": "Rend",
+					"entries": [
+						"{@atkr m} {@hit 8}, reach 15 ft. {@h}15 ({@damage 2d10 + 4}) Slashing damage plus 4 ({@damage 1d8}) Fire damage."
+					]
+				},
+				{
+					"name": "Flaming Hairball",
+					"entries": [
+						"{@atkr r} {@hit 8}, range 60 ft. {@h}20 ({@damage 3d10 + 4}) Fire damage, and the target starts {@hazard burning|XPHB}. While burning, the target's {@variantrule Speed|XPHB} is 0."
+					]
+				}
+			],
+			"environment": [
+				"mountain"
+			],
+			"treasure": [
+				"any"
+			],
+			"traitTags": [
+				"Magic Resistance"
+			],
+			"senseTags": [
+				"B",
+				"SD"
+			],
+			"actionTags": [
+				"Multiattack"
+			],
+			"languageTags": [
+				"C",
+				"DR"
+			],
+			"damageTags": [
+				"F",
+				"S"
+			],
+			"miscTags": [
+				"MA",
+				"RA",
+				"RCH"
+			],
+			"hasToken": true,
+			"hasFluff": true,
+			"hasFluffImages": true
+		},
+		{
+			"name": "The Green Chef",
+			"isNamedCreature": true,
+			"source": "MisMV2",
+			"page": 8,
+			"size": [
+				"M"
+			],
+			"type": "fey",
+			"alignment": [
+				"C",
+				"N"
+			],
+			"ac": [
+				14
+			],
+			"hp": {
+				"average": 71,
+				"formula": "11d8 + 22"
+			},
+			"speed": {
+				"walk": 30
+			},
+			"str": 18,
+			"dex": 14,
+			"con": 15,
+			"int": 12,
+			"wis": 17,
+			"cha": 10,
+			"save": {
+				"con": "+5",
+				"wis": "+6"
+			},
+			"skill": {
+				"insight": "+6",
+				"medicine": "+6",
+				"nature": "+4",
+				"perception": "+6"
+			},
+			"senses": [
+				"Darkvision 60 ft."
+			],
+			"passive": 16,
+			"resist": [
+				"cold",
+				"fire"
+			],
+			"languages": [
+				"Common",
+				"Sylvan"
+			],
+			"cr": "5",
+			"action": [
+				{
+					"name": "Multiattack",
+					"entries": [
+						"The Green Chef makes three Bash attacks and one Freeze Dry attack."
+					]
+				},
+				{
+					"name": "Bash",
+					"entries": [
+						"{@atkr m} {@hit 7}, reach 5 ft. {@h}7 ({@damage 1d6 + 4}) Bludgeoning damage, or 11 ({@damage 2d6 + 4}) Bludgeoning damage while under the effect of Enlarge."
+					]
+				},
+				{
+					"name": "Freeze Dry",
+					"entries": [
+						"{@atkr r} {@hit 6}, range 60 ft. {@h}16 ({@damage 2d12 + 3}) Cold damage. Until the end of the target's next turn, the target's {@variantrule Speed|XPHB} is halved; the target can't take {@variantrule Reaction|XPHB|Reactions}; and it can take either an action or a {@variantrule Bonus Action|XPHB} on its turn, not both."
+					]
+				}
+			],
+			"bonus": [
+				{
+					"name": "Enlarge (1/Day)",
+					"entries": [
+						"For 1 minute, the Green Chef magically increases in size, along with anything he is wearing or carrying. While enlarged, the Green Chef is Large, doubles his damage dice on Strength-based attacks (included in the attacks), and makes Strength checks and Strength saving throws with {@variantrule Advantage|XPHB}. If the Green Chef lacks the room to become Large, he attains the maximum size possible in the space available."
+					]
+				},
+				{
+					"name": "Hearty Meal (2/Day)",
+					"entries": [
+						"The Green Chef feeds a creature he can see within 30 feet of himself. The target regains 11 ({@dice 2d10}) {@variantrule Hit Points|XPHB}."
+					]
+				}
+			],
+			"senseTags": [
+				"D"
+			],
+			"actionTags": [
+				"Multiattack"
+			],
+			"languageTags": [
+				"C",
+				"S"
+			],
+			"damageTags": [
+				"B",
+				"C"
+			],
+			"miscTags": [
+				"MA",
+				"RA"
+			],
+			"hasToken": true,
+			"hasFluff": true,
+			"hasFluffImages": true
+		}
+	]
+}

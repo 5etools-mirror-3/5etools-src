@@ -1066,7 +1066,7 @@
 							}
 						}
 					},
-					"title": "Max Prepared Spells"
+					"name": "Prepared Spells"
 				}
 			],
 			"migrationVersion": 3
@@ -1106,7 +1106,7 @@
 							}
 						}
 					},
-					"title": "Superiority Dice"
+					"name": "Superiority Dice"
 				}
 			],
 			"migrationVersion": 3
@@ -1189,6 +1189,7 @@
 			"source": "XPHB",
 			"className": "Druid",
 			"classSource": "XPHB",
+			"identifier": "circle-stars",
 			"advancement": [
 				{
 					"type": "ScaleValue",
@@ -1206,7 +1207,7 @@
 							}
 						}
 					},
-					"title": "Starry Form Die"
+					"name": "Starry Form Die"
 				}
 			],
 			"migrationVersion": 3
@@ -1221,6 +1222,7 @@
 				{
 					"type": "ScaleValue",
 					"configuration": {
+						"identifier": "cantrips",
 						"type": "number",
 						"scale": {
 							"3": {
@@ -1231,7 +1233,7 @@
 							}
 						}
 					},
-					"title": "Cantrips"
+					"name": "Cantrips"
 				},
 				{
 					"type": "ScaleValue",
@@ -1263,7 +1265,7 @@
 							"14": {
 								"value": 10
 							},
-							"17": {
+							"16": {
 								"value": 11
 							},
 							"19": {
@@ -1274,7 +1276,7 @@
 							}
 						}
 					},
-					"title": "Prepared Spells"
+					"name": "Spells Prepared"
 				}
 			],
 			"migrationVersion": 3
@@ -1374,7 +1376,7 @@
 							}
 						}
 					},
-					"title": "Psionic Energy Die"
+					"name": "Psionic Energy Die"
 				}
 			],
 			"migrationVersion": 3
@@ -1418,7 +1420,7 @@
 							}
 						}
 					},
-					"title": "Psionic Power"
+					"name": "Psionic Power"
 				}
 			],
 			"migrationVersion": 3
@@ -2849,7 +2851,7 @@
 			},
 			"activities": [
 				{
-					"name": "Expend Rage",
+					"name": "Activate",
 					"type": "utility",
 					"activation": {
 						"type": "bonus",
@@ -3406,7 +3408,8 @@
 				{
 					"type": "save",
 					"activation": {
-						"type": ""
+						"type": "special",
+						"condition": "When you drop to 0 Hit Points while your Rage is active and don't die outright"
 					},
 					"consumption": {
 						"targets": [
@@ -3430,7 +3433,8 @@
 						],
 						"dc": {
 							"formula": "10 + (@item.uses.spent * 5)"
-						}
+						},
+						"visible": true
 					}
 				},
 				{
@@ -3540,8 +3544,7 @@
 					"name": "Recharge Rage on Initiative",
 					"type": "utility",
 					"activation": {
-						"type": "",
-						"condition": "When you roll initiative"
+						"type": "encounter"
 					},
 					"consumption": {
 						"targets": [
@@ -3743,6 +3746,7 @@
 			"level": 7,
 			"activities": [
 				{
+					"name": "Counter",
 					"type": "utility",
 					"activation": {
 						"type": "reaction",
@@ -3869,6 +3873,7 @@
 			"className": "Cleric",
 			"classSource": "XPHB",
 			"level": 2,
+			"identifier": "channel-divinity-cleric",
 			"system": {
 				"uses.max": "@scale.cleric.channel-divinity",
 				"uses.recovery": [
@@ -3897,6 +3902,7 @@
 				{
 					"name": "Divine Spark: Heal",
 					"type": "heal",
+					"description": "As a &Reference[Magic] action, you point your Holy Symbol at another creature you can see within 30 feet of yourself and focus divine energy at it. Roll 1d8 and add your Wisdom modifier. You either restore Hit Points to the creature equal to that total or force the creature to make a Constitution saving throw. On a failed save, the creature takes Necrotic or Radiant damage (your choice) equal to that total. On a successful save, the creature takes half as much damage (round down). You roll an additional d8 when you reach Cleric levels 7 (2d8), 13 (3d8), and 18 (4d8).",
 					"activation": {
 						"type": "action"
 					},
@@ -3936,11 +3942,15 @@
 							"number": 1
 						},
 						"bonus": "@abilities.wis.mod"
+					},
+					"visibility": {
+						"requireMagic": true
 					}
 				},
 				{
 					"name": "Divine Spark: Save",
 					"type": "save",
+					"description": "As a &Reference[Magic] action, you point your Holy Symbol at another creature you can see within 30 feet of yourself and focus divine energy at it. Roll 1d8 and add your Wisdom modifier. You either restore Hit Points to the creature equal to that total or force the creature to make a Constitution saving throw. On a failed save, the creature takes Necrotic or Radiant damage (your choice) equal to that total. On a successful save, the creature takes half as much damage (round down). You roll an additional d8 when you reach Cleric levels 7 (2d8), 13 (3d8), and 18 (4d8).",
 					"activation": {
 						"type": "action"
 					},
@@ -3991,14 +4001,17 @@
 						],
 						"dc": {
 							"calculation": "spellcasting"
-						}
+						},
+						"visible": true
+					},
+					"visibility": {
+						"requireMagic": true
 					}
 				}
 			],
 			"advancement": [
 				{
 					"type": "ScaleValue",
-					"title": "Divine Spark Die Count",
 					"configuration": {
 						"identifier": "spark",
 						"type": "number",
@@ -4016,7 +4029,8 @@
 								"value": 4
 							}
 						}
-					}
+					},
+					"name": "Divine Spark Die Count"
 				}
 			],
 			"ignoreSrdActivities": true,
@@ -4033,6 +4047,7 @@
 				{
 					"name": "Turn Undead",
 					"type": "save",
+					"description": "As a &Reference[Magic] action, you present your Holy Symbol and censure Undead creatures. Each Undead of your choice within 30 feet of you must make a Wisdom saving throw. If the creature fails its save, it has the &Reference[Frightened apply=false] and &Reference[Incapacitated apply=false] conditions for 1 minute. For that duration, it tries to move as far from you as it can on its turns. This effect ends early on the creature if it takes any damage, if you have the Incapacitated condition, or if you die.",
 					"activation": {
 						"type": "action"
 					},
@@ -4068,7 +4083,12 @@
 						],
 						"dc": {
 							"calculation": "spellcasting"
-						}
+						},
+						"visible": true
+					},
+					"visibility": {
+						"identifier": "cleric",
+						"requireMagic": true
 					},
 					"effects": [
 						{
@@ -4082,13 +4102,15 @@
 					"foundryId": "turnUndead",
 					"name": "Turned",
 					"duration": {
-						"seconds": 60
+						"value": 1,
+						"units": "minutes"
 					},
 					"statuses": [
 						"frightened",
 						"incapacitated"
 					],
-					"description": "For that duration, it tries to move as far from you as it can on its turns. This effect ends early on the creature if it takes any damage, if you have the Incapacitated condition, or if you die."
+					"description": "For that duration, it tries to move as far from you as it can on its turns. This effect ends early on the creature if it takes any damage, if you have the Incapacitated condition, or if you die.",
+					"showIcon": 2
 				}
 			],
 			"ignoreSrdActivities": true,
@@ -4103,8 +4125,9 @@
 			"level": 5,
 			"activities": [
 				{
-					"name": "Channel Divinity: Turn Undead",
+					"name": "Sear Undead",
 					"type": "save",
+					"description": "As a &Reference[Magic] action, you present your Holy Symbol and censure Undead creatures. Each Undead of your choice within 30 feet of you must make a Wisdom saving throw. If the creature fails its save, it has the &Reference[Frightened apply=false] and &Reference[Incapacitated apply=false] conditions for 1 minute. For that duration, it tries to move as far from you as it can on its turns. This effect ends early on the creature if it takes any damage, if you have the Incapacitated condition, or if you die. Whenever you use Turn Undead, you can roll a number of d8s equal to your Wisdom modifier (minimum of 1d8, currently [[lookup @abilities.wis.mod]]) and add the rolls together. Each Undead that fails its saving throw against that use of Turn Undead takes Radiant damage equal to the roll's total. This damage doesn't end the turn effect.",
 					"activation": {
 						"type": "action"
 					},
@@ -4122,30 +4145,28 @@
 						]
 					},
 					"target": {
-						"template": {
-							"units": "ft",
-							"type": "radius",
-							"size": "30"
-						},
 						"affects": {
-							"choice": true,
 							"type": "creature",
-							"special": "Undead"
+							"special": "Undead of your choice"
 						}
 					},
+					"range": {
+						"units": "ft",
+						"value": "30"
+					},
 					"damage": {
+						"onSave": "none",
 						"parts": [
 							{
 								"custom": {
 									"enabled": true,
-									"formula": "(@abilities.wis.mod)d8"
+									"formula": "(max(1, @abilities.wis.mod))d8"
 								},
 								"types": [
 									"radiant"
 								]
 							}
-						],
-						"onSave": "none"
+						]
 					},
 					"save": {
 						"ability": [
@@ -4153,7 +4174,15 @@
 						],
 						"dc": {
 							"calculation": "spellcasting"
-						}
+						},
+						"visible": true
+					},
+					"visibility": {
+						"identifier": "cleric",
+						"level": {
+							"min": 5
+						},
+						"requireMagic": true
 					},
 					"effects": [
 						{
@@ -4165,14 +4194,17 @@
 			"effects": [
 				{
 					"foundryId": "searUndead",
-					"name": "Turn Undead",
+					"name": "Turned",
 					"duration": {
-						"seconds": 60
+						"value": 1,
+						"units": "minutes"
 					},
 					"statuses": [
 						"frightened",
 						"incapacitated"
-					]
+					],
+					"description": "For that duration, it tries to move as far from you as it can on its turns. This effect ends early on the creature if it takes any damage, if you have the Incapacitated condition, or if you die.",
+					"showIcon": 2
 				}
 			],
 			"ignoreSrdActivities": true,
@@ -4265,6 +4297,9 @@
 								"value": "1"
 							}
 						]
+					},
+					"visibility": {
+						"requireMagic": true
 					}
 				}
 			],
@@ -4623,9 +4658,9 @@
 					"name": "Regain Spell Slot",
 					"type": "utility",
 					"img": "systems/dnd5e/icons/svg/trait.svg",
+					"description": "You can expend one use of Wild Shape (no action required) to give yourself a level 1 spell slot, but you can't do so again until you finish a Long Rest.",
 					"activation": {
-						"type": "",
-						"condition": "Once on each of your turns"
+						"type": ""
 					},
 					"consumption": {
 						"targets": [
@@ -4658,6 +4693,7 @@
 					"name": "Regain Wild Shape",
 					"type": "utility",
 					"img": "systems/dnd5e/icons/svg/abilities/intelligence.svg",
+					"description": "Once on each of your turns, if you have no uses of Wild Shape left, you can give yourself one use by expending a spell slot (no action required).",
 					"activation": {
 						"type": "",
 						"condition": "Once on each of your turns"
@@ -4691,6 +4727,43 @@
 							"type": "self"
 						}
 					}
+				}
+			],
+			"ignoreSrdActivities": true,
+			"ignoreSrdEffects": true,
+			"migrationVersion": 3
+		},
+		{
+			"name": "Potent Spellcasting",
+			"source": "XPHB",
+			"className": "Druid",
+			"classSource": "XPHB",
+			"level": 7,
+			"effects": [
+				{
+					"name": "Potent Spellcasting",
+					"transfer": true,
+					"duration": {
+						"units": "seconds"
+					},
+					"changes": [
+						{
+							"key": "damage",
+							"value": "@abilities.wis.mod",
+							"conditions": [
+								{
+									"k": "item.classIdentifier",
+									"v": "druid"
+								},
+								{
+									"k": "item.level",
+									"v": 0
+								}
+							],
+							"mode": "dnd5e.bonus"
+						}
+					],
+					"description": "Add your Wisdom modifier to the damage you deal with any Druid cantrip."
 				}
 			],
 			"ignoreSrdActivities": true,
@@ -5187,7 +5260,9 @@
 			"activities": [
 				{
 					"name": "Flurry of Blows",
-					"type": "attack",
+					"type": "utility",
+					"description": "You can expend 1 Focus Point to make two Unarmed Strikes as a Bonus Action.",
+					"descriptionChat": "Make two [[/item Unarmed Strike]]{Unarmed Strikes}",
 					"activation": {
 						"type": "bonus"
 					},
@@ -5210,26 +5285,11 @@
 							"type": "creature"
 						}
 					},
-					"attack": {
-						"type": {
-							"value": "melee",
-							"classification": "unarmed"
+					"visibility": {
+						"level": {
+							"max": 9
 						},
-						"ability": "dex"
-					},
-					"damage": {
-						"includeBase": true,
-						"parts": [
-							{
-								"custom": {
-									"enabled": true,
-									"formula": "@scale.monk.die + @mod"
-								},
-								"types": [
-									"bludgeoning"
-								]
-							}
-						]
+						"identifier": "monk"
 					}
 				}
 			],
@@ -5270,9 +5330,12 @@
 				{
 					"name": "Patient Defense (Focus Point)",
 					"type": "utility",
-					"img": "systems/dnd5e/icons/svg/trait-damage-resistances.svg",
+					"description": "You can expend 1 Focus Point to take both the &Reference[Disengage] and the &Reference[Dodge] actions as a Bonus Action.",
 					"activation": {
 						"type": "bonus"
+					},
+					"duration": {
+						"value": "1"
 					},
 					"consumption": {
 						"targets": [
@@ -5292,27 +5355,42 @@
 							"type": "self"
 						}
 					},
+					"visibility": {
+						"level": {
+							"max": 9
+						},
+						"identifier": "monk"
+					},
 					"effects": [
 						{
 							"foundryId": "patientDefense"
+						},
+						{
+							"foundryId": "patientDefense1"
 						}
 					]
 				},
 				{
 					"name": "Patient Defense",
 					"type": "utility",
-					"img": "systems/dnd5e/icons/svg/trait-damage-resistances.svg",
+					"description": "You can take the &Reference[Disengage] action as a Bonus Action.",
 					"activation": {
 						"type": "bonus"
+					},
+					"duration": {
+						"value": "1"
 					},
 					"target": {
 						"affects": {
 							"type": "self"
 						}
 					},
+					"visibility": {
+						"identifier": "monk"
+					},
 					"effects": [
 						{
-							"foundryId": "patientDefense1"
+							"foundryId": "patientDefense"
 						}
 					]
 				}
@@ -5320,21 +5398,24 @@
 			"effects": [
 				{
 					"foundryId": "patientDefense",
-					"name": "Patient Defense (Focus Point)",
+					"name": "Disengaged",
+					"transfer": true,
 					"duration": {
-						"turns": 1
+						"units": "seconds",
+						"expiry": "turnEnd"
+					}
+				},
+				{
+					"foundryId": "patientDefense1",
+					"name": "Dodging",
+					"transfer": true,
+					"duration": {
+						"units": "seconds",
+						"expiry": "sourceStart"
 					},
 					"statuses": [
 						"dodging"
 					]
-				},
-				{
-					"foundryId": "patientDefense1",
-					"name": "Disengaged",
-					"duration": {
-						"turns": 1
-					},
-					"description": "Your movement doesn't provoke Opportunity Attacks for the rest of the current turn."
 				}
 			],
 			"ignoreSrdActivities": true,
@@ -5347,19 +5428,29 @@
 			"className": "Monk",
 			"classSource": "XPHB",
 			"level": 2,
-			"system": {
-				"uses.max": "@scale.monk.focus",
-				"uses.recovery": [
-					{
-						"period": "sr",
-						"type": "recoverAll"
-					}
-				]
-			},
 			"activities": [
 				{
 					"name": "Step of the Wind",
 					"type": "utility",
+					"description": "You can take the &Reference[Dash] action as a Bonus Action.",
+					"activation": {
+						"type": "bonus"
+					},
+					"target": {
+						"affects": {
+							"type": "self"
+						}
+					},
+					"effects": [
+						{
+							"foundryId": "stepOfTheWind"
+						}
+					]
+				},
+				{
+					"name": "Step of the Wind (Focus Point)",
+					"type": "utility",
+					"description": "You can expend 1 Focus Point to take both the &Reference[Disengage] and &Reference[Dash] actions as a Bonus Action, and your jump distance is doubled for the turn.",
 					"activation": {
 						"type": "bonus"
 					},
@@ -5381,7 +5472,16 @@
 							"type": "self"
 						}
 					},
+					"visibility": {
+						"identifier": "monk",
+						"level": {
+							"max": 9
+						}
+					},
 					"effects": [
+						{
+							"foundryId": "stepOfTheWind1"
+						},
 						{
 							"foundryId": "stepOfTheWind"
 						}
@@ -5390,12 +5490,21 @@
 			],
 			"effects": [
 				{
-					"foundryId": "stepOfTheWind",
+					"foundryId": "stepOfTheWind1",
 					"name": "Disengaged",
+					"transfer": true,
 					"duration": {
-						"value": 1,
-						"units": "turns",
-						"expiry": "turnStart"
+						"units": "seconds",
+						"expiry": "turnEnd"
+					}
+				},
+				{
+					"foundryId": "stepOfTheWind",
+					"name": "Dashing",
+					"transfer": true,
+					"duration": {
+						"units": "seconds",
+						"expiry": "turnEnd"
 					}
 				}
 			],
@@ -5436,14 +5545,13 @@
 					"name": "Uncanny Metabolism",
 					"type": "heal",
 					"activation": {
-						"type": "",
-						"condition": "When you roll initiative"
+						"type": "encounter"
 					},
 					"consumption": {
 						"targets": [
 							{
 								"type": "itemUses",
-								"value": "-@classes.monk.levels",
+								"value": "-@scale.monk.focus",
 								"target": {
 									"consumes": {
 										"name": "Focus Point"
@@ -5616,7 +5724,7 @@
 				{
 					"type": "save",
 					"activation": {
-						"type": "",
+						"type": "special",
 						"condition": "Once per turn when you hit a creature with a Monk weapon or an Unarmed Strike"
 					},
 					"consumption": {
@@ -5647,7 +5755,8 @@
 						],
 						"dc": {
 							"calculation": "wis"
-						}
+						},
+						"visible": true
 					},
 					"effects": [
 						{
@@ -5689,41 +5798,22 @@
 			"className": "Monk",
 			"classSource": "XPHB",
 			"level": 6,
-			"activities": [
+			"effects": [
 				{
-					"name": "Empowered Strike",
-					"type": "attack",
-					"activation": {
-						"type": "action"
+					"type": "enchantment",
+					"duration": {
+						"units": "seconds"
 					},
-					"target": {
-						"affects": {
-							"count": "1",
-							"type": "creature"
+					"changes": [
+						{
+							"key": "system.damage.types",
+							"value": "force",
+							"mode": "ADD"
 						}
-					},
-					"attack": {
-						"type": {
-							"value": "melee",
-							"classification": "unarmed"
-						},
-						"ability": "dex"
-					},
-					"damage": {
-						"includeBase": true,
-						"parts": [
-							{
-								"custom": {
-									"enabled": true,
-									"formula": "@scale.monk.die + @mod"
-								},
-								"types": [
-									"bludgeoning",
-									"force"
-								]
-							}
-						]
-					}
+					],
+					"descriptionEntries": [
+						"{@classFeature Empowered Strikes|Monk|XPHB|6}"
+					]
 				}
 			],
 			"ignoreSrdActivities": true,
@@ -5738,10 +5828,12 @@
 			"level": 10,
 			"activities": [
 				{
-					"name": "Flurry of Blows",
+					"name": "Flurry of Blows (Heightened)",
 					"type": "utility",
+					"description": "You can expend 1 Focus Point to make three Unarmed Strikes as a Bonus Action.",
+					"descriptionChat": "Make two [[/item Unarmed Strike]]{Unarmed Strikes}",
 					"activation": {
-						"type": ""
+						"type": "bonus"
 					},
 					"consumption": {
 						"targets": [
@@ -5755,14 +5847,42 @@
 								}
 							}
 						]
+					},
+					"target": {
+						"affects": {
+							"count": "1",
+							"type": "creature"
+						}
+					},
+					"visibility": {
+						"identifier": "monk",
+						"level": {
+							"min": 10
+						}
 					}
 				},
 				{
-					"name": "Patient Defense",
+					"name": "Patient Defense (Focus Point, Heightened)",
 					"type": "heal",
+					"description": "You can expend 1 Focus Point to take both the &Reference[Disengage] and the &Reference[Dodge] actions as a Bonus Action. When you expend a Focus Point to use Patient Defense, you gain a number of Temporary Hit Points equal to two rolls of your Martial Arts die.",
 					"activation": {
-						"type": "",
-						"condition": "When you expend a Focus Point to use Patient Defense"
+						"type": "bonus"
+					},
+					"duration": {
+						"value": "1"
+					},
+					"consumption": {
+						"targets": [
+							{
+								"type": "itemUses",
+								"value": "1",
+								"target": {
+									"consumes": {
+										"name": "Focus Point"
+									}
+								}
+							}
+						]
 					},
 					"target": {
 						"affects": {
@@ -5771,7 +5891,7 @@
 					},
 					"healing": {
 						"types": [
-							"healing"
+							"temphp"
 						],
 						"custom": {
 							"enabled": true,
@@ -5780,7 +5900,124 @@
 						"scaling": {
 							"number": 1
 						}
+					},
+					"visibility": {
+						"level": {
+							"min": 10
+						},
+						"identifier": "monk"
+					},
+					"effects": [
+						{
+							"foundryId": "heightenedFocus"
+						},
+						{
+							"foundryId": "heightenedFocus1"
+						}
+					]
+				},
+				{
+					"name": "Step of the Wind (Focus Point, Heightened)",
+					"type": "utility",
+					"description": "You can expend 1 Focus Point to take both the &Reference[Disengage] and &Reference[Dash] actions as a Bonus Action, and your jump distance is doubled for the turn. When you expend a Focus Point to use Step of the Wind, you can choose a willing creature within 5 feet of yourself that is Large or smaller. You move the creature with you until the end of your turn. The creature's movement doesn't provoke Opportunity Attacks.",
+					"activation": {
+						"type": "bonus"
+					},
+					"consumption": {
+						"targets": [
+							{
+								"type": "itemUses",
+								"value": "1",
+								"target": {
+									"consumes": {
+										"name": "Focus Point"
+									}
+								}
+							}
+						]
+					},
+					"target": {
+						"affects": {
+							"type": "self"
+						}
+					},
+					"visibility": {
+						"identifier": "monk",
+						"level": {
+							"min": 10
+						}
+					},
+					"effects": [
+						{
+							"foundryId": "heightenedFocus"
+						},
+						{
+							"foundryId": "heightenedFocus2"
+						}
+					]
+				}
+			],
+			"effects": [
+				{
+					"foundryId": "heightenedFocus",
+					"name": "Disengaged",
+					"transfer": true,
+					"duration": {
+						"units": "seconds",
+						"expiry": "turnEnd"
 					}
+				},
+				{
+					"foundryId": "heightenedFocus1",
+					"name": "Dodging",
+					"transfer": true,
+					"duration": {
+						"units": "seconds",
+						"expiry": "sourceStart"
+					},
+					"statuses": [
+						"dodging"
+					]
+				},
+				{
+					"foundryId": "heightenedFocus2",
+					"name": "Dashing",
+					"transfer": true,
+					"duration": {
+						"units": "seconds",
+						"expiry": "turnEnd"
+					}
+				}
+			],
+			"ignoreSrdActivities": true,
+			"ignoreSrdEffects": true,
+			"migrationVersion": 3
+		},
+		{
+			"name": "Self-Restoration",
+			"source": "XPHB",
+			"className": "Monk",
+			"classSource": "XPHB",
+			"level": 10,
+			"effects": [
+				{
+					"transfer": true,
+					"duration": {
+						"units": "seconds"
+					},
+					"changes": [
+						{
+							"key": "system.traits.ci.value",
+							"value": "dehydration",
+							"mode": "ADD"
+						},
+						{
+							"key": "system.traits.ci.value",
+							"value": "malnutrition",
+							"mode": "ADD"
+						}
+					],
+					"description": "Forgoing food and drink doesn't give you levels of &Reference[Exhaustion apply=false]."
 				}
 			],
 			"ignoreSrdActivities": true,
@@ -5896,10 +6133,12 @@
 			"level": 14,
 			"activities": [
 				{
-					"name": "Consume Focus Point",
+					"name": "Reroll Saving Throw",
 					"type": "utility",
+					"description": "Whenever you make a saving throw and fail, you can expend 1 Focus Point to reroll it, and you must use the new roll.",
 					"activation": {
-						"type": ""
+						"type": "special",
+						"condition": "When you make a saving throw and fail"
 					},
 					"consumption": {
 						"targets": [
@@ -5928,10 +6167,10 @@
 			"level": 18,
 			"activities": [
 				{
+					"name": "Bolster",
 					"type": "utility",
 					"activation": {
-						"type": "",
-						"condition": "At the start of your turn"
+						"type": "turnStart"
 					},
 					"consumption": {
 						"targets": [
@@ -6025,7 +6264,8 @@
 							"mode": "ADD",
 							"value": "thunder"
 						}
-					]
+					],
+					"description": "You have Resistance to all damage except Force damage."
 				}
 			],
 			"ignoreSrdActivities": true,
@@ -6175,6 +6415,7 @@
 			"className": "Paladin",
 			"classSource": "XPHB",
 			"level": 3,
+			"identifier": "channel-divinity-paladin",
 			"system": {
 				"uses.max": "@scale.paladin.channel-divinity",
 				"uses.recovery": [
@@ -6203,6 +6444,7 @@
 				{
 					"name": "Divine Sense",
 					"type": "utility",
+					"description": "As a Bonus Action, you can open your awareness to detect Celestials, Fiends, and Undead. For the next 10 minutes or until you have the &Reference[Incapacitated apply=false] condition, you know the location of any creature of those types within 60 feet of yourself, and you know its creature type. Within the same radius, you also detect the presence of any place or object that has been consecrated or desecrated, as with the {@spell Hallow|XPHB} spell.",
 					"activation": {
 						"type": "bonus"
 					},
@@ -6261,8 +6503,9 @@
 					"changes": [
 						{
 							"key": "system.bonuses.abilities.save",
-							"mode": "ADD",
-							"value": "@abilities.cha.mod"
+							"value": "max(1, @abilities.cha.mod)",
+							"replacement": "origin",
+							"mode": "ADD"
 						}
 					]
 				}
@@ -6289,16 +6532,15 @@
 								"type": "itemUses",
 								"value": "1",
 								"target": {
-									"consumes": {
-										"name": "Channel Divinity"
-									}
+									"prop": "classFeature",
+									"uid": "Channel Divinity|Paladin|XPHB|3"
 								}
 							}
 						]
 					},
 					"target": {
 						"affects": {
-							"count": "(max(1,@abilities.cha.mod))",
+							"count": "max(1, @abilities.cha.mod)",
 							"type": "creature",
 							"special": "That you can see"
 						}
@@ -6316,7 +6558,11 @@
 						],
 						"dc": {
 							"calculation": "spellcasting"
-						}
+						},
+						"visible": true
+					},
+					"visibility": {
+						"requireMagic": true
 					},
 					"effects": [
 						{
@@ -6375,6 +6621,13 @@
 				{
 					"foundryId": "auraOfCourage",
 					"name": "Courageous",
+					"changes": [
+						{
+							"key": "system.traits.ci.value",
+							"value": "frightened",
+							"mode": "ADD"
+						}
+					],
 					"description": "You and your allies have Immunity to the Frightened condition while in your Aura of Protection."
 				}
 			],
@@ -6437,6 +6690,9 @@
 							"count": "1",
 							"type": "creature"
 						}
+					},
+					"range": {
+						"units": "touch"
 					}
 				}
 			],
@@ -6855,6 +7111,7 @@
 				{
 					"name": "Temporary Hit Points",
 					"type": "heal",
+					"description": "As a &Reference[Magic] action, you can give yourself a number of Temporary Hit Points equal to 1d8 plus your Wisdom modifier (minimum of 1). You can use this action a number of times equal to your Wisdom modifier (minimum of once), and you regain all expended uses when you finish a Long Rest.",
 					"activation": {
 						"type": "action"
 					},
@@ -6873,7 +7130,7 @@
 								"type": "recoverAll"
 							}
 						],
-						"max": "(max(1,@abilities.wis.mod))"
+						"max": "max(1, @abilities.wis.mod)"
 					},
 					"target": {
 						"affects": {
@@ -6889,15 +7146,18 @@
 						"scaling": {
 							"number": 1
 						},
-						"bonus": "(max(1,@abilities.wis.mod))"
+						"bonus": "max(1, @abilities.wis.mod)"
+					},
+					"visibility": {
+						"requireMagic": true
 					}
 				},
 				{
 					"name": "Decrease Exhaustion",
 					"type": "utility",
+					"description": "Whenever you finish a Short Rest, your Exhaustion level, if any, decreases by 1.",
 					"activation": {
-						"type": "",
-						"condition": "Whenever you finish a Short Rest"
+						"type": "shortRest"
 					},
 					"consumption": {
 						"targets": [
@@ -6945,6 +7205,9 @@
 							"type": "self"
 						}
 					},
+					"visibility": {
+						"requireMagic": true
+					},
 					"effects": [
 						{
 							"foundryId": "naturesVeil"
@@ -6981,9 +7244,9 @@
 					"transfer": true,
 					"changes": [
 						{
-							"key": "system.attributes.senses.blindsight",
-							"mode": "UPGRADE",
-							"value": 30
+							"key": "system.attributes.senses.ranges.blindsight",
+							"value": 30,
+							"mode": "UPGRADE"
 						}
 					]
 				}
@@ -7175,7 +7438,8 @@
 					"foundryId": "cunningAction",
 					"name": "Hiding",
 					"statuses": [
-						"hiding"
+						"hiding",
+						"invisible"
 					]
 				}
 			],
@@ -7196,11 +7460,35 @@
 					"activation": {
 						"type": "bonus"
 					},
+					"duration": {
+						"expiry": "turnEnd"
+					},
 					"target": {
 						"affects": {
 							"type": "self"
 						}
-					}
+					},
+					"effects": [
+						{
+							"foundryId": "steadyAim"
+						}
+					]
+				}
+			],
+			"effects": [
+				{
+					"foundryId": "steadyAim",
+					"name": "Speed is 0",
+					"duration": {
+						"units": "seconds"
+					},
+					"changes": [
+						{
+							"key": "system.attributes.movement.multiplier",
+							"value": 0,
+							"mode": "MULTIPLY"
+						}
+					]
 				}
 			],
 			"ignoreSrdActivities": true,
@@ -7277,15 +7565,23 @@
 				{
 					"name": "Poison",
 					"type": "save",
+					"description": "You add a toxin to your strike, forcing the target to make a Constitution saving throw. On a failed save, the target has the &Reference[Poisoned apply=false] condition for 1 minute. At the end of each of its turns, the Poisoned target repeats the save, ending the effect on itself on a success. To use this effect, you must have a Poisoner's Kit on your person.",
 					"activation": {
-						"type": "",
+						"type": "special",
 						"condition": "When you deal Sneak Attack damage"
+					},
+					"duration": {
+						"units": "minute",
+						"value": "1"
 					},
 					"target": {
 						"affects": {
 							"count": "1",
 							"type": "creature"
 						}
+					},
+					"range": {
+						"units": "any"
 					},
 					"damage": {
 						"onSave": "half"
@@ -7296,7 +7592,8 @@
 						],
 						"dc": {
 							"calculation": "dex"
-						}
+						},
+						"visible": true
 					},
 					"effects": [
 						{
@@ -7308,14 +7605,13 @@
 			"effects": [
 				{
 					"foundryId": "poisonCost1d6",
-					"name": "Cunning Strike: Poisoned",
+					"name": "Poisoned",
 					"duration": {
 						"seconds": 60
 					},
 					"statuses": [
 						"poisoned"
-					],
-					"description": "On a failed save, the target has the Poisoned condition for 1 minute."
+					]
 				}
 			],
 			"ignoreSrdActivities": true,
@@ -7332,8 +7628,9 @@
 				{
 					"name": "Trip",
 					"type": "save",
+					"description": "If the target is Large or smaller, it must succeed on a Dexterity saving throw or have the &Reference[Prone apply=false] condition.",
 					"activation": {
-						"type": "",
+						"type": "special",
 						"condition": "When you deal Snack Attack damage"
 					},
 					"target": {
@@ -7342,6 +7639,9 @@
 							"type": "creature",
 							"special": "Larger or smaller"
 						}
+					},
+					"range": {
+						"units": "any"
 					},
 					"damage": {
 						"onSave": "half"
@@ -7352,7 +7652,8 @@
 						],
 						"dc": {
 							"calculation": "dex"
-						}
+						},
+						"visible": true
 					},
 					"effects": [
 						{
@@ -7364,7 +7665,7 @@
 			"effects": [
 				{
 					"foundryId": "tripCost1d6",
-					"name": "Cunning Strike: Tripped",
+					"name": "Prone",
 					"statuses": [
 						"prone"
 					]
@@ -7382,7 +7683,7 @@
 			"level": 5,
 			"activities": [
 				{
-					"name": "Uncanny Dodge",
+					"name": "Dodge",
 					"type": "utility",
 					"activation": {
 						"type": "reaction",
@@ -7404,8 +7705,9 @@
 				{
 					"name": "Withdraw",
 					"type": "utility",
+					"description": "Immediately after the attack, you move up to half your &Reference[Speed] without provoking Opportunity Attacks.",
 					"activation": {
-						"type": "",
+						"type": "special",
 						"condition": "When you deal Sneak Attack damage"
 					}
 				}
@@ -7463,15 +7765,22 @@
 				{
 					"name": "Daze",
 					"type": "save",
+					"description": "The target must succeed on a Constitution saving throw, or on its next turn, it can do only one of the following: move or take an action or a Bonus Action.",
 					"activation": {
-						"type": "",
+						"type": "special",
 						"condition": "When you deal Sneak Attack damage"
+					},
+					"duration": {
+						"expiry": "targetEnd"
 					},
 					"target": {
 						"affects": {
 							"count": "1",
 							"type": "creature"
 						}
+					},
+					"range": {
+						"units": "any"
 					},
 					"damage": {
 						"onSave": "half"
@@ -7482,7 +7791,8 @@
 						],
 						"dc": {
 							"calculation": "dex"
-						}
+						},
+						"visible": true
 					},
 					"effects": [
 						{
@@ -7494,7 +7804,7 @@
 			"effects": [
 				{
 					"foundryId": "dazeCost2d6",
-					"name": "Devious Strikes: Dazed",
+					"name": "Dazed",
 					"duration": {
 						"turns": 1
 					},
@@ -7515,15 +7825,23 @@
 				{
 					"name": "Knock Out",
 					"type": "save",
+					"description": "The target must succeed on a Constitution saving throw, or it has the &Reference[Unconscious apply=false] condition for 1 minute or until it takes any damage. The Unconscious target repeats the save at the end of each of its turns, ending the effect on itself on a success.",
 					"activation": {
-						"type": "",
+						"type": "special",
 						"condition": "When you deal Sneak Attack damage"
+					},
+					"duration": {
+						"units": "minute",
+						"value": "1"
 					},
 					"target": {
 						"affects": {
 							"count": "1",
 							"type": "creature"
 						}
+					},
+					"range": {
+						"units": "any"
 					},
 					"damage": {
 						"onSave": "half"
@@ -7534,7 +7852,8 @@
 						],
 						"dc": {
 							"calculation": "dex"
-						}
+						},
+						"visible": true
 					},
 					"effects": [
 						{
@@ -7546,14 +7865,13 @@
 			"effects": [
 				{
 					"foundryId": "knockOutCost6d6",
-					"name": "Devious Strikes: Knocked Out",
+					"name": "Unconscious",
 					"duration": {
 						"seconds": 60
 					},
 					"statuses": [
 						"unconscious"
-					],
-					"description": "The target has the Unconscious condition for 1 minute or until it takes any damage. The Unconscious target repeats the save at the end of each of its turns, ending the effect on itself on a success."
+					]
 				}
 			],
 			"ignoreSrdActivities": true,
@@ -7570,15 +7888,22 @@
 				{
 					"name": "Obscure",
 					"type": "save",
+					"description": "The target must succeed on a Dexterity saving throw, or it has the &Reference[Blinded apply=false] condition until the end of its next turn.",
 					"activation": {
-						"type": "",
+						"type": "special",
 						"condition": "When you deal Sneak Attack damage"
+					},
+					"duration": {
+						"expiry": "targetEnd"
 					},
 					"target": {
 						"affects": {
 							"count": "1",
 							"type": "creature"
 						}
+					},
+					"range": {
+						"units": "any"
 					},
 					"damage": {
 						"onSave": "half"
@@ -7589,7 +7914,8 @@
 						],
 						"dc": {
 							"calculation": "dex"
-						}
+						},
+						"visible": true
 					},
 					"effects": [
 						{
@@ -7601,14 +7927,13 @@
 			"effects": [
 				{
 					"foundryId": "obscureCost3d6",
-					"name": "Devious Strikes: Blinded",
+					"name": "Blinded",
 					"duration": {
 						"turns": 1
 					},
 					"statuses": [
 						"blinded"
-					],
-					"description": "The target has the Blinded condition until the end of its next turn"
+					]
 				}
 			],
 			"ignoreSrdActivities": true,
@@ -7655,7 +7980,7 @@
 					"name": "Stroke of Luck",
 					"type": "utility",
 					"activation": {
-						"type": "",
+						"type": "special",
 						"condition": "When you fail a D20 Test"
 					},
 					"consumption": {
@@ -7680,7 +8005,7 @@
 			"level": 1,
 			"activities": [
 				{
-					"name": "Innate Sorcery",
+					"name": "Unleash Magic",
 					"type": "utility",
 					"activation": {
 						"type": "bonus"
@@ -7697,6 +8022,9 @@
 						"affects": {
 							"type": "self"
 						}
+					},
+					"visibility": {
+						"requireMagic": true
 					},
 					"effects": [
 						{
@@ -7715,8 +8043,17 @@
 					"changes": [
 						{
 							"key": "system.bonuses.spell.dc",
-							"mode": "ADD",
-							"value": 1
+							"value": 1,
+							"mode": "ADD"
+						},
+						{
+							"key": "attack",
+							"value": 1,
+							"conditions": {
+								"k": "item.classIdentifier",
+								"v": "sorcerer"
+							},
+							"mode": "dnd5e.advantage"
 						}
 					],
 					"description": "The spell save DC of your Sorcerer spells increases by 1. You have Advantage on the attack rolls of Sorcerer spells you cast."
@@ -7854,7 +8191,7 @@
 					"name": "Restore Sorcery Points",
 					"type": "utility",
 					"activation": {
-						"type": ""
+						"type": "shortRest"
 					},
 					"consumption": {
 						"targets": [
@@ -7971,7 +8308,7 @@
 			"level": 2,
 			"activities": [
 				{
-					"name": "Regain Pact Spell Slots",
+					"name": "Perform Esoteric Rite",
 					"type": "utility",
 					"activation": {
 						"type": "minute",
@@ -7989,6 +8326,40 @@
 								"target": "spells.pact.value"
 							}
 						]
+					},
+					"visibility": {
+						"level": {
+							"max": 19
+						},
+						"identifier": "warlock"
+					}
+				},
+				{
+					"name": "Perform Master Rite",
+					"type": "utility",
+					"description": "You can perform an esoteric rite for 1 minute. At the end of it, you regain all your expended Pact Magic spell slots. Once you use this feature, you can't do so again until you finish a Long Rest.",
+					"activation": {
+						"type": "minute",
+						"value": 1
+					},
+					"consumption": {
+						"targets": [
+							{
+								"type": "itemUses",
+								"value": "1"
+							},
+							{
+								"type": "attribute",
+								"value": "-(@spells.pact.max)",
+								"target": "spells.pact.value"
+							}
+						]
+					},
+					"visibility": {
+						"level": {
+							"min": 20
+						},
+						"identifier": "warlock"
 					}
 				}
 			],
@@ -8110,6 +8481,25 @@
 			"migrationVersion": 3
 		},
 		{
+			"name": "Memorize Spell",
+			"source": "XPHB",
+			"className": "Wizard",
+			"classSource": "XPHB",
+			"level": 5,
+			"activities": [
+				{
+					"name": "Memorize",
+					"type": "utility",
+					"activation": {
+						"type": "shortRest"
+					}
+				}
+			],
+			"ignoreSrdActivities": true,
+			"ignoreSrdEffects": true,
+			"migrationVersion": 3
+		},
+		{
 			"name": "Spell Mastery",
 			"source": "XPHB",
 			"className": "Wizard",
@@ -8123,7 +8513,8 @@
 						"type": ""
 					},
 					"restrictions": {
-						"allowMagical": true
+						"allowMagical": true,
+						"type": "spell"
 					},
 					"effects": [
 						{
@@ -8138,19 +8529,19 @@
 					"name": "Mastered",
 					"type": "enchantment",
 					"disabled": true,
-					"transfer": true,
 					"changes": [
 						{
 							"key": "name",
-							"mode": "ADD",
-							"value": ", Mastered"
+							"value": "{} (Mastered)",
+							"mode": "OVERRIDE"
 						},
 						{
-							"key": "system.preparation.mode",
-							"mode": "OVERRIDE",
-							"value": "always"
+							"key": "system.prepared",
+							"value": 2,
+							"mode": "OVERRIDE"
 						}
-					]
+					],
+					"description": "You always have those spells prepared, and you can cast them at their lowest level without expending a spell slot. To cast either spell at a higher level, you must expend a spell slot."
 				}
 			],
 			"ignoreSrdActivities": true,
@@ -8245,17 +8636,16 @@
 					"name": "Signature",
 					"type": "enchantment",
 					"disabled": true,
-					"transfer": true,
 					"changes": [
 						{
 							"key": "name",
-							"mode": "ADD",
-							"value": ", Signature"
+							"value": "{} (Signature)",
+							"mode": "OVERRIDE"
 						},
 						{
-							"key": "system.preparation.mode",
-							"mode": "OVERRIDE",
-							"value": "always"
+							"key": "system.prepared",
+							"value": 2,
+							"mode": "OVERRIDE"
 						}
 					],
 					"description": "Choose two level 3 spells in your spellbook as your signature spells. You always have these spells prepared, and you can cast each of them once at level 3 without expending a spell slot. When you do so, you can't cast them in this way again until you finish a Short or Long Rest. To cast either spell at a higher level, you must expend a spell slot."
@@ -14935,7 +15325,8 @@
 						"dc": {
 							"calculation": "custom",
 							"formula": "8 + @abilities.str.mod + @prof"
-						}
+						},
+						"visible": true
 					},
 					"effects": [
 						{
@@ -14977,7 +15368,8 @@
 					},
 					"statuses": [
 						"frightened"
-					]
+					],
+					"description": "On a failed save, a creature has the &Reference[Frightened apply=false] condition for 1 minute. At the end of each of the Frightened creature's turns, the creature repeats the save, ending the effect on itself on a success."
 				}
 			],
 			"ignoreSrdActivities": true,
@@ -14997,32 +15389,39 @@
 					"name": "Eagle",
 					"type": "utility",
 					"img": "systems/dnd5e/icons/svg/abilities/charisma.svg",
+					"description": "When you activate your Rage, you can take the &Reference[Disengage] and &Reference[Dash] actions as part of that Bonus Action. While your Rage is active, you can take a Bonus Action to take both of those actions.",
 					"activation": {
 						"type": "bonus"
+					},
+					"target": {
+						"affects": {
+							"type": "self"
+						}
 					}
 				},
 				{
 					"name": "Wolf",
 					"type": "utility",
 					"img": "systems/dnd5e/icons/svg/abilities/intelligence.svg",
+					"description": "While your Rage is active, your allies have Advantage on attack rolls against any enemy of yours within 5 feet of you.",
 					"activation": {
 						"type": ""
 					},
 					"target": {
-						"template": {
-							"units": "ft",
-							"type": "radius",
-							"size": "5"
-						},
 						"affects": {
 							"type": "ally"
 						}
+					},
+					"range": {
+						"units": "ft",
+						"value": "5"
 					}
 				},
 				{
 					"name": "Bear",
 					"type": "utility",
 					"img": "systems/dnd5e/icons/svg/abilities/constitution.svg",
+					"description": "While your Rage is active, you have &Reference[Resistance] to every damage type except Force, Necrotic, Psychic, and Radiant.",
 					"activation": {
 						"type": ""
 					},
@@ -15243,6 +15642,7 @@
 				{
 					"name": "Vitality Surge",
 					"type": "heal",
+					"description": "When you activate your Rage, you gain a number of Temporary Hit Points equal to your Barbarian level.",
 					"activation": {
 						"type": "",
 						"condition": "When you activate your Rage"
@@ -15268,6 +15668,7 @@
 				{
 					"name": "Life-Giving Force",
 					"type": "heal",
+					"description": "At the start of each of your turns while your Rage is active, you can choose another creature within 10 feet of yourself to gain Temporary Hit Points. To determine the number of Temporary Hit Points, roll a number of d6s equal to your Rage Damage bonus, and add them together. If any of these Temporary Hit Points remain when your Rage ends, they vanish.",
 					"activation": {
 						"type": "",
 						"condition": "Start of each of your turns while your Rage is active"
@@ -15416,8 +15817,8 @@
 			"level": 14,
 			"activities": [
 				{
-					"name": "Teleport",
-					"type": "utility",
+					"type": "teleport",
+					"description": "When you activate your Rage and as a Bonus Action while your Rage is active, you can teleport up to 60 feet to an unoccupied space you can see.",
 					"activation": {
 						"type": "bonus"
 					},
@@ -15429,22 +15830,30 @@
 					"range": {
 						"units": "ft",
 						"value": "60"
+					},
+					"teleport": {
+						"value": "60",
+						"units": "ft"
 					}
 				},
 				{
 					"name": "Extended Teleport",
-					"type": "utility",
+					"type": "teleport",
+					"description": "Once per Rage, you can increase the range of that teleport to 150 feet. When you do so, you can also bring up to six willing creatures who are within 10 feet of you. Each creature teleports to an unoccupied space of your choice within 10 feet of your destination space.",
 					"activation": {
 						"type": "bonus"
 					},
 					"target": {
 						"affects": {
 							"count": "7",
-							"type": "willing",
-							"special": "within 10 feet of you"
+							"type": "willing"
 						}
 					},
 					"range": {
+						"value": "10",
+						"units": "ft"
+					},
+					"teleport": {
 						"value": "150",
 						"units": "ft"
 					}
@@ -15561,15 +15970,14 @@
 						}
 					},
 					"healing": {
+						"number": 1,
+						"denomination": 12,
 						"types": [
 							"healing"
 						],
-						"custom": {
-							"enabled": true,
-							"formula": "(@scaling)d12"
-						},
 						"scaling": {
-							"mode": "whole"
+							"mode": "whole",
+							"number": 1
 						}
 					}
 				}
@@ -15577,7 +15985,6 @@
 			"advancement": [
 				{
 					"type": "ScaleValue",
-					"title": "Pool Size",
 					"configuration": {
 						"identifier": "pool",
 						"type": "number",
@@ -15595,7 +16002,8 @@
 								"value": 7
 							}
 						}
-					}
+					},
+					"name": "Pool Size"
 				}
 			],
 			"migrationVersion": 3
@@ -15674,39 +16082,14 @@
 					},
 					"changes": [
 						{
-							"key": "system.abilities.str.save.roll.mode",
-							"mode": "ADD",
-							"value": 1
+							"key": "attack",
+							"value": 1,
+							"mode": "dnd5e.advantage"
 						},
 						{
-							"key": "system.abilities.dex.save.roll.mode",
-							"mode": "ADD",
-							"value": 1
-						},
-						{
-							"key": "system.abilities.con.save.roll.mode",
-							"mode": "ADD",
-							"value": 1
-						},
-						{
-							"key": "system.abilities.int.save.roll.mode",
-							"mode": "ADD",
-							"value": 1
-						},
-						{
-							"key": "system.abilities.wis.save.roll.mode",
-							"mode": "ADD",
-							"value": 1
-						},
-						{
-							"key": "system.abilities.cha.save.roll.mode",
-							"mode": "ADD",
-							"value": 1
-						},
-						{
-							"key": "system.attributes.death.roll.mode",
-							"mode": "ADD",
-							"value": 1
+							"key": "save",
+							"value": 1,
+							"mode": "dnd5e.advantage"
 						}
 					],
 					"description": "You gain Advantage on attack rolls and saving throws until the start of Zealots next turn."
@@ -16116,8 +16499,7 @@
 					"name": "Initiative Bonus",
 					"type": "utility",
 					"activation": {
-						"type": "",
-						"condition": "When rolling initiative and not Incapacitated."
+						"type": "encounter"
 					},
 					"consumption": {
 						"targets": [
@@ -16159,6 +16541,7 @@
 			"level": 14,
 			"activities": [
 				{
+					"name": "Evade",
 					"type": "utility",
 					"activation": {
 						"type": ""
@@ -16315,7 +16698,7 @@
 					},
 					"target": {
 						"affects": {
-							"count": "(max(1,@abilities.cha.mod))",
+							"count": "max(1, @abilities.cha.mod)",
 							"type": "creature"
 						}
 					},
@@ -16334,6 +16717,9 @@
 						"scaling": {
 							"mode": "whole"
 						}
+					},
+					"visibility": {
+						"requireMagic": true
 					}
 				}
 			],
@@ -16537,7 +16923,7 @@
 					"activation": {
 						"type": "reaction",
 						"value": 1,
-						"condition": "Creature you can see within 60 feet makes a damage roll or succeeds on an ability check or attack roll"
+						"condition": "When a creature you can see within 60 feet makes a damage roll or succeeds on an ability check or attack roll"
 					},
 					"consumption": {
 						"targets": [
@@ -16634,6 +17020,26 @@
 					}
 				]
 			},
+			"migrationVersion": 3
+		},
+		{
+			"name": "Battle Magic",
+			"source": "XPHB",
+			"className": "Bard",
+			"classSource": "XPHB",
+			"subclassShortName": "Valor",
+			"subclassSource": "XPHB",
+			"level": 14,
+			"activities": [
+				{
+					"name": "Attack",
+					"type": "utility",
+					"activation": {
+						"type": "bonus",
+						"condition": "When you cast a spell that has a casting time of an action"
+					}
+				}
+			],
 			"migrationVersion": 3
 		},
 		{
@@ -17842,6 +18248,28 @@
 					}
 				}
 			],
+			"effects": [
+				{
+					"foundryId": "discipleOfLife",
+					"type": "enchantment",
+					"disabled": true,
+					"duration": {
+						"units": "seconds"
+					},
+					"changes": [
+						{
+							"key": "activities[heal].healing.bonus",
+							"value": "2 + @item.level",
+							"mode": "ADD"
+						},
+						{
+							"key": "name",
+							"value": "{} (Enchanted)",
+							"mode": "OVERRIDE"
+						}
+					]
+				}
+			],
 			"ignoreSrdActivities": true,
 			"ignoreSrdEffects": true,
 			"migrationVersion": 3
@@ -17867,24 +18295,22 @@
 								"type": "itemUses",
 								"value": "1",
 								"target": {
-									"consumes": {
-										"name": "Channel Divinity"
-									}
+									"prop": "classFeature",
+									"uid": "Channel Divinity|Cleric|XPHB|2"
 								}
 							}
 						]
 					},
 					"target": {
-						"template": {
-							"type": "radius",
-							"size": "30",
-							"units": "ft"
-						},
 						"affects": {
 							"type": "creature",
 							"choice": true,
 							"special": "Bloodied creatures"
 						}
+					},
+					"range": {
+						"value": "30",
+						"units": "ft"
 					},
 					"healing": {
 						"types": [
@@ -17897,6 +18323,9 @@
 						"scaling": {
 							"mode": "whole"
 						}
+					},
+					"visibility": {
+						"requireMagic": true
 					}
 				}
 			],
@@ -17916,7 +18345,8 @@
 				{
 					"type": "heal",
 					"activation": {
-						"type": ""
+						"type": "special",
+						"condition": "When you cast a spell with a spell slot that restores Hit Points to one or more creatures other than yourself"
 					},
 					"consumption": {
 						"scaling": {
@@ -17940,6 +18370,9 @@
 						"scaling": {
 							"number": 1
 						}
+					},
+					"visibility": {
+						"requireMagic": true
 					}
 				}
 			],
@@ -17968,9 +18401,8 @@
 								"type": "itemUses",
 								"value": "1",
 								"target": {
-									"consumes": {
-										"name": "Channel Divinity"
-									}
+									"prop": "classFeature",
+									"uid": "Channel Divinity|Cleric|XPHB|2"
 								}
 							}
 						]
@@ -18005,7 +18437,11 @@
 						],
 						"dc": {
 							"calculation": "spellcasting"
-						}
+						},
+						"visible": true
+					},
+					"visibility": {
+						"requireMagic": true
 					}
 				}
 			],
@@ -18143,6 +18579,9 @@
 							"type": "enemy"
 						}
 					},
+					"visibility": {
+						"requireMagic": true
+					},
 					"effects": [
 						{
 							"foundryId": "coronaOfLight"
@@ -18156,6 +18595,18 @@
 					"duration": {
 						"seconds": 60
 					},
+					"changes": [
+						{
+							"key": "token.light.bright",
+							"value": 60,
+							"mode": "OVERRIDE"
+						},
+						{
+							"key": "token.light.dim",
+							"value": 90,
+							"mode": "OVERRIDE"
+						}
+					],
 					"description": "You emit Bright Light in a 60-foot radius and Dim Light for an additional 30 feet. Your enemies in the Bright Light have Disadvantage on saving throws against your Radiance of the Dawn and any spell that deals Fire or Radiant damage."
 				}
 			],
@@ -18282,7 +18733,7 @@
 			"activities": [
 				{
 					"name": "Transpose",
-					"type": "utility",
+					"type": "teleport",
 					"activation": {
 						"type": "bonus",
 						"value": 1
@@ -18293,6 +18744,9 @@
 							"type": "creature",
 							"special": "Your duplicate"
 						}
+					},
+					"teleport": {
+						"units": "ft"
 					}
 				}
 			],
@@ -18310,8 +18764,9 @@
 				{
 					"name": "Healing Illusion",
 					"type": "heal",
+					"description": "When the illusion ends, you or a creature of your choice within 5 feet of it regains a number of Hit Points equal to your Cleric level.",
 					"activation": {
-						"type": "",
+						"type": "special",
 						"condition": "When the illusion ends"
 					},
 					"target": {
@@ -18368,9 +18823,8 @@
 								"type": "itemUses",
 								"value": "1",
 								"target": {
-									"consumes": {
-										"name": "Channel Divinity"
-									}
+									"prop": "classFeature",
+									"uid": "Channel Divinity|Cleric|XPHB|2"
 								}
 							}
 						]
@@ -18394,9 +18848,8 @@
 								"type": "itemUses",
 								"value": "1",
 								"target": {
-									"consumes": {
-										"name": "Channel Divinity"
-									}
+									"prop": "classFeature",
+									"uid": "Channel Divinity|Cleric|XPHB|2"
 								}
 							}
 						]
@@ -18424,7 +18877,7 @@
 			"subclassSource": "XPHB",
 			"level": 3,
 			"system": {
-				"uses.max": "(max(1,@abilities.wis.mod))",
+				"uses.max": "max(1, @abilities.wis.mod)",
 				"uses.recovery": [
 					{
 						"period": "sr",
@@ -18638,6 +19091,7 @@
 				{
 					"name": "Cast Spell",
 					"type": "utility",
+					"description": "You can cast one of the level 1+ spells that you have prepared from your Circle Spells feature without expending a spell slot, and you must finish a Long Rest before you do so again.",
 					"activation": {
 						"type": ""
 					},
@@ -18657,14 +19111,17 @@
 							}
 						],
 						"max": "1"
+					},
+					"visibility": {
+						"requireMagic": true
 					}
 				},
 				{
 					"name": "Recover Spell Slots",
 					"type": "utility",
+					"description": "When you finish a Short Rest, you can choose expended spell slots to recover. The spell slots can have a combined level that is equal to or less than half your Druid level (round up, currently [[lookup @classes.druid.levels]]), and none of them can be level 6+. For example, if you're a level 6 Druid, you can recover up to three levels' worth of spell slots. You can recover a level 3 spell slot, a level 2 and a level 1 spell slot, or three level 1 spell slots. Once you recover spell slots with this feature, you can't do so again until you finish a Long Rest.",
 					"activation": {
-						"type": "",
-						"condition": "When you finish a Short Rest"
+						"type": "shortRest"
 					},
 					"consumption": {
 						"targets": [
@@ -18793,8 +19250,10 @@
 			"level": 14,
 			"activities": [
 				{
-					"name": "Spectral Trees and Vines",
+					"name": "Place Sanctuary (Arid)",
 					"type": "utility",
+					"img": "icons/environment/wilderness/cave-entrance-rocky.webp",
+					"description": "As a &Reference[Magic] action, you can expend a use of your Wild Shape and cause spectral trees and vines to appear in a 15-foot Cube on the ground within 120 feet of yourself. They last there for 1 minute or until you have the &Reference[Incapacitated apply=false] condition or die. You and your allies have &Reference[Half Cover] while in that area, and your allies gain the current &Reference[Resistance] of your Nature's Ward while there.",
 					"activation": {
 						"type": "action",
 						"value": 1
@@ -18822,95 +19281,286 @@
 							"units": "ft"
 						},
 						"affects": {
-							"type": "ally",
-							"choice": true
+							"type": "ally"
 						}
 					},
 					"range": {
 						"value": "120",
 						"units": "ft"
 					},
-					"effects": [
+					"visibility": {
+						"requireMagic": true
+					},
+					"behaviors": [
 						{
-							"foundryId": "naturesSanctuary"
+							"type": "applyActiveEffect",
+							"config": {
+								"effects": [
+									{
+										"foundryId": "naturesSanctuary"
+									},
+									{
+										"foundryId": "naturesSanctuar1"
+									}
+								]
+							}
+						}
+					]
+				},
+				{
+					"name": "Place Sanctuary (Polar)",
+					"type": "utility",
+					"img": "icons/magic/water/water-iceberg-bubbles.webp",
+					"description": "As a &Reference[Magic] action, you can expend a use of your Wild Shape and cause spectral trees and vines to appear in a 15-foot Cube on the ground within 120 feet of yourself. They last there for 1 minute or until you have the &Reference[Incapacitated apply=false] condition or die. You and your allies have &Reference[Half Cover] while in that area, and your allies gain the current &Reference[Resistance] of your Nature's Ward while there.",
+					"activation": {
+						"type": "action",
+						"value": 1
+					},
+					"duration": {
+						"value": "1",
+						"units": "minute"
+					},
+					"consumption": {
+						"targets": [
+							{
+								"type": "itemUses",
+								"value": "1",
+								"target": {
+									"prop": "classFeature",
+									"uid": "Wild Shape|Druid|XPHB|2"
+								}
+							}
+						]
+					},
+					"target": {
+						"template": {
+							"type": "cube",
+							"size": "15",
+							"units": "ft"
 						},
+						"affects": {
+							"type": "ally"
+						}
+					},
+					"range": {
+						"value": "120",
+						"units": "ft"
+					},
+					"visibility": {
+						"requireMagic": true
+					},
+					"behaviors": [
 						{
-							"foundryId": "naturesSanctuar1"
+							"type": "applyActiveEffect",
+							"config": {
+								"effects": [
+									{
+										"foundryId": "naturesSanctuary"
+									},
+									{
+										"foundryId": "naturesSanctuar2"
+									}
+								]
+							}
+						}
+					]
+				},
+				{
+					"name": "Place Sanctuary (Temperate)",
+					"type": "utility",
+					"img": "icons/environment/wilderness/tree-spruce.webp",
+					"description": "As a &Reference[Magic] action, you can expend a use of your Wild Shape and cause spectral trees and vines to appear in a 15-foot Cube on the ground within 120 feet of yourself. They last there for 1 minute or until you have the &Reference[Incapacitated apply=false] condition or die. You and your allies have &Reference[Half Cover] while in that area, and your allies gain the current &Reference[Resistance] of your Nature's Ward while there.",
+					"activation": {
+						"type": "action",
+						"value": 1
+					},
+					"duration": {
+						"value": "1",
+						"units": "minute"
+					},
+					"consumption": {
+						"targets": [
+							{
+								"type": "itemUses",
+								"value": "1",
+								"target": {
+									"prop": "classFeature",
+									"uid": "Wild Shape|Druid|XPHB|2"
+								}
+							}
+						]
+					},
+					"target": {
+						"template": {
+							"type": "cube",
+							"size": "15",
+							"units": "ft"
 						},
+						"affects": {
+							"type": "ally"
+						}
+					},
+					"range": {
+						"value": "120",
+						"units": "ft"
+					},
+					"visibility": {
+						"requireMagic": true
+					},
+					"behaviors": [
 						{
-							"foundryId": "naturesSanctuar2"
+							"type": "applyActiveEffect",
+							"config": {
+								"effects": [
+									{
+										"foundryId": "naturesSanctuary"
+									},
+									{
+										"foundryId": "naturesSanctuar3"
+									}
+								]
+							}
+						}
+					]
+				},
+				{
+					"name": "Place Sanctuary (Tropical)",
+					"type": "utility",
+					"img": "icons/environment/wilderness/island.webp",
+					"description": "As a &Reference[Magic] action, you can expend a use of your Wild Shape and cause spectral trees and vines to appear in a 15-foot Cube on the ground within 120 feet of yourself. They last there for 1 minute or until you have the &Reference[Incapacitated apply=false] condition or die. You and your allies have &Reference[Half Cover] while in that area, and your allies gain the current &Reference[Resistance] of your Nature's Ward while there.",
+					"activation": {
+						"type": "action",
+						"value": 1
+					},
+					"duration": {
+						"value": "1",
+						"units": "minute"
+					},
+					"consumption": {
+						"targets": [
+							{
+								"type": "itemUses",
+								"value": "1",
+								"target": {
+									"prop": "classFeature",
+									"uid": "Wild Shape|Druid|XPHB|2"
+								}
+							}
+						]
+					},
+					"target": {
+						"template": {
+							"type": "cube",
+							"size": "15",
+							"units": "ft"
 						},
+						"affects": {
+							"type": "ally"
+						}
+					},
+					"range": {
+						"value": "120",
+						"units": "ft"
+					},
+					"visibility": {
+						"requireMagic": true
+					},
+					"behaviors": [
 						{
-							"foundryId": "naturesSanctuar3"
+							"type": "applyActiveEffect",
+							"config": {
+								"effects": [
+									{
+										"foundryId": "naturesSanctuary"
+									},
+									{
+										"foundryId": "naturesSanctuar4"
+									}
+								]
+							}
 						}
 					]
 				},
 				{
 					"name": "Move",
 					"type": "utility",
+					"description": "As a Bonus Action, you can move the Cube up to 60 feet to ground within 120 feet of yourself.",
 					"activation": {
 						"type": "bonus"
 					},
 					"range": {
 						"units": "ft",
 						"value": "120"
+					},
+					"visibility": {
+						"requireMagic": true
 					}
 				}
 			],
 			"effects": [
 				{
 					"foundryId": "naturesSanctuary",
-					"name": "Nature's Ward: Arid",
+					"name": "Half Cover",
+					"duration": {
+						"units": "seconds"
+					},
 					"statuses": [
 						"coverHalf"
-					],
-					"changes": [
-						{
-							"key": "system.traits.dr.value",
-							"mode": "ADD",
-							"value": "fire"
-						}
 					]
 				},
 				{
 					"foundryId": "naturesSanctuar1",
-					"name": "Nature's Ward: Polar",
-					"statuses": [
-						"coverHalf"
-					],
+					"name": "Fire Resistance",
+					"duration": {
+						"units": "seconds"
+					},
 					"changes": [
 						{
 							"key": "system.traits.dr.value",
-							"mode": "ADD",
-							"value": "cold"
+							"value": "fire",
+							"mode": "ADD"
 						}
 					]
 				},
 				{
 					"foundryId": "naturesSanctuar2",
-					"name": "Nature's Ward: Temperate",
-					"statuses": [
-						"coverHalf"
-					],
+					"name": "Cold Resistance",
+					"duration": {
+						"units": "seconds"
+					},
 					"changes": [
 						{
 							"key": "system.traits.dr.value",
-							"mode": "ADD",
-							"value": "lightning"
+							"value": "cold",
+							"mode": "ADD"
 						}
 					]
 				},
 				{
 					"foundryId": "naturesSanctuar3",
-					"name": "Nature's Ward: Tropical",
-					"statuses": [
-						"coverHalf"
-					],
+					"name": "Lightning Resistance",
+					"duration": {
+						"units": "seconds"
+					},
 					"changes": [
 						{
 							"key": "system.traits.dr.value",
-							"mode": "ADD",
-							"value": "poison"
+							"value": "lightning",
+							"mode": "ADD"
+						}
+					]
+				},
+				{
+					"foundryId": "naturesSanctuar4",
+					"name": "Poison Resistance",
+					"duration": {
+						"units": "seconds"
+					},
+					"changes": [
+						{
+							"key": "system.traits.dr.value",
+							"value": "poison",
+							"mode": "ADD"
 						}
 					]
 				}
@@ -18935,7 +19585,7 @@
 					},
 					"duration": {
 						"units": "hour",
-						"value": "(floor(@classes.druid.levels / 2))"
+						"value": "floor(@classes.druid.levels / 2)"
 					},
 					"consumption": {
 						"targets": [
@@ -18953,6 +19603,9 @@
 						"affects": {
 							"type": "self"
 						}
+					},
+					"visibility": {
+						"identifier": "druid"
 					},
 					"profiles": [
 						{
@@ -18981,7 +19634,6 @@
 					],
 					"transform": {
 						"mode": "cr",
-						"identifier": "druid",
 						"preset": "wildshape"
 					}
 				}
@@ -19001,9 +19653,9 @@
 					"transfer": true,
 					"changes": [
 						{
-							"key": "system.abilities.con.bonuses.save",
-							"mode": "ADD",
-							"value": "@abilities.wis.mod"
+							"key": "system.abilities.con.save.roll.bonus",
+							"value": "@abilities.wis.mod",
+							"mode": "ADD"
 						}
 					]
 				}
@@ -19030,7 +19682,7 @@
 			"activities": [
 				{
 					"name": "Transport",
-					"type": "utility",
+					"type": "teleport",
 					"activation": {
 						"type": "bonus",
 						"value": 1
@@ -19046,12 +19698,15 @@
 					"target": {
 						"affects": {
 							"count": "1",
-							"type": "space",
+							"type": "self",
 							"special": "Unoccupied space"
 						}
 					},
 					"range": {
 						"value": "30",
+						"units": "ft"
+					},
+					"teleport": {
 						"units": "ft"
 					},
 					"effects": [
@@ -19257,12 +19912,34 @@
 			"effects": [
 				{
 					"foundryId": "wrathOfTheSea",
-					"name": "Manifesting Ocean Spray",
+					"name": "Stormborn",
 					"disabled": true,
 					"transfer": true,
 					"duration": {
 						"seconds": 600
 					},
+					"changes": [
+						{
+							"key": "system.traits.dr.value",
+							"value": "cold",
+							"mode": "ADD"
+						},
+						{
+							"key": "system.traits.dr.value",
+							"value": "lightning",
+							"mode": "ADD"
+						},
+						{
+							"key": "system.traits.dr.value",
+							"value": "thunder",
+							"mode": "ADD"
+						},
+						{
+							"key": "system.attributes.movement.speeds.fly",
+							"value": "@attributes.movement.speed",
+							"mode": "UPGRADE"
+						}
+					],
 					"description": "A [[lookup @scale.circle-of-the-sea.wrath-range]]-ft.  Emanation of ocean spray surrounds you for 10 minutes. It ends early if you dismiss it (no action required), manifest it again, or have the Incapacitated condition."
 				}
 			],
@@ -19553,6 +20230,7 @@
 				{
 					"name": "Archer",
 					"type": "attack",
+					"description": "A constellation of an archer appears on you. When you activate this form and as a Bonus Action on your subsequent turns while it lasts, you can make a ranged spell attack, hurling a luminous arrow that targets one creature within 60 feet of yourself. On a hit, the attack deals Radiant damage equal to 1d8 plus your Wisdom modifier.",
 					"activation": {
 						"type": "bonus"
 					},
@@ -19578,7 +20256,7 @@
 							{
 								"custom": {
 									"enabled": true,
-									"formula": "@scale.circle-of-the-stars.die + @abilities.wis.mod"
+									"formula": "@scale.circle-stars.die + @abilities.wis.mod"
 								},
 								"types": [
 									"radiant"
@@ -19602,6 +20280,7 @@
 				{
 					"name": "Chalice",
 					"type": "heal",
+					"description": "A constellation of a life-giving goblet appears on you. Whenever you cast a spell using a spell slot that restores Hit Points to a creature, you or another creature within 30 feet of you can regain Hit Points equal to 1d8 plus your Wisdom modifier.",
 					"activation": {
 						"type": "",
 						"condition": "Whenever you cast a spell using a spell slot that restores Hit Points"
@@ -19622,7 +20301,7 @@
 						],
 						"custom": {
 							"enabled": true,
-							"formula": "@scale.circle-of-the-stars.die + @abilities.wis.mod"
+							"formula": "@scale.circle-stars.die + @abilities.wis.mod"
 						},
 						"scaling": {
 							"number": 1
@@ -19748,6 +20427,9 @@
 			"subclassShortName": "Stars",
 			"subclassSource": "XPHB",
 			"level": 3,
+			"system": {
+				"advancement.ThaY6sBrlNds7ugg.configuration.spell.uses.max": "max(1,@abilities.wis.mod)"
+			},
 			"activities": [
 				{
 					"name": "Create Star Chart",
@@ -19772,8 +20454,13 @@
 				{
 					"name": "Consume Wild Shape",
 					"type": "utility",
+					"description": "As a Bonus Action, you can expend a use of your Wild Shape feature to take on a starry form rather than shape-shifting. While in your starry form, you retain your game statistics, but your body becomes luminous, your joints glimmer like stars, and glowing lines connect them as on a star chart. This form sheds Bright Light in a 10-foot radius and Dim Light for an additional 10 feet. The form lasts for 10 minutes. It ends early if you dismiss it (no action required), have the &Reference[Incapacitated apply=false] condition, or use this feature again.",
 					"activation": {
 						"type": "bonus"
+					},
+					"duration": {
+						"units": "minute",
+						"value": "10"
 					},
 					"consumption": {
 						"targets": [
@@ -19805,9 +20492,22 @@
 					"disabled": true,
 					"transfer": true,
 					"duration": {
-						"seconds": 600
+						"value": 600,
+						"units": "seconds"
 					},
-					"description": "Your form sheds Bright Light in a 10-foot radius and Dim Light for an additional 10 feet."
+					"changes": [
+						{
+							"key": "token.light.bright",
+							"value": 10,
+							"mode": "UPGRADE"
+						},
+						{
+							"key": "token.light.dim",
+							"value": 20,
+							"mode": "UPGRADE"
+						}
+					],
+					"description": "This form sheds Bright Light in a 10-foot radius and Dim Light for an additional 10 feet."
 				}
 			],
 			"migrationVersion": 3
@@ -19833,6 +20533,7 @@
 				{
 					"name": "Weal (Even)",
 					"type": "utility",
+					"description": "Whenever a creature you can see within 30 feet of you is about to make a &Reference[D20 Test], you can take a Reaction to roll 1d6 and add the number rolled to the total.",
 					"activation": {
 						"type": "reaction",
 						"condition": "Whenever a creature you can see within 30 feet is about to make a D20 Test"
@@ -19863,6 +20564,7 @@
 				{
 					"name": "Woe (Odd)",
 					"type": "utility",
+					"description": "Whenever a creature you can see within 30 feet of you is about to make a &Reference[D20 Test], you can take a Reaction to roll 1d6 and subtract the number rolled from the total.",
 					"activation": {
 						"type": "reaction",
 						"condition": "Whenever a creature you can see within 30 feet of you is about to make a D20 Test"
@@ -20246,6 +20948,7 @@
 				{
 					"name": "Discern Strengths and Weaknesses",
 					"type": "utility",
+					"description": "As a Bonus Action, you can discern certain strengths and weaknesses of a creature you can see within 30 feet of yourself; you know whether that creature has any Immunities, Resistances, or Vulnerabilities, and if the creature has any, you know what they are.",
 					"activation": {
 						"type": "bonus"
 					},
@@ -20379,6 +21082,7 @@
 				{
 					"name": "Heroic Rally",
 					"type": "heal",
+					"description": "At the start of each of your turns, you regain Hit Points equal to 5 plus your Constitution modifier if you are &Reference[Bloodied apply=false] and have at least 1 Hit Point.",
 					"activation": {
 						"type": "turnStart",
 						"condition": "if Bloodied"
@@ -20500,15 +21204,88 @@
 					"foundryId": "warBond",
 					"type": "enchantment",
 					"disabled": true,
-					"transfer": true,
 					"changes": [
 						{
 							"key": "name",
-							"mode": "ADD",
-							"value": ", War Bonded"
+							"value": "{} (War Bonded)",
+							"mode": "OVERRIDE"
 						}
 					],
 					"description": "Once you have bonded a weapon to yourself, you can't be disarmed of that weapon unless you have the Incapacitated condition. If it is on the same plane of existence, you can summon that weapon as a Bonus Action, causing it to teleport instantly to your hand."
+				}
+			],
+			"migrationVersion": 3
+		},
+		{
+			"name": "Eldritch Strike",
+			"source": "XPHB",
+			"className": "Fighter",
+			"classSource": "XPHB",
+			"subclassShortName": "Eldritch Knight",
+			"subclassSource": "XPHB",
+			"level": 10,
+			"activities": [
+				{
+					"type": "utility",
+					"activation": {
+						"type": "",
+						"condition": "When you hit a creature with an attack using a weapon"
+					},
+					"target": {
+						"affects": {
+							"type": "creature",
+							"count": "1"
+						}
+					},
+					"range": {
+						"units": "any"
+					},
+					"effects": [
+						{
+							"foundryId": "eldritchStrike"
+						}
+					]
+				}
+			],
+			"effects": [
+				{
+					"foundryId": "eldritchStrike",
+					"name": "Struck",
+					"duration": {
+						"units": "turns",
+						"expiry": "sourceEnd"
+					}
+				}
+			],
+			"migrationVersion": 3
+		},
+		{
+			"name": "Arcane Charge",
+			"source": "XPHB",
+			"className": "Fighter",
+			"classSource": "XPHB",
+			"subclassShortName": "Eldritch Knight",
+			"subclassSource": "XPHB",
+			"level": 15,
+			"activities": [
+				{
+					"type": "teleport",
+					"activation": {
+						"type": "special",
+						"condition": "When you use your Action Surge"
+					},
+					"target": {
+						"affects": {
+							"type": "self"
+						}
+					},
+					"range": {
+						"units": "ft",
+						"value": "30"
+					},
+					"teleport": {
+						"units": "ft"
+					}
 				}
 			],
 			"migrationVersion": 3
@@ -20528,6 +21305,7 @@
 				{
 					"name": "Protective Field",
 					"type": "heal",
+					"description": "When you or another creature you can see within 30 feet of you takes damage, you can take a Reaction to expend one Psionic Energy Die, roll the die, and reduce the damage taken by the number rolled plus your Intelligence modifier (minimum reduction of 1), as you create a momentary shield of telekinetic force.",
 					"activation": {
 						"type": "reaction",
 						"condition": "When you or another creature you can see within 30 feet takes damage"
@@ -20550,13 +21328,17 @@
 							"type": "creature"
 						}
 					},
+					"range": {
+						"units": "ft",
+						"value": "30"
+					},
 					"healing": {
 						"types": [
 							"healing"
 						],
 						"custom": {
 							"enabled": true,
-							"formula": "(max(1,@scale.psi-warrior.die.die + @abilities.int.mod))"
+							"formula": "max(1, @scale.psi-warrior.die.die + @abilities.int.mod)"
 						},
 						"scaling": {
 							"number": 1
@@ -20603,9 +21385,10 @@
 				{
 					"name": "Psionic Strike",
 					"type": "damage",
+					"description": "You can propel your weapons with psionic force. Once on each of your turns, immediately after you hit a target within 30 feet of yourself with an attack and deal damage to it with a weapon, you can expend one Psionic Energy Die, rolling it and dealing Force damage to the target equal to the number rolled plus your Intelligence modifier.",
 					"activation": {
 						"type": "action",
-						"condition": "Once on each of your turns, immediately after you hit a target within 30 feet of yourself with an attack and deal damage to it with a weapon"
+						"condition": "Immediately after you hit a target within 30 feet of yourself with an attack and deal damage to it with a weapon"
 					},
 					"consumption": {
 						"targets": [
@@ -20813,15 +21596,14 @@
 					"disabled": true,
 					"transfer": true,
 					"duration": {
-						"value": 1,
-						"units": "turns",
-						"expiry": "turnStart"
+						"units": "seconds",
+						"expiry": "turnEnd"
 					},
 					"changes": [
 						{
-							"key": "system.attributes.movement.fly",
+							"key": "system.attributes.movement.speeds.fly",
 							"value": "2 * @attributes.movement.speed",
-							"mode": "OVERRIDE"
+							"mode": "UPGRADE"
 						}
 					]
 				}
@@ -20840,6 +21622,7 @@
 				{
 					"name": "Telekinetic Thrust",
 					"type": "save",
+					"description": "When you deal damage to a target with your Psionic Strike, you can force the target to make a Strength saving throw (DC 8 plus your Intelligence modifier and Proficiency Bonus). On a failed save, you can give the target the &Reference[Prone apply=false] condition or transport it up to 10 feet horizontally.",
 					"activation": {
 						"type": "",
 						"condition": "When you deal damage to a target with your Psionic Strike"
@@ -20850,14 +21633,20 @@
 							"type": "creature"
 						}
 					},
+					"range": {
+						"units": "any"
+					},
 					"damage": {
 						"onSave": "none"
 					},
 					"save": {
-						"ability": "str",
+						"ability": [
+							"str"
+						],
 						"dc": {
 							"calculation": "int"
-						}
+						},
+						"visible": true
 					},
 					"effects": [
 						{
@@ -20875,8 +21664,7 @@
 					},
 					"statuses": [
 						"prone"
-					],
-					"showIcon": 2
+					]
 				}
 			],
 			"migrationVersion": 3
@@ -20942,7 +21730,7 @@
 					},
 					"target": {
 						"affects": {
-							"count": "(max(1,@abilities.int.mod))",
+							"count": "max(1, @abilities.int.mod)",
 							"type": "creature"
 						}
 					},
@@ -20971,10 +21759,6 @@
 									"prop": "subclassFeature",
 									"uid": "Psionic Power|Fighter|XPHB|Psi Warrior|XPHB|3"
 								}
-							},
-							{
-								"type": "activityUses",
-								"value": "-1"
 							}
 						]
 					}
@@ -20989,6 +21773,67 @@
 					"statuses": [
 						"coverHalf"
 					]
+				}
+			],
+			"migrationVersion": 3
+		},
+		{
+			"name": "Telekinetic Master",
+			"source": "XPHB",
+			"className": "Fighter",
+			"classSource": "XPHB",
+			"subclassShortName": "Psi Warrior",
+			"subclassSource": "XPHB",
+			"level": 18,
+			"activities": [
+				{
+					"type": "cast",
+					"activation": {
+						"type": "action"
+					},
+					"consumption": {
+						"targets": [
+							{
+								"type": "itemUses",
+								"value": "1"
+							}
+						]
+					},
+					"spell": {
+						"uuid": "@spell[telekinesis|xphb]",
+						"properties": [
+							"vocal",
+							"somatic",
+							"material"
+						],
+						"spellbook": true,
+						"ability": "int",
+						"level": 5
+					}
+				},
+				{
+					"name": "Restore Use",
+					"type": "utility",
+					"activation": {
+						"type": ""
+					},
+					"consumption": {
+						"targets": [
+							{
+								"type": "itemUses",
+								"value": "1",
+								"target": {
+									"consumes": {
+										"name": "Psionic Energy Die"
+									}
+								}
+							},
+							{
+								"type": "itemUses",
+								"value": "-1"
+							}
+						]
+					}
 				}
 			],
 			"migrationVersion": 3
@@ -21656,7 +22501,8 @@
 						],
 						"dc": {
 							"calculation": "wis"
-						}
+						},
+						"visible": true
 					}
 				},
 				{
@@ -21687,12 +22533,14 @@
 							"type": "self"
 						}
 					},
+					"visibility": {
+						"identifier": "monk"
+					},
 					"restrictions": {
 						"allowMagical": true
 					},
 					"enchant": {
-						"self": true,
-						"identifier": "monk"
+						"self": true
 					},
 					"effects": [
 						{
@@ -21818,7 +22666,8 @@
 						],
 						"dc": {
 							"calculation": "wis"
-						}
+						},
+						"visible": true
 					}
 				}
 			],
@@ -21836,6 +22685,7 @@
 				{
 					"name": "Destructive Stride",
 					"type": "damage",
+					"description": "When you use your Step of the Wind, your Speed increases by 20 feet until the end of the turn. For that duration, any creature of your choice takes damage equal to one roll of your Martial Arts die when you enter a space within 5 feet of it. The damage type is your choice of Acid, Cold, Fire, Lightning, or Thunder. A creature can take this damage only once per turn.",
 					"activation": {
 						"type": "",
 						"condition": "When you use your Step of the Wind"
@@ -21870,11 +22720,12 @@
 					]
 				},
 				{
-					"name": "Empowered Strike",
+					"name": "Empowered Strikes",
 					"type": "damage",
+					"description": "Once on each of your turns, you can deal extra damage to a target equal to one roll of your Martial Arts die when you hit it with an Unarmed Strike. The extra damage is the same type dealt by that strike.",
 					"activation": {
-						"type": "",
-						"condition": "Once on each of your turns when you hit with an Unarmed Strike"
+						"type": "special",
+						"condition": "When you hit with an Unarmed Strike"
 					},
 					"target": {
 						"affects": {
@@ -21890,12 +22741,13 @@
 									"formula": "@scale.monk.die"
 								},
 								"types": [
+									"bludgeoning",
 									"acid",
 									"cold",
 									"fire",
 									"lightning",
 									"thunder",
-									"bludgeoning"
+									"force"
 								]
 							}
 						]
@@ -21904,6 +22756,7 @@
 				{
 					"name": "Damage Resistance",
 					"type": "utility",
+					"description": "You gain Resistance to one of the following damage types of your choice: Acid, Cold, Fire, Lightning, or Thunder. At the start of each of your turns, you can change this choice.",
 					"activation": {
 						"type": "",
 						"condition": "While your Elemental Attunement is active"
@@ -22073,6 +22926,18 @@
 					}
 				}
 			],
+			"effects": [
+				{
+					"foundryId": "handOfHarm",
+					"name": "Poisoned",
+					"duration": {
+						"units": "seconds"
+					},
+					"statuses": [
+						"poisoned"
+					]
+				}
+			],
 			"migrationVersion": 3
 		},
 		{
@@ -22109,6 +22974,9 @@
 							"type": "creature"
 						}
 					},
+					"range": {
+						"units": "touch"
+					},
 					"healing": {
 						"types": [
 							"healing"
@@ -22119,6 +22987,63 @@
 						},
 						"scaling": {
 							"number": 1
+						}
+					},
+					"visibility": {
+						"level": {
+							"max": 5
+						},
+						"identifier": "monk"
+					}
+				},
+				{
+					"name": "Healing Hand",
+					"type": "heal",
+					"descriptionEntries": [
+						"{@subclassFeature Hand of Healing|Monk|XPHB|Mercy|XPHB|3}",
+						"When you use Hand of Healing, you can also end one of the following conditions on the creature you heal: &Reference[Blinded apply=false], &Reference[Deafened apply=false], &Reference[Paralyzed apply=false], &Reference[Poisoned apply=false], or &Reference[Stunned apply=false]."
+					],
+					"activation": {
+						"type": "action"
+					},
+					"consumption": {
+						"targets": [
+							{
+								"type": "itemUses",
+								"value": "1",
+								"target": {
+									"consumes": {
+										"name": "Focus Point"
+									}
+								}
+							}
+						]
+					},
+					"target": {
+						"affects": {
+							"count": "1",
+							"type": "creature"
+						}
+					},
+					"range": {
+						"units": "touch"
+					},
+					"healing": {
+						"types": [
+							"healing"
+						],
+						"custom": {
+							"enabled": true,
+							"formula": "@scale.monk.die + @abilities.wis.mod"
+						},
+						"scaling": {
+							"number": 1
+						}
+					},
+					"visibility": {
+						"identifier": "monk",
+						"level": {
+							"min": 6
 						}
 					}
 				}
@@ -22263,6 +23188,9 @@
 							"special": "died within the past 24 hours"
 						}
 					},
+					"range": {
+						"units": "touch"
+					},
 					"healing": {
 						"number": 4,
 						"denomination": 10,
@@ -22290,8 +23218,9 @@
 				{
 					"name": "Addle",
 					"type": "utility",
+					"description": "The target can't make Opportunity Attacks until the start of its next turn.",
 					"activation": {
-						"type": "",
+						"type": "special",
 						"condition": "Whenever you hit a creature with an attack granted by your Flurry of Blows"
 					},
 					"target": {
@@ -22309,8 +23238,9 @@
 				{
 					"name": "Push",
 					"type": "save",
+					"description": "The target must succeed on a Strength saving throw or be pushed up to 15 feet away from you.",
 					"activation": {
-						"type": "",
+						"type": "special",
 						"condition": "Whenever you hit a creature with an attack granted by your Flurry of Blows"
 					},
 					"target": {
@@ -22328,14 +23258,16 @@
 						],
 						"dc": {
 							"calculation": "wis"
-						}
+						},
+						"visible": true
 					}
 				},
 				{
 					"name": "Topple",
 					"type": "save",
+					"description": "The target must succeed on a Dexterity saving throw or have the &Reference[Prone apply=false] condition.",
 					"activation": {
-						"type": "",
+						"type": "special",
 						"condition": "Whenever you hit a creature with an attack granted by your Flurry of Blows"
 					},
 					"target": {
@@ -22353,7 +23285,8 @@
 						],
 						"dc": {
 							"calculation": "wis"
-						}
+						},
+						"visible": true
 					},
 					"effects": [
 						{
@@ -22392,7 +23325,7 @@
 			"subclassSource": "XPHB",
 			"level": 6,
 			"system": {
-				"uses.max": "max(1,@abilities.wis.mod)",
+				"uses.max": "max(1, @abilities.wis.mod)",
 				"uses.recovery": [
 					{
 						"period": "lr",
@@ -22425,7 +23358,7 @@
 						],
 						"custom": {
 							"enabled": true,
-							"formula": "@scale.monk.die + @abilities.wis.mod"
+							"formula": "max(1, @scale.monk.die + @abilities.wis.mod)"
 						},
 						"scaling": {
 							"number": 1
@@ -22481,14 +23414,15 @@
 						],
 						"dc": {
 							"calculation": "wis"
-						}
+						},
+						"visible": true
 					}
 				},
 				{
 					"name": "Instill Vibrations",
 					"type": "utility",
 					"activation": {
-						"type": "",
+						"type": "special",
 						"condition": "When you hit a creature with an Unarmed Strike"
 					},
 					"duration": {
@@ -22543,6 +23477,7 @@
 			"activities": [
 				{
 					"type": "cast",
+					"description": "You can expend 1 Focus Point to cast the {@spell Darkness|XPHB} spell without spell components. You can see within the spell's area when you cast it with this feature. While the spell persists, you can move its area of Darkness to a space within 60 feet of yourself at the start of each of your turns.",
 					"activation": {
 						"type": "action"
 					},
@@ -22588,11 +23523,12 @@
 					"transfer": true,
 					"changes": [
 						{
-							"key": "system.attributes.senses.darkvision",
-							"mode": "ADD",
-							"value": 60
+							"key": "system.attributes.senses.ranges.darkvision",
+							"value": 60,
+							"mode": "ADD"
 						}
-					]
+					],
+					"description": "You gain &Reference[Darkvision] with a range of 60 feet. If you already have Darkvision, its range increases by 60 feet."
 				}
 			],
 			"migrationVersion": 3
@@ -22607,8 +23543,7 @@
 			"level": 6,
 			"activities": [
 				{
-					"name": "Shadow Step",
-					"type": "utility",
+					"type": "teleport",
 					"activation": {
 						"type": "bonus",
 						"condition": "While entirely within Dim Light or Darkness"
@@ -22616,13 +23551,59 @@
 					"target": {
 						"affects": {
 							"count": "1",
-							"type": "space",
+							"type": "self",
 							"special": "Unoccupied space"
 						}
 					},
 					"range": {
 						"units": "ft",
 						"value": "60"
+					},
+					"teleport": {
+						"units": "ft"
+					}
+				},
+				{
+					"name": "Teleport (Focus Point)",
+					"type": "teleport",
+					"descriptionEntries": [
+						"{@subclassFeature Shadow Step|Monk|XPHB|Shadow|XPHB|6}",
+						"{@subclassFeature Improved Shadow Step|Monk|XPHB|Shadow|XPHB|11}"
+					],
+					"activation": {
+						"type": "bonus"
+					},
+					"consumption": {
+						"targets": [
+							{
+								"type": "itemUses",
+								"value": "1",
+								"target": {
+									"consumes": {
+										"name": "Focus Point"
+									}
+								}
+							}
+						]
+					},
+					"target": {
+						"affects": {
+							"count": "1",
+							"type": "self"
+						}
+					},
+					"range": {
+						"value": "60",
+						"units": "ft"
+					},
+					"visibility": {
+						"level": {
+							"min": 11
+						},
+						"identifier": "monk"
+					},
+					"teleport": {
+						"units": "ft"
 					}
 				}
 			],
@@ -23012,9 +23993,8 @@
 								"type": "itemUses",
 								"value": "1",
 								"target": {
-									"consumes": {
-										"name": "Channel Divinity"
-									}
+									"prop": "classFeature",
+									"uid": "Channel Divinity|Paladin|XPHB|3"
 								}
 							}
 						]
@@ -23039,7 +24019,11 @@
 						],
 						"dc": {
 							"calculation": "spellcasting"
-						}
+						},
+						"visible": true
+					},
+					"visibility": {
+						"requireMagic": true
 					},
 					"effects": [
 						{
@@ -23146,6 +24130,9 @@
 						}
 					},
 					"healing": {
+						"types": [
+							"healing"
+						],
 						"custom": {
 							"enabled": true,
 							"formula": "3 * @classes.paladin.levels"
@@ -23199,6 +24186,7 @@
 				{
 					"name": "Regeneration",
 					"type": "heal",
+					"description": "At the start of each of your turns, you regain 10 Hit Points.",
 					"activation": {
 						"type": ""
 					},
@@ -23329,6 +24317,33 @@
 			"migrationVersion": 3
 		},
 		{
+			"name": "Aura of Devotion",
+			"source": "XPHB",
+			"className": "Paladin",
+			"classSource": "XPHB",
+			"subclassShortName": "Devotion",
+			"subclassSource": "XPHB",
+			"level": 7,
+			"effects": [
+				{
+					"name": "Devoted",
+					"duration": {
+						"units": "seconds"
+					},
+					"changes": [
+						{
+							"key": "system.traits.ci.value",
+							"value": "charmed",
+							"mode": "ADD"
+						}
+					]
+				}
+			],
+			"ignoreSrdActivities": true,
+			"ignoreSrdEffects": true,
+			"migrationVersion": 3
+		},
+		{
 			"name": "Holy Nimbus",
 			"source": "XPHB",
 			"className": "Paladin",
@@ -23422,9 +24437,8 @@
 								"type": "itemUses",
 								"value": "1",
 								"target": {
-									"consumes": {
-										"name": "Channel Divinity"
-									}
+									"prop": "classFeature",
+									"uid": "Channel Divinity|Paladin|XPHB|3"
 								}
 							}
 						]
@@ -23473,9 +24487,8 @@
 								"type": "itemUses",
 								"value": "1",
 								"target": {
-									"consumes": {
-										"name": "Channel Divinity"
-									}
+									"prop": "classFeature",
+									"uid": "Channel Divinity|Paladin|XPHB|3"
 								}
 							}
 						]
@@ -23547,7 +24560,7 @@
 			"subclassSource": "XPHB",
 			"level": 15,
 			"system": {
-				"uses.max": "(max(1,@abilities.cha.mod))",
+				"uses.max": "max(1, @abilities.cha.mod)",
 				"uses.recovery": [
 					{
 						"period": "lr",
@@ -23620,7 +24633,8 @@
 					"type": "utility",
 					"img": "systems/dnd5e/icons/svg/activity/save.svg",
 					"activation": {
-						"type": "reaction"
+						"type": "reaction",
+						"condition": "When you fail a saving throw"
 					}
 				},
 				{
@@ -23681,7 +24695,7 @@
 				{
 					"type": "utility",
 					"activation": {
-						"type": "",
+						"type": "special",
 						"condition": "When you take the Attack action"
 					},
 					"duration": {
@@ -23694,9 +24708,8 @@
 								"type": "itemUses",
 								"value": "1",
 								"target": {
-									"consumes": {
-										"name": "Channel Divinity"
-									}
+									"prop": "classFeature",
+									"uid": "Channel Divinity|Paladin|XPHB|3"
 								}
 							}
 						]
@@ -23742,7 +24755,14 @@
 					"name": "Prevent Retreat",
 					"type": "utility",
 					"activation": {
-						"type": "action"
+						"type": "special",
+						"condition": "When you hit a creature with an Opportunity Attack"
+					},
+					"target": {
+						"affects": {
+							"count": "1",
+							"type": "creature"
+						}
 					},
 					"effects": [
 						{
@@ -23784,6 +24804,26 @@
 							"value": 0
 						}
 					]
+				}
+			],
+			"migrationVersion": 3
+		},
+		{
+			"name": "Soul of Vengeance",
+			"source": "XPHB",
+			"className": "Paladin",
+			"classSource": "XPHB",
+			"subclassShortName": "Vengeance",
+			"subclassSource": "XPHB",
+			"level": 15,
+			"activities": [
+				{
+					"name": "Melee Attack",
+					"type": "utility",
+					"activation": {
+						"type": "reaction",
+						"condition": "When a creature under the effect of your Vow of Enmity hits or misses with an attack roll"
+					}
 				}
 			],
 			"migrationVersion": 3
@@ -23833,6 +24873,10 @@
 						"type": "",
 						"condition": "Whenever an enemy starts its turn in your Aura of Protection"
 					},
+					"duration": {
+						"units": "minute",
+						"value": "1"
+					},
 					"target": {
 						"affects": {
 							"count": "1",
@@ -23848,7 +24892,8 @@
 						],
 						"dc": {
 							"calculation": "spellcasting"
-						}
+						},
+						"visible": true
 					},
 					"effects": [
 						{
@@ -23885,14 +24930,14 @@
 					},
 					"changes": [
 						{
-							"key": "system.attributes.movement.fly",
-							"mode": "OVERRIDE",
-							"value": 60
+							"key": "system.attributes.movement.speeds.fly",
+							"value": 60,
+							"mode": "UPGRADE"
 						},
 						{
 							"key": "system.attributes.movement.hover",
-							"mode": "OVERRIDE",
-							"value": true
+							"value": true,
+							"mode": "OVERRIDE"
 						}
 					]
 				},
@@ -24413,22 +25458,79 @@
 			"level": 11,
 			"activities": [
 				{
+					"name": "Extra Damage",
 					"type": "damage",
+					"description": "The first time each turn your Primal Companion hits a creature under the effect of your {@i Hunter's Mark} spell, the beast deals extra Force damage equal to the bonus damage of that spell.",
 					"activation": {
-						"type": ""
+						"type": "special",
+						"condition": "The first time each turn your Primal Companion hits a creature under the effect of your Hunter's Mark spell"
+					},
+					"target": {
+						"affects": {
+							"count": "1",
+							"type": "creature"
+						}
+					},
+					"range": {
+						"units": "any"
 					},
 					"damage": {
+						"critical": {
+							"allow": true
+						},
 						"parts": [
 							{
-								"custom": {
-									"enabled": true,
-									"formula": "@scale.ranger.mark"
-								},
+								"number": 1,
+								"denomination": 6,
 								"types": [
 									"force"
 								]
 							}
 						]
+					},
+					"visibility": {
+						"level": {
+							"max": 19
+						},
+						"identifier": "ranger"
+					}
+				},
+				{
+					"name": "Extra Damage",
+					"type": "damage",
+					"description": "The first time each turn your Primal Companion hits a creature under the effect of your {@i Hunter's Mark} spell, the beast deals extra Force damage equal to the bonus damage of that spell.",
+					"activation": {
+						"type": "special",
+						"condition": "The first time each turn your Primal Companion hits a creature under the effect of your Hunter's Mark spell"
+					},
+					"target": {
+						"affects": {
+							"count": "1",
+							"type": "creature"
+						}
+					},
+					"range": {
+						"units": "any"
+					},
+					"damage": {
+						"critical": {
+							"allow": true
+						},
+						"parts": [
+							{
+								"number": 1,
+								"denomination": 10,
+								"types": [
+									"force"
+								]
+							}
+						]
+					},
+					"visibility": {
+						"level": {
+							"min": 20
+						},
+						"identifier": "ranger"
 					}
 				}
 			],
@@ -24520,7 +25622,12 @@
 				{
 					"type": "save",
 					"activation": {
-						"type": "reaction"
+						"type": "reaction",
+						"condition": "When you or a creature you can see succeeds on a saving throw to avoid or end the Charmed or Frightened condition"
+					},
+					"duration": {
+						"units": "minute",
+						"value": "1"
 					},
 					"target": {
 						"affects": {
@@ -24541,8 +25648,39 @@
 						],
 						"dc": {
 							"calculation": "spellcasting"
+						},
+						"visible": true
+					},
+					"effects": [
+						{
+							"foundryId": "beguilingTwist"
+						},
+						{
+							"foundryId": "beguilingTwist1"
 						}
-					}
+					]
+				}
+			],
+			"effects": [
+				{
+					"foundryId": "beguilingTwist",
+					"name": "Charmed",
+					"duration": {
+						"units": "seconds"
+					},
+					"statuses": [
+						"charmed"
+					]
+				},
+				{
+					"foundryId": "beguilingTwist1",
+					"name": "Frightened",
+					"duration": {
+						"units": "seconds"
+					},
+					"statuses": [
+						"frightened"
+					]
 				}
 			],
 			"migrationVersion": 3
@@ -24570,6 +25708,50 @@
 							}
 						]
 					}
+				},
+				{
+					"name": "Summon Fey (No Concentration)",
+					"type": "cast",
+					"activation": {
+						"type": "action"
+					},
+					"duration": {
+						"units": "minute",
+						"value": "1"
+					},
+					"consumption": {
+						"targets": [
+							{
+								"type": "itemUses",
+								"value": "1"
+							}
+						]
+					},
+					"spell": {
+						"uuid": "@spell[summon fey|xphb]",
+						"properties": [
+							"material"
+						],
+						"level": 3
+					}
+				}
+			],
+			"effects": [
+				{
+					"type": "enchantment",
+					"duration": {
+						"units": "seconds"
+					},
+					"changes": [
+						{
+							"key": "system.properties",
+							"value": "material",
+							"mode": "SUBTRACT"
+						}
+					],
+					"descriptionEntries": [
+						"You can cast {@spell Summon Fey|XPHB} without a Material component."
+					]
 				}
 			],
 			"migrationVersion": 3
@@ -24583,7 +25765,7 @@
 			"subclassSource": "XPHB",
 			"level": 15,
 			"system": {
-				"uses.max": "(max(1,@abilities.wis.mod))",
+				"uses.max": "max(1, @abilities.wis.mod)",
 				"uses.recovery": [
 					{
 						"period": "lr",
@@ -24593,8 +25775,7 @@
 			},
 			"activities": [
 				{
-					"name": "Wander",
-					"type": "utility",
+					"type": "cast",
 					"activation": {
 						"type": "action"
 					},
@@ -24605,6 +25786,11 @@
 								"value": "1"
 							}
 						]
+					},
+					"spell": {
+						"uuid": "@spell[misty step|xphb]",
+						"spellbook": true,
+						"level": 2
 					}
 				}
 			],
@@ -24618,6 +25804,15 @@
 			"subclassShortName": "Gloom Stalker",
 			"subclassSource": "XPHB",
 			"level": 3,
+			"system": {
+				"uses.max": "max(1, @abilities.wis.mod)",
+				"uses.recovery": [
+					{
+						"period": "lr",
+						"type": "recoverAll"
+					}
+				]
+			},
 			"activities": [
 				{
 					"name": "Dreadful Strike",
@@ -24723,11 +25918,12 @@
 					"transfer": true,
 					"changes": [
 						{
-							"key": "system.attributes.senses.darkvision",
-							"mode": "ADD",
-							"value": 60
+							"key": "system.attributes.senses.ranges.darkvision",
+							"value": 60,
+							"mode": "ADD"
 						}
-					]
+					],
+					"description": "You gain &Reference[Darkvision] with a range of 60 feet. If you already have Darkvision when you gain this feature, its range increases by 60 feet."
 				}
 			],
 			"actorTokenMod": {
@@ -24843,7 +26039,7 @@
 			"activities": [
 				{
 					"name": "Shadowy Dodge",
-					"type": "utility",
+					"type": "teleport",
 					"activation": {
 						"type": "reaction",
 						"condition": "When a creature makes an attack roll against you"
@@ -24851,13 +26047,15 @@
 					"target": {
 						"affects": {
 							"count": "1",
-							"type": "space",
-							"special": "Unoccupied"
+							"type": "self"
 						}
 					},
 					"range": {
 						"units": "ft",
 						"value": "30"
+					},
+					"teleport": {
+						"units": "ft"
 					}
 				}
 			],
@@ -24925,6 +26123,7 @@
 				{
 					"name": "Multiattack Defense",
 					"type": "utility",
+					"description": "When a creature hits you with an attack roll, that creature has Disadvantage on all other attack rolls against you this turn.",
 					"activation": {
 						"type": "",
 						"condition": "When a creature hits you with an attack roll"
@@ -24966,6 +26165,7 @@
 			"level": 11,
 			"activities": [
 				{
+					"name": "Hunter's Mark Damage",
 					"type": "damage",
 					"activation": {
 						"type": ""
@@ -24984,15 +26184,54 @@
 					"damage": {
 						"parts": [
 							{
-								"custom": {
-									"enabled": true,
-									"formula": "@scale.ranger.mark"
-								},
+								"number": 1,
+								"denomination": 6,
 								"types": [
 									"force"
 								]
 							}
 						]
+					},
+					"visibility": {
+						"level": {
+							"max": 19
+						},
+						"identifier": "ranger"
+					}
+				},
+				{
+					"name": "Improved Hunter's Mark Damage",
+					"type": "damage",
+					"activation": {
+						"type": ""
+					},
+					"target": {
+						"affects": {
+							"count": "1",
+							"type": "creature"
+						}
+					},
+					"range": {
+						"units": "ft",
+						"special": "Of the damaged creature",
+						"value": "30"
+					},
+					"damage": {
+						"parts": [
+							{
+								"number": 1,
+								"denomination": 6,
+								"types": [
+									"force"
+								]
+							}
+						]
+					},
+					"visibility": {
+						"identifier": "ranger",
+						"level": {
+							"min": 20
+						}
 					}
 				}
 			],
@@ -25015,6 +26254,10 @@
 					"activation": {
 						"type": "reaction",
 						"condition": "When you take damage"
+					},
+					"duration": {
+						"value": "1",
+						"expiry": "turnEnd"
 					},
 					"target": {
 						"affects": {
@@ -25861,15 +27104,31 @@
 			"subclassShortName": "Arcane Trickster",
 			"subclassSource": "XPHB",
 			"level": 3,
-			"activities": [
+			"effects": [
 				{
-					"type": "cast",
-					"activation": {
-						"type": "bonus"
+					"type": "enchantment",
+					"duration": {
+						"units": "seconds"
 					},
-					"spell": {
-						"uuid": "@spell[mage hand|xphb]"
-					}
+					"changes": [
+						{
+							"key": "system.description.value",
+							"value": [
+								"{}<hr><p>",
+								"{@subclassFeature Mage Hand Legerdemain|Rogue|XPHB|Arcane Trickster|XPHB|3}",
+								"</p>"
+							],
+							"mode": "OVERRIDE"
+						},
+						{
+							"key": "system.activation.type",
+							"value": "bonus",
+							"mode": "OVERRIDE"
+						}
+					],
+					"descriptionEntries": [
+						"{@subclassFeature Mage Hand Legerdemain|Rogue|XPHB|Arcane Trickster|XPHB|3}"
+					]
 				}
 			],
 			"migrationVersion": 3
@@ -25913,7 +27172,11 @@
 						],
 						"dc": {
 							"calculation": "spellcasting"
-						}
+						},
+						"visible": true
+					},
+					"visibility": {
+						"requireMagic": true
 					},
 					"effects": [
 						{
@@ -26017,6 +27280,33 @@
 			"migrationVersion": 3
 		},
 		{
+			"name": "Infiltration Expertise",
+			"source": "XPHB",
+			"className": "Rogue",
+			"classSource": "XPHB",
+			"subclassShortName": "Assassin",
+			"subclassSource": "XPHB",
+			"level": 9,
+			"effects": [
+				{
+					"name": "Roving Aim",
+					"type": "enchantment",
+					"duration": {
+						"units": "seconds"
+					},
+					"changes": [
+						{
+							"key": "activities[utility].effects",
+							"value": [],
+							"mode": "OVERRIDE"
+						}
+					],
+					"description": "Your &Reference[Speed] isn't reduced to 0 by using Steady Aim."
+				}
+			],
+			"migrationVersion": 3
+		},
+		{
 			"name": "Envenom Weapons",
 			"source": "XPHB",
 			"className": "Rogue",
@@ -26058,6 +27348,43 @@
 							"calculation": "dex"
 						}
 					}
+				}
+			],
+			"effects": [
+				{
+					"type": "enchantment",
+					"duration": {
+						"units": "seconds"
+					},
+					"system": {
+						"rider": {
+							"activities": [
+								{
+									"foundryId": "envenomWeapons"
+								}
+							]
+						}
+					},
+					"changes": [
+						{
+							"key": "damage",
+							"value": "poison",
+							"mode": "dnd5e.damage.ignore.resistance"
+						}
+					],
+					"descriptionEntries": [
+						"{@subclassFeature Envenom Weapons|Rogue|XPHB|Assassin|XPHB|13}"
+					]
+				},
+				{
+					"foundryId": "envenomWeapons",
+					"name": "Poisoned",
+					"duration": {
+						"units": "seconds"
+					},
+					"statuses": [
+						"poisoned"
+					]
 				}
 			],
 			"migrationVersion": 3
@@ -26116,7 +27443,8 @@
 						],
 						"dc": {
 							"calculation": "dex"
-						}
+						},
+						"visible": true
 					}
 				}
 			],
@@ -26148,8 +27476,9 @@
 				{
 					"name": "Psi-Bolstered Knack",
 					"type": "utility",
+					"description": "If you fail an ability check using a skill or tool with which you have proficiency, you can roll one Psionic Energy Die and add the number rolled to the check, potentially turning failure into success. The die is expended only if the roll then succeeds.",
 					"activation": {
-						"type": "",
+						"type": "special",
 						"condition": "When you fail an ability check using a skill or tool with which you're proficient"
 					},
 					"consumption": {
@@ -26165,7 +27494,7 @@
 						]
 					},
 					"roll": {
-						"name": "Bonus",
+						"name": "Check Bonus",
 						"formula": "@scale.soulknife.die.die"
 					}
 				}
@@ -26220,6 +27549,7 @@
 				{
 					"name": "Psychic Whispers (Free)",
 					"type": "utility",
+					"description": "You can establish telepathic communication between yourself and others. As a &Reference[Magic] action, choose one or more creatures you can see, up to a number of creatures equal to your Proficiency Bonus, and then roll one Psionic Energy Die. For a number of hours equal to the number rolled, the chosen creatures can speak telepathically with you, and you can speak telepathically with them. To send or receive a message (no action required), you and the other creature must be within 1 mile of each other. A creature can end the telepathic connection at any time (no action required). The first time you use this power after each Long Rest, you don't expend the Psionic Energy Die. All other times you use the power, you expend the die.",
 					"activation": {
 						"type": "action"
 					},
@@ -26254,6 +27584,9 @@
 						"name": "Psionic Energy Die",
 						"formula": "@scale.soulknife.die"
 					},
+					"visibility": {
+						"requireMagic": true
+					},
 					"effects": [
 						{
 							"foundryId": "psychicWhispers"
@@ -26263,6 +27596,7 @@
 				{
 					"name": "Psychic Whispers",
 					"type": "utility",
+					"description": "You can establish telepathic communication between yourself and others. As a &Reference[Magic] action, choose one or more creatures you can see, up to a number of creatures equal to your Proficiency Bonus, and then roll one Psionic Energy Die. For a number of hours equal to the number rolled, the chosen creatures can speak telepathically with you, and you can speak telepathically with them. To send or receive a message (no action required), you and the other creature must be within 1 mile of each other. A creature can end the telepathic connection at any time (no action required). The first time you use this power after each Long Rest, you don't expend the Psionic Energy Die. All other times you use the power, you expend the die.",
 					"activation": {
 						"type": "action"
 					},
@@ -26281,15 +27615,6 @@
 							}
 						]
 					},
-					"uses": {
-						"recovery": [
-							{
-								"period": "lr",
-								"type": "recoverAll"
-							}
-						],
-						"max": "1"
-					},
 					"target": {
 						"affects": {
 							"count": "@prof",
@@ -26300,6 +27625,9 @@
 					"roll": {
 						"formula": "@scale.soulknife.die",
 						"name": "Psionic Energy Die"
+					},
+					"visibility": {
+						"requireMagic": true
 					},
 					"effects": [
 						{
@@ -26328,8 +27656,9 @@
 				{
 					"name": "Homing Strikes",
 					"type": "utility",
+					"description": "If you make an attack roll with your Psychic Blade and miss the target, you can roll one Psionic Energy Die and add the number rolled to the attack roll. If this causes the attack to hit, the die is expended.",
 					"activation": {
-						"type": "",
+						"type": "special",
 						"condition": "Miss an Attack Roll with your Psychic Blades"
 					},
 					"consumption": {
@@ -26363,7 +27692,9 @@
 			"activities": [
 				{
 					"name": "Psychic Teleportation",
-					"type": "utility",
+					"type": "teleport",
+					"description": "As a Bonus Action, you manifest a Psychic Blade, expend one Psionic Energy Die and roll it, and throw the blade at an unoccupied space you can see up to a number of feet away equal to 10 times the number rolled. You then teleport to that space, and the blade vanishes.",
+					"descriptionChat": "Up to [[10 * @scale.soulknife.die.die]] feet",
 					"activation": {
 						"type": "bonus"
 					},
@@ -26380,20 +27711,17 @@
 						]
 					},
 					"target": {
-						"template": {
-							"units": "ft",
-							"type": "radius",
-							"size": "1"
-						},
 						"affects": {
 							"count": "1",
-							"type": "space",
-							"special": "Unoccupied space"
+							"type": "self"
 						}
 					},
-					"roll": {
-						"name": "Max Throw Distance",
-						"formula": "10 * @scale.soulknife.die.die"
+					"range": {
+						"units": "ft",
+						"value": "10 * @scale.soulknife.die.faces"
+					},
+					"teleport": {
+						"units": "ft"
 					}
 				}
 			],
@@ -26585,6 +27913,7 @@
 			"effects": [
 				{
 					"foundryId": "rendMind",
+					"name": "Rended Mind",
 					"duration": {
 						"seconds": 60
 					},
@@ -26645,6 +27974,29 @@
 			"migrationVersion": 3
 		},
 		{
+			"name": "Supreme Sneak",
+			"source": "XPHB",
+			"className": "Rogue",
+			"classSource": "XPHB",
+			"subclassShortName": "Thief",
+			"subclassSource": "XPHB",
+			"level": 9,
+			"activities": [
+				{
+					"name": "Stealth Attack",
+					"type": "utility",
+					"description": "If you have the &Reference[Hide] action's &Reference[Invisible apply=false] condition, this attack doesn't end that condition on you if you end the turn behind &Reference[Three-Quarters Cover] or &Reference[Total Cover].",
+					"activation": {
+						"type": "special",
+						"condition": "When you deal Sneak Attack damage"
+					}
+				}
+			],
+			"ignoreSrdActivities": true,
+			"ignoreSrdEffects": true,
+			"migrationVersion": 3
+		},
+		{
 			"name": "Use Magic Device",
 			"source": "XPHB",
 			"className": "Rogue",
@@ -26652,6 +28004,32 @@
 			"subclassShortName": "Thief",
 			"subclassSource": "XPHB",
 			"level": 13,
+			"activities": [
+				{
+					"name": "Use Scroll",
+					"type": "check",
+					"description": "You can use any {@i Spell Scroll,} using Intelligence as your spellcasting ability for the spell. If the spell is a cantrip or a level 1 spell, you can cast it reliably. If the scroll contains a higher-level spell, you must first succeed on an Intelligence (Arcana) check (DC 10 plus the spell's level). On a successful check, you cast the spell from the scroll. On a failed check, the scroll disintegrates.",
+					"activation": {
+						"type": "",
+						"condition": "When you attemp to use a Spell Scroll higher than level 1"
+					},
+					"consumption": {
+						"scaling": {
+							"allowed": true,
+							"max": "9"
+						}
+					},
+					"check": {
+						"associated": [
+							"arc"
+						],
+						"dc": {
+							"formula": "10 + @scaling"
+						},
+						"visible": true
+					}
+				}
+			],
 			"effects": [
 				{
 					"name": "Attunement Bonus",
@@ -27044,7 +28422,7 @@
 					},
 					"duration": {
 						"units": "minute",
-						"value": "@classes.sorcerer.levels"
+						"value": "max(1, @classes.sorcerer.levels)"
 					},
 					"target": {
 						"affects": {
@@ -27122,7 +28500,7 @@
 			"level": 14,
 			"activities": [
 				{
-					"name": "Expend Sorcery Points",
+					"name": "Alter Your Body",
 					"type": "utility",
 					"activation": {
 						"type": "bonus"
@@ -27458,7 +28836,14 @@
 					"duration": {
 						"seconds": 60
 					},
-					"description": "For the duration, attack rolls against you can't benefit from Advantage, and whenever you make a D20 Test, you can treat a roll of 9 or lower on the d20 as a 10."
+					"changes": [
+						{
+							"key": "d20",
+							"value": 10,
+							"mode": "dnd5e.minimum"
+						}
+					],
+					"description": "For the duration, attack rolls against you can't benefit from Advantage, and whenever you make a &Reference[D20 Test], you can treat a roll of 9 or lower on the d20 as a 10."
 				}
 			],
 			"migrationVersion": 3
@@ -27473,7 +28858,7 @@
 			"level": 18,
 			"activities": [
 				{
-					"name": "Cavalcade (Free)",
+					"name": "Cavalcade",
 					"type": "heal",
 					"activation": {
 						"type": "action"
@@ -27508,13 +28893,16 @@
 						"scaling": {
 							"number": 1
 						}
+					},
+					"visibility": {
+						"requireMagic": true
 					}
 				},
 				{
-					"name": "Cavalcade (Sorcery Points)",
-					"type": "heal",
+					"name": "Restore Use",
+					"type": "utility",
 					"activation": {
-						"type": "action"
+						"type": ""
 					},
 					"consumption": {
 						"targets": [
@@ -27526,31 +28914,12 @@
 										"name": "Sorcery Point"
 									}
 								}
+							},
+							{
+								"type": "itemUses",
+								"value": "-1"
 							}
 						]
-					},
-					"target": {
-						"template": {
-							"units": "ft",
-							"type": "cube",
-							"size": "30"
-						},
-						"affects": {
-							"choice": true,
-							"type": "creature"
-						}
-					},
-					"healing": {
-						"types": [
-							"healing"
-						],
-						"custom": {
-							"enabled": true,
-							"formula": "100"
-						},
-						"scaling": {
-							"number": 1
-						}
 					}
 				}
 			],
@@ -27795,9 +29164,9 @@
 					},
 					"changes": [
 						{
-							"key": "system.attributes.movement.fly",
-							"mode": "UPGRADE",
-							"value": 60
+							"key": "system.attributes.movement.speeds.fly",
+							"value": 60,
+							"mode": "UPGRADE"
 						}
 					],
 					"description": "he wings last for 1 hour or until you dismiss them (no action required). For the duration, you have a Fly Speed of 60 feet."
@@ -27817,10 +29186,9 @@
 			"level": 18,
 			"activities": [
 				{
-					"name": "Expend Use",
-					"type": "utility",
+					"type": "cast",
 					"activation": {
-						"type": ""
+						"type": "action"
 					},
 					"consumption": {
 						"targets": [
@@ -27829,6 +29197,41 @@
 								"value": "1"
 							}
 						]
+					},
+					"spell": {
+						"uuid": "@spell[summon dragon|xphb]",
+						"properties": [
+							"material"
+						],
+						"spellbook": true,
+						"level": 5
+					}
+				},
+				{
+					"name": "Summon Dragon (No Concentration)",
+					"type": "cast",
+					"activation": {
+						"type": "action"
+					},
+					"duration": {
+						"units": "minute",
+						"value": "1"
+					},
+					"consumption": {
+						"targets": [
+							{
+								"type": "itemUses",
+								"value": "1"
+							}
+						]
+					},
+					"spell": {
+						"uuid": "@spell[summon dragon|xphb]",
+						"properties": [
+							"material"
+						],
+						"spellbook": true,
+						"level": 5
 					}
 				}
 			],
@@ -27865,7 +29268,17 @@
 							}
 						]
 					},
+					"target": {
+						"affects": {
+							"count": "1",
+							"type": "creature"
+						}
+					},
+					"range": {
+						"units": "any"
+					},
 					"roll": {
+						"visible": true,
 						"name": "Bonus/Penalty",
 						"formula": "1d4"
 					}
@@ -28425,6 +29838,15 @@
 			"subclassShortName": "Archfey",
 			"subclassSource": "XPHB",
 			"level": 3,
+			"system": {
+				"uses.max": "max(1, @abilities.cha.mod)",
+				"uses.recovery": [
+					{
+						"period": "lr",
+						"type": "recoverAll"
+					}
+				]
+			},
 			"activities": [
 				{
 					"name": "Refreshing Step",
@@ -28721,15 +30143,14 @@
 						"value": "60"
 					},
 					"healing": {
+						"number": 1,
+						"denomination": 6,
 						"types": [
 							"healing"
 						],
-						"custom": {
-							"enabled": true,
-							"formula": "(@scaling)d6"
-						},
 						"scaling": {
-							"number": 1
+							"number": 1,
+							"mode": "whole"
 						}
 					}
 				}
@@ -28788,6 +30209,7 @@
 				{
 					"name": "Your Temporary Hit Points",
 					"type": "heal",
+					"description": "You gain Temporary Hit Points whenever you use your {@classFeature Magical Cunning|Warlock|XPHB|2} feature or finish a Short or Long Rest. These Temporary Hit Points equal your Warlock level plus your Charisma modifier.",
 					"activation": {
 						"type": "",
 						"condition": "Whenever you use your Magical Cunning or finish a Short or Long Rest"
@@ -28801,15 +30223,19 @@
 						"types": [
 							"temphp"
 						],
+						"custom": {
+							"enabled": true,
+							"formula": "@classes.warlock.levels + @abilities.cha.mod"
+						},
 						"scaling": {
 							"number": 1
-						},
-						"bonus": "@classes.warlock.levels + @abilities.cha.mod"
+						}
 					}
 				},
 				{
 					"name": "Chosen Creatures Hit Points",
 					"type": "heal",
+					"description": "Choose up to five creatures you can see when you gain the points. Those creatures each gain Temporary Hit Points equal to half your Warlock level plus your Charisma modifier.",
 					"activation": {
 						"type": "",
 						"condition": "Whenever you use your Magical Cunning or finish a Short or Long Rest"
@@ -28821,14 +30247,20 @@
 							"special": "You can see when you gain the points"
 						}
 					},
+					"range": {
+						"units": "any"
+					},
 					"healing": {
 						"types": [
 							"temphp"
 						],
+						"custom": {
+							"enabled": true,
+							"formula": "floor(@classes.warlock.levels / 2) + @abilities.cha.mod"
+						},
 						"scaling": {
 							"number": 1
-						},
-						"bonus": "(floor(@classes.warlock.levels / 2)) + @abilities.cha.mod"
+						}
 					}
 				}
 			],
@@ -28846,8 +30278,11 @@
 				{
 					"type": "damage",
 					"activation": {
-						"type": "",
+						"type": "special",
 						"condition": "When you or an ally within 60 feet of you is about to make a Death Saving Throw"
+					},
+					"duration": {
+						"expiry": "turnEnd"
 					},
 					"consumption": {
 						"targets": [
@@ -28894,6 +30329,7 @@
 			"effects": [
 				{
 					"foundryId": "searingVengeance",
+					"name": "Blinded",
 					"statuses": [
 						"blinded"
 					]
@@ -28922,7 +30358,7 @@
 						}
 					},
 					"range": {
-						"units": "ft",
+						"units": "any",
 						"value": "10"
 					},
 					"healing": {
@@ -28949,7 +30385,7 @@
 			"subclassSource": "XPHB",
 			"level": 6,
 			"system": {
-				"uses.max": "(max(1,@abilities.cha.mod))",
+				"uses.max": "max(1, @abilities.cha.mod)",
 				"uses.recovery": [
 					{
 						"period": "lr",
@@ -28974,7 +30410,7 @@
 						]
 					},
 					"roll": {
-						"name": "Bonus",
+						"name": "Check or Save Bonus",
 						"formula": "1d10"
 					}
 				}
@@ -29213,6 +30649,18 @@
 					}
 				}
 			],
+			"effects": [
+				{
+					"foundryId": "hurlThroughHell",
+					"name": "Incapacitated",
+					"duration": {
+						"units": "seconds"
+					},
+					"statuses": [
+						"incapacitated"
+					]
+				}
+			],
 			"ignoreSrdActivities": true,
 			"ignoreSrdEffects": true,
 			"migrationVersion": 3
@@ -29227,7 +30675,7 @@
 			"level": 3,
 			"activities": [
 				{
-					"name": "Telepathic Connection",
+					"name": "Form Telepathic Connection",
 					"type": "utility",
 					"activation": {
 						"type": "bonus"
@@ -29424,6 +30872,26 @@
 							"number": 1
 						}
 					}
+				}
+			],
+			"effects": [
+				{
+					"type": "enchantment",
+					"duration": {
+						"units": "seconds"
+					},
+					"system": {
+						"rider": {
+							"activities": [
+								{
+									"foundryId": "createThrall"
+								}
+							]
+						}
+					},
+					"descriptionEntries": [
+						"{@subclassFeature Create Thrall|Warlock|XPHB|Great Old One|XPHB|14}"
+					]
 				}
 			],
 			"migrationVersion": 3
@@ -31393,6 +32861,9 @@
 						"affects": {
 							"type": "self"
 						}
+					},
+					"visibility": {
+						"requireMagic": true
 					}
 				},
 				{
@@ -31400,7 +32871,8 @@
 					"type": "utility",
 					"img": "systems/dnd5e/icons/svg/activity/damage.svg",
 					"activation": {
-						"type": ""
+						"type": "",
+						"condition": "When you take damage"
 					},
 					"consumption": {
 						"scaling": {
@@ -31416,12 +32888,16 @@
 								}
 							}
 						]
+					},
+					"visibility": {
+						"requireMagic": true
 					}
 				},
 				{
 					"name": "Restore Ward HP After Casting Spell",
 					"type": "utility",
 					"img": "systems/dnd5e/icons/svg/activity/heal.svg",
+					"description": "Whenever you cast an Abjuration spell with a spell slot, the ward regains a number of Hit Points equal to twice the level of the spell slot.",
 					"activation": {
 						"type": "",
 						"condition": "When you cast an Abjuration spell with a spell slot"
@@ -31441,14 +32917,18 @@
 								}
 							}
 						]
+					},
+					"visibility": {
+						"requireMagic": true
 					}
 				},
 				{
 					"name": "Expend Spell Slot for Ward",
 					"type": "utility",
 					"img": "systems/dnd5e/icons/svg/activity/heal.svg",
+					"description": "As a Bonus Action, you can expend a spell slot, and the ward regains a number of Hit Points equal to twice the level of the spell slot expended.",
 					"activation": {
-						"type": ""
+						"type": "bonus"
 					},
 					"consumption": {
 						"scaling": {
@@ -31473,6 +32953,9 @@
 								}
 							}
 						]
+					},
+					"visibility": {
+						"requireMagic": true
 					}
 				}
 			],
@@ -31541,7 +33024,8 @@
 					"name": "Regain Spell Slot",
 					"type": "utility",
 					"activation": {
-						"type": ""
+						"type": "",
+						"condition": "When you cast a Divination spell using a level 2+ spell slot"
 					},
 					"consumption": {
 						"scaling": {
@@ -31554,8 +33038,7 @@
 								"value": "-1",
 								"target": "1",
 								"scaling": {
-									"mode": "level",
-									"formula": "@scaling"
+									"mode": "level"
 								}
 							}
 						]
@@ -31709,9 +33192,10 @@
 			"level": 10,
 			"activities": [
 				{
+					"name": "Extra Damage",
 					"type": "damage",
 					"activation": {
-						"type": "",
+						"type": "special",
 						"condition": "Whenever you cast a Wizard spell from the Evocation school"
 					},
 					"target": {
@@ -31719,23 +33203,29 @@
 							"type": "creature"
 						}
 					},
+					"range": {
+						"units": "any"
+					},
 					"damage": {
 						"parts": [
 							{
-								"bonus": "@abilities.int.mod",
+								"custom": {
+									"enabled": true,
+									"formula": "@abilities.int.mod"
+								},
 								"types": [
-									"acid",
 									"bludgeoning",
+									"piercing",
+									"slashing",
+									"acid",
 									"cold",
 									"fire",
 									"force",
 									"lightning",
 									"necrotic",
-									"piercing",
 									"poison",
 									"psychic",
 									"radiant",
-									"slashing",
 									"thunder"
 								]
 							}
@@ -31755,55 +33245,46 @@
 			"subclassShortName": "Evoker",
 			"subclassSource": "XPHB",
 			"level": 14,
+			"system": {
+				"uses.max": "20",
+				"uses.spent": 20,
+				"uses.recovery": [
+					{
+						"period": "lr",
+						"type": "loseAll"
+					}
+				]
+			},
 			"activities": [
 				{
-					"name": "Second+ Use",
+					"name": "Overchannel",
 					"type": "damage",
 					"activation": {
 						"type": "",
 						"condition": "When you cast a Wizard spell with a spell slot of levels 1-5 that deals damage"
 					},
 					"consumption": {
+						"scaling": {
+							"allowed": true,
+							"max": "5"
+						},
 						"targets": [
 							{
 								"type": "itemUses",
-								"value": "1"
+								"value": "-1"
 							}
 						]
-					},
-					"target": {
-						"affects": {
-							"type": "self"
-						}
 					},
 					"damage": {
 						"parts": [
 							{
 								"custom": {
 									"enabled": true,
-									"formula": "(2 + @item.uses.spent - 1)d12"
+									"formula": "(sign(@item.uses.value - 1) * @scaling * @item.uses.value)d12"
 								},
-								"number": 2,
-								"denomination": 12,
 								"types": [
 									"necrotic"
 								]
-							}
-						]
-					}
-				},
-				{
-					"name": "First Use",
-					"type": "damage",
-					"activation": {
-						"type": "",
-						"condition": "When you cast a Wizard spell with a spell slot of levels 1-5 that deals damage"
-					},
-					"consumption": {
-						"targets": [
-							{
-								"type": "itemUses",
-								"value": "-20"
 							}
 						]
 					}
@@ -32005,6 +33486,9 @@
 					"duration": {
 						"units": "minute",
 						"value": "1"
+					},
+					"visibility": {
+						"requireMagic": true
 					}
 				}
 			],

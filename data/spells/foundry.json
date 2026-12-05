@@ -296,7 +296,7 @@
 					},
 					"healing": {
 						"number": 2,
-						"denomination": 6,
+						"denomination": "6",
 						"bonus": "@mod",
 						"types": [
 							"healing"
@@ -331,7 +331,7 @@
 					},
 					"healing": {
 						"number": 2,
-						"denomination": 8,
+						"denomination": "8",
 						"bonus": "@mod",
 						"types": [
 							"healing"
@@ -366,7 +366,7 @@
 					},
 					"healing": {
 						"number": 2,
-						"denomination": 10,
+						"denomination": "10",
 						"bonus": "@mod",
 						"types": [
 							"healing"
@@ -401,7 +401,7 @@
 					},
 					"healing": {
 						"number": 2,
-						"denomination": 12,
+						"denomination": "12",
 						"bonus": "@mod",
 						"types": [
 							"healing"
@@ -564,7 +564,8 @@
 						],
 						"dc": {
 							"calculation": "spellcasting"
-						}
+						},
+						"visible": true
 					},
 					"effects": [
 						{
@@ -578,7 +579,8 @@
 					"foundryId": "armsOfHadar",
 					"name": "No Reactions",
 					"duration": {
-						"turns": 1
+						"units": "turns",
+						"expiry": "targetStart"
 					},
 					"description": "The target can't take Reactions until the start of its next turn."
 				}
@@ -638,9 +640,16 @@
 					"activation": {
 						"type": "action"
 					},
-					"effects": [
+					"behaviors": [
 						{
-							"foundryId": "auraOfPurity"
+							"type": "applyActiveEffect",
+							"config": {
+								"effects": [
+									{
+										"foundryId": "auraOfPurity"
+									}
+								]
+							}
 						}
 					]
 				}
@@ -649,13 +658,13 @@
 				{
 					"foundryId": "auraOfPurity",
 					"duration": {
-						"seconds": 600
+						"units": "minutes"
 					},
 					"changes": [
 						{
 							"key": "system.traits.dr.value",
-							"mode": "ADD",
-							"value": "poison"
+							"value": "poison",
+							"mode": "ADD"
 						}
 					],
 					"description": "While in the aura, you and your allies have Resistance to Poison damage and Advantage on saving throws to avoid or end effects that include the &Reference[Blinded apply=false], &Reference[Charmed apply=false], &Reference[Deafened apply=false], &Reference[Frightened apply=false], &Reference[Paralyzed apply=false], &Reference[Poisoned apply=false], or &Reference[Stunned apply=false] condition."
@@ -676,7 +685,7 @@
 					},
 					"healing": {
 						"number": 2,
-						"denomination": 6,
+						"denomination": "6",
 						"types": [
 							"healing"
 						]
@@ -701,7 +710,7 @@
 					},
 					"healing": {
 						"number": 2,
-						"denomination": 6,
+						"denomination": "6",
 						"types": [
 							"healing"
 						],
@@ -837,30 +846,20 @@
 			"source": "XPHB",
 			"activities": [
 				{
-					"name": "Damage and Banish",
+					"name": "Banishment Save",
 					"type": "save",
 					"activation": {
-						"type": "action"
+						"type": ""
+					},
+					"duration": {
+						"units": "minute",
+						"value": "1"
 					},
 					"damage": {
-						"onSave": "half",
-						"parts": [
-							{
-								"number": 5,
-								"denomination": 10,
-								"types": [
-									"force"
-								],
-								"scaling": {
-									"number": 1
-								}
-							}
-						]
+						"onSave": "full"
 					},
 					"save": {
-						"ability": [
-							"cha"
-						],
+						"ability": "cha",
 						"dc": {
 							"calculation": "spellcasting"
 						}
@@ -870,6 +869,30 @@
 							"foundryId": "banishingSmite"
 						}
 					]
+				},
+				{
+					"name": "Damage",
+					"type": "damage",
+					"activation": {
+						"type": "action"
+					},
+					"duration": {
+						"concentration": true
+					},
+					"damage": {
+						"critical": {
+							"allow": true
+						},
+						"parts": [
+							{
+								"number": 5,
+								"denomination": 10,
+								"types": [
+									"force"
+								]
+							}
+						]
+					}
 				}
 			],
 			"effects": [
@@ -877,12 +900,15 @@
 					"foundryId": "banishingSmite",
 					"name": "Banished",
 					"duration": {
-						"seconds": 60
+						"value": 60,
+						"units": "seconds",
+						"expiry": "turnStart"
 					},
 					"statuses": [
 						"incapacitated"
 					],
-					"description": "The target is transported to a harmless demiplane for the duration. While there, the target has the &Reference[Incapacitated apply=false] condition. When the spell ends, the target reappears in the space it left or in the nearest unoccupied space if that space is occupied."
+					"description": "The target is transported to a harmless demiplane for the duration. While there, the target has the &Reference[Incapacitated apply=false] condition. When the spell ends, the target reappears in the space it left or in the nearest unoccupied space if that space is occupied.",
+					"showIcon": 2
 				}
 			],
 			"migrationVersion": 3
@@ -989,6 +1015,9 @@
 						"type": "action"
 					},
 					"damage": {
+						"critical": {
+							"allow": true
+						},
 						"parts": [
 							{
 								"number": 3,
@@ -1019,9 +1048,7 @@
 						"onSave": "none"
 					},
 					"save": {
-						"ability": [
-							"con"
-						],
+						"ability": "con",
 						"dc": {
 							"calculation": "spellcasting"
 						}
@@ -1038,12 +1065,15 @@
 					"foundryId": "blindingSmite",
 					"name": "Blinded",
 					"duration": {
-						"seconds": 60
+						"value": 60,
+						"units": "seconds",
+						"expiry": "turnStart"
 					},
 					"statuses": [
 						"blinded"
 					],
-					"description": "The target has the Blinded condition until the spell ends. At the end of each of its turns, the Blinded target makes a [[/save ability=con]] saving throw, ending the spell on itself on a success."
+					"description": "The target has the Blinded condition until the spell ends. At the end of each of its turns, the Blinded target makes a [[/save ability=con]] saving throw, ending the spell on itself on a success.",
+					"showIcon": 2
 				}
 			],
 			"migrationVersion": 3
@@ -1490,13 +1520,21 @@
 			"source": "XPHB",
 			"activities": [
 				{
+					"name": "Create Circle",
 					"type": "utility",
 					"activation": {
 						"type": "action"
 					},
-					"effects": [
+					"behaviors": [
 						{
-							"foundryId": "circleOfPower"
+							"type": "applyActiveEffect",
+							"config": {
+								"effects": [
+									{
+										"foundryId": "circleOfPower"
+									}
+								]
+							}
 						}
 					]
 				}
@@ -1506,8 +1544,9 @@
 					"foundryId": "circleOfPower",
 					"name": "Circle's Power",
 					"duration": {
-						"seconds": 600
-					}
+						"units": "minutes"
+					},
+					"description": "While in the aura, you and your allies have Advantage on saving throws against spells and other magical effects. If an affected creature succeeds on a saving throw against a spell or magical effect that allows it to take only half damage on a success, it takes no damage instead."
 				}
 			],
 			"migrationVersion": 3
@@ -1688,9 +1727,7 @@
 						"onSave": "half"
 					},
 					"save": {
-						"ability": [
-							"wis"
-						],
+						"ability": "wis",
 						"dc": {
 							"calculation": "spellcasting"
 						}
@@ -1707,7 +1744,9 @@
 					"foundryId": "compelledDuel",
 					"name": "Compelled",
 					"duration": {
-						"seconds": 60
+						"value": 60,
+						"units": "seconds",
+						"expiry": "turnStart"
 					},
 					"description": "The target has Disadvantage on attack rolls against creatures other than you, and it can't willingly move to a space that is more than 30 feet away from you."
 				}
@@ -1736,9 +1775,7 @@
 						]
 					},
 					"save": {
-						"ability": [
-							"dex"
-						],
+						"ability": "dex",
 						"dc": {
 							"calculation": "spellcasting"
 						}
@@ -1873,9 +1910,7 @@
 						]
 					},
 					"save": {
-						"ability": [
-							"dex"
-						],
+						"ability": "dex",
 						"dc": {
 							"calculation": "spellcasting"
 						}
@@ -1923,9 +1958,7 @@
 						"onSave": "half"
 					},
 					"save": {
-						"ability": [
-							"wis"
-						],
+						"ability": "wis",
 						"dc": {
 							"calculation": "spellcasting"
 						}
@@ -1942,13 +1975,15 @@
 					"foundryId": "crownOfMadness",
 					"name": "Spectral Crown",
 					"duration": {
-						"rounds": 1,
-						"seconds": 60
+						"value": 60,
+						"units": "seconds",
+						"expiry": "turnStart"
 					},
 					"statuses": [
 						"charmed"
 					],
-					"description": "The target must use its action before moving on each of its turns to make a melee attack against a creature other than itself that you mentally choose. The target can act normally on its turn if you choose no creature or if no creature is within its reach. The target repeats the [[/save ability=wis]] save at the end of each of its turns, ending the spell on itself on a success."
+					"description": "The target must use its action before moving on each of its turns to make a melee attack against a creature other than itself that you mentally choose. The target can act normally on its turn if you choose no creature or if no creature is within its reach. The target repeats the [[/save ability=wis]] save at the end of each of its turns, ending the spell on itself on a success.",
+					"showIcon": 2
 				}
 			],
 			"migrationVersion": 3
@@ -1962,9 +1997,16 @@
 					"activation": {
 						"type": "action"
 					},
-					"effects": [
+					"behaviors": [
 						{
-							"foundryId": "crusadersMantle"
+							"type": "applyActiveEffect",
+							"config": {
+								"effects": [
+									{
+										"foundryId": "crusadersMantle"
+									}
+								]
+							}
 						}
 					]
 				}
@@ -1972,20 +2014,19 @@
 			"effects": [
 				{
 					"foundryId": "crusadersMantle",
-					"name": "Crusader's Mantle",
 					"duration": {
-						"seconds": 60
+						"units": "seconds"
 					},
 					"changes": [
 						{
 							"key": "system.bonuses.mwak.damage",
-							"mode": "ADD",
-							"value": "1d4[radiant]"
+							"value": "1d4[radiant]",
+							"mode": "ADD"
 						},
 						{
 							"key": "system.bonuses.rwak.damage",
-							"mode": "ADD",
-							"value": "1d4[radiant]"
+							"value": "1d4[radiant]",
+							"mode": "ADD"
 						}
 					]
 				}
@@ -2368,31 +2409,23 @@
 						"parts": [
 							{
 								"number": 5,
-								"denomination": 6,
+								"denomination": "6",
 								"types": [
 									"thunder"
-								],
-								"scaling": {
-									"number": 1
-								}
+								]
 							},
 							{
 								"number": 5,
-								"denomination": 6,
+								"denomination": "6",
 								"types": [
 									"radiant",
 									"necrotic"
-								],
-								"scaling": {
-									"number": 1
-								}
+								]
 							}
 						]
 					},
 					"save": {
-						"ability": [
-							"con"
-						],
+						"ability": "con",
 						"dc": {
 							"calculation": "spellcasting"
 						}
@@ -2408,9 +2441,13 @@
 				{
 					"foundryId": "destructiveWave",
 					"name": "Prone",
+					"duration": {
+						"units": "seconds"
+					},
 					"statuses": [
 						"prone"
-					]
+					],
+					"showIcon": 2
 				}
 			],
 			"migrationVersion": 3
@@ -2930,28 +2967,30 @@
 					"name": "Elemental Acid +1",
 					"type": "enchantment",
 					"duration": {
-						"seconds": 3600
+						"value": 3600,
+						"units": "seconds",
+						"expiry": "turnStart"
 					},
 					"changes": [
 						{
 							"key": "system.properties",
-							"mode": "ADD",
-							"value": "mgc"
+							"value": "mgc",
+							"mode": "ADD"
 						},
 						{
 							"key": "system.attack.bonus",
-							"mode": "ADD",
-							"value": 1
+							"value": 1,
+							"mode": "ADD"
 						},
 						{
 							"key": "system.damage.parts",
-							"mode": "ADD",
 							"value": [
 								[
 									"1d4",
 									"acid"
 								]
-							]
+							],
+							"mode": "ADD"
 						}
 					],
 					"flags": {
@@ -2970,28 +3009,30 @@
 					"name": "Elemental Cold +1",
 					"type": "enchantment",
 					"duration": {
-						"seconds": 3600
+						"value": 3600,
+						"units": "seconds",
+						"expiry": "turnStart"
 					},
 					"changes": [
 						{
 							"key": "system.properties",
-							"mode": "ADD",
-							"value": "mgc"
+							"value": "mgc",
+							"mode": "ADD"
 						},
 						{
 							"key": "system.attack.bonus",
-							"mode": "ADD",
-							"value": 1
+							"value": 1,
+							"mode": "ADD"
 						},
 						{
 							"key": "system.damage.parts",
-							"mode": "ADD",
 							"value": [
 								[
 									"1d4",
 									"cold"
 								]
-							]
+							],
+							"mode": "ADD"
 						}
 					],
 					"flags": {
@@ -3010,28 +3051,30 @@
 					"name": "Elemental Fire +1",
 					"type": "enchantment",
 					"duration": {
-						"seconds": 3600
+						"value": 3600,
+						"units": "seconds",
+						"expiry": "turnStart"
 					},
 					"changes": [
 						{
 							"key": "system.properties",
-							"mode": "ADD",
-							"value": "mgc"
+							"value": "mgc",
+							"mode": "ADD"
 						},
 						{
 							"key": "system.attack.bonus",
-							"mode": "ADD",
-							"value": 1
+							"value": 1,
+							"mode": "ADD"
 						},
 						{
 							"key": "system.damage.parts",
-							"mode": "ADD",
 							"value": [
 								[
 									"1d4",
 									"fire"
 								]
-							]
+							],
+							"mode": "ADD"
 						}
 					],
 					"flags": {
@@ -3050,28 +3093,30 @@
 					"name": "Elemental Lightning +1",
 					"type": "enchantment",
 					"duration": {
-						"seconds": 3600
+						"value": 3600,
+						"units": "seconds",
+						"expiry": "turnStart"
 					},
 					"changes": [
 						{
 							"key": "system.properties",
-							"mode": "ADD",
-							"value": "mgc"
+							"value": "mgc",
+							"mode": "ADD"
 						},
 						{
 							"key": "system.attack.bonus",
-							"mode": "ADD",
-							"value": 1
+							"value": 1,
+							"mode": "ADD"
 						},
 						{
 							"key": "system.damage.parts",
-							"mode": "ADD",
 							"value": [
 								[
 									"1d4",
 									"lightning"
 								]
-							]
+							],
+							"mode": "ADD"
 						}
 					],
 					"flags": {
@@ -3090,28 +3135,30 @@
 					"name": "Elemental Thunder +1",
 					"type": "enchantment",
 					"duration": {
-						"seconds": 3600
+						"value": 3600,
+						"units": "seconds",
+						"expiry": "turnStart"
 					},
 					"changes": [
 						{
 							"key": "system.properties",
-							"mode": "ADD",
-							"value": "mgc"
+							"value": "mgc",
+							"mode": "ADD"
 						},
 						{
 							"key": "system.attack.bonus",
-							"mode": "ADD",
-							"value": 1
+							"value": 1,
+							"mode": "ADD"
 						},
 						{
 							"key": "system.damage.parts",
-							"mode": "ADD",
 							"value": [
 								[
 									"1d4",
 									"thunder"
 								]
-							]
+							],
+							"mode": "ADD"
 						}
 					],
 					"flags": {
@@ -3130,28 +3177,30 @@
 					"name": "Elemental Acid +2",
 					"type": "enchantment",
 					"duration": {
-						"seconds": 3600
+						"value": 3600,
+						"units": "seconds",
+						"expiry": "turnStart"
 					},
 					"changes": [
 						{
 							"key": "system.properties",
-							"mode": "ADD",
-							"value": "mgc"
+							"value": "mgc",
+							"mode": "ADD"
 						},
 						{
 							"key": "system.attack.bonus",
-							"mode": "ADD",
-							"value": 2
+							"value": 2,
+							"mode": "ADD"
 						},
 						{
 							"key": "system.damage.parts",
-							"mode": "ADD",
 							"value": [
 								[
 									"2d4",
 									"acid"
 								]
-							]
+							],
+							"mode": "ADD"
 						}
 					],
 					"flags": {
@@ -3170,28 +3219,30 @@
 					"name": "Elemental Cold +2",
 					"type": "enchantment",
 					"duration": {
-						"seconds": 3600
+						"value": 3600,
+						"units": "seconds",
+						"expiry": "turnStart"
 					},
 					"changes": [
 						{
 							"key": "system.properties",
-							"mode": "ADD",
-							"value": "mgc"
+							"value": "mgc",
+							"mode": "ADD"
 						},
 						{
 							"key": "system.attack.bonus",
-							"mode": "ADD",
-							"value": 2
+							"value": 2,
+							"mode": "ADD"
 						},
 						{
 							"key": "system.damage.parts",
-							"mode": "ADD",
 							"value": [
 								[
 									"2d4",
 									"cold"
 								]
-							]
+							],
+							"mode": "ADD"
 						}
 					],
 					"flags": {
@@ -3210,28 +3261,30 @@
 					"name": "Elemental Fire +2",
 					"type": "enchantment",
 					"duration": {
-						"seconds": 3600
+						"value": 3600,
+						"units": "seconds",
+						"expiry": "turnStart"
 					},
 					"changes": [
 						{
 							"key": "system.properties",
-							"mode": "ADD",
-							"value": "mgc"
+							"value": "mgc",
+							"mode": "ADD"
 						},
 						{
 							"key": "system.attack.bonus",
-							"mode": "ADD",
-							"value": 2
+							"value": 2,
+							"mode": "ADD"
 						},
 						{
 							"key": "system.damage.parts",
-							"mode": "ADD",
 							"value": [
 								[
 									"2d4",
 									"fire"
 								]
-							]
+							],
+							"mode": "ADD"
 						}
 					],
 					"flags": {
@@ -3250,28 +3303,30 @@
 					"name": "Elemental Lightning +2",
 					"type": "enchantment",
 					"duration": {
-						"seconds": 3600
+						"value": 3600,
+						"units": "seconds",
+						"expiry": "turnStart"
 					},
 					"changes": [
 						{
 							"key": "system.properties",
-							"mode": "ADD",
-							"value": "mgc"
+							"value": "mgc",
+							"mode": "ADD"
 						},
 						{
 							"key": "system.attack.bonus",
-							"mode": "ADD",
-							"value": 2
+							"value": 2,
+							"mode": "ADD"
 						},
 						{
 							"key": "system.damage.parts",
-							"mode": "ADD",
 							"value": [
 								[
 									"2d4",
 									"lightning"
 								]
-							]
+							],
+							"mode": "ADD"
 						}
 					],
 					"flags": {
@@ -3290,28 +3345,30 @@
 					"name": "Elemental Thunder +2",
 					"type": "enchantment",
 					"duration": {
-						"seconds": 3600
+						"value": 3600,
+						"units": "seconds",
+						"expiry": "turnStart"
 					},
 					"changes": [
 						{
 							"key": "system.properties",
-							"mode": "ADD",
-							"value": "mgc"
+							"value": "mgc",
+							"mode": "ADD"
 						},
 						{
 							"key": "system.attack.bonus",
-							"mode": "ADD",
-							"value": 2
+							"value": 2,
+							"mode": "ADD"
 						},
 						{
 							"key": "system.damage.parts",
-							"mode": "ADD",
 							"value": [
 								[
 									"2d4",
 									"thunder"
 								]
-							]
+							],
+							"mode": "ADD"
 						}
 					],
 					"flags": {
@@ -3330,28 +3387,30 @@
 					"name": "Elemental Acid +3",
 					"type": "enchantment",
 					"duration": {
-						"seconds": 3600
+						"value": 3600,
+						"units": "seconds",
+						"expiry": "turnStart"
 					},
 					"changes": [
 						{
 							"key": "system.properties",
-							"mode": "ADD",
-							"value": "mgc"
+							"value": "mgc",
+							"mode": "ADD"
 						},
 						{
 							"key": "system.attack.bonus",
-							"mode": "ADD",
-							"value": 3
+							"value": 3,
+							"mode": "ADD"
 						},
 						{
 							"key": "system.damage.parts",
-							"mode": "ADD",
 							"value": [
 								[
 									"3d4",
 									"acid"
 								]
-							]
+							],
+							"mode": "ADD"
 						}
 					],
 					"flags": {
@@ -3369,28 +3428,30 @@
 					"name": "Elemental Cold +3",
 					"type": "enchantment",
 					"duration": {
-						"seconds": 3600
+						"value": 3600,
+						"units": "seconds",
+						"expiry": "turnStart"
 					},
 					"changes": [
 						{
 							"key": "system.properties",
-							"mode": "ADD",
-							"value": "mgc"
+							"value": "mgc",
+							"mode": "ADD"
 						},
 						{
 							"key": "system.attack.bonus",
-							"mode": "ADD",
-							"value": 3
+							"value": 3,
+							"mode": "ADD"
 						},
 						{
 							"key": "system.damage.parts",
-							"mode": "ADD",
 							"value": [
 								[
 									"3d4",
 									"cold"
 								]
-							]
+							],
+							"mode": "ADD"
 						}
 					],
 					"flags": {
@@ -3408,28 +3469,30 @@
 					"name": "Elemental Fire +3",
 					"type": "enchantment",
 					"duration": {
-						"seconds": 3600
+						"value": 3600,
+						"units": "seconds",
+						"expiry": "turnStart"
 					},
 					"changes": [
 						{
 							"key": "system.properties",
-							"mode": "ADD",
-							"value": "mgc"
+							"value": "mgc",
+							"mode": "ADD"
 						},
 						{
 							"key": "system.attack.bonus",
-							"mode": "ADD",
-							"value": 3
+							"value": 3,
+							"mode": "ADD"
 						},
 						{
 							"key": "system.damage.parts",
-							"mode": "ADD",
 							"value": [
 								[
 									"3d4",
 									"fire"
 								]
-							]
+							],
+							"mode": "ADD"
 						}
 					],
 					"flags": {
@@ -3447,28 +3510,30 @@
 					"name": "Elemental Lightning +3",
 					"type": "enchantment",
 					"duration": {
-						"seconds": 3600
+						"value": 3600,
+						"units": "seconds",
+						"expiry": "turnStart"
 					},
 					"changes": [
 						{
 							"key": "system.properties",
-							"mode": "ADD",
-							"value": "mgc"
+							"value": "mgc",
+							"mode": "ADD"
 						},
 						{
 							"key": "system.attack.bonus",
-							"mode": "ADD",
-							"value": 3
+							"value": 3,
+							"mode": "ADD"
 						},
 						{
 							"key": "system.damage.parts",
-							"mode": "ADD",
 							"value": [
 								[
 									"3d4",
 									"lightning"
 								]
-							]
+							],
+							"mode": "ADD"
 						}
 					],
 					"flags": {
@@ -3486,28 +3551,30 @@
 					"name": "Elemental Thunder +3",
 					"type": "enchantment",
 					"duration": {
-						"seconds": 3600
+						"value": 3600,
+						"units": "seconds",
+						"expiry": "turnStart"
 					},
 					"changes": [
 						{
 							"key": "system.properties",
-							"mode": "ADD",
-							"value": "mgc"
+							"value": "mgc",
+							"mode": "ADD"
 						},
 						{
 							"key": "system.attack.bonus",
-							"mode": "ADD",
-							"value": 3
+							"value": 3,
+							"mode": "ADD"
 						},
 						{
 							"key": "system.damage.parts",
-							"mode": "ADD",
 							"value": [
 								[
 									"3d4",
 									"thunder"
 								]
-							]
+							],
+							"mode": "ADD"
 						}
 					],
 					"flags": {
@@ -4048,90 +4115,87 @@
 				{
 					"name": "Cataleptic",
 					"duration": {
-						"seconds": 3600
+						"value": 3600,
+						"units": "seconds",
+						"expiry": "turnStart"
 					},
+					"statuses": [
+						"blinded",
+						"incapacitated"
+					],
 					"changes": [
 						{
-							"key": "system.attributes.movement.walk",
-							"mode": "DOWNGRADE",
-							"value": 0
-						},
-						{
-							"key": "system.attributes.movement.fly",
-							"mode": "DOWNGRADE",
-							"value": 0
-						},
-						{
-							"key": "system.attributes.movement.climb",
-							"mode": "DOWNGRADE",
-							"value": 0
+							"key": "system.attributes.movement.multiplier",
+							"value": 0,
+							"mode": "OVERRIDE"
 						},
 						{
 							"key": "system.traits.dr.value",
-							"mode": "ADD",
-							"value": "acid"
+							"value": "acid",
+							"mode": "ADD"
 						},
 						{
 							"key": "system.traits.dr.value",
-							"mode": "ADD",
-							"value": "bludgeoning"
+							"value": "bludgeoning",
+							"mode": "ADD"
 						},
 						{
 							"key": "system.traits.dr.value",
-							"mode": "ADD",
-							"value": "cold"
+							"value": "cold",
+							"mode": "ADD"
 						},
 						{
 							"key": "system.traits.dr.value",
-							"mode": "ADD",
-							"value": "fire"
+							"value": "fire",
+							"mode": "ADD"
 						},
 						{
 							"key": "system.traits.dr.value",
-							"mode": "ADD",
-							"value": "force"
+							"value": "force",
+							"mode": "ADD"
 						},
 						{
 							"key": "system.traits.dr.value",
-							"mode": "ADD",
-							"value": "lightning"
+							"value": "lightning",
+							"mode": "ADD"
 						},
 						{
 							"key": "system.traits.dr.value",
-							"mode": "ADD",
-							"value": "necrotic"
+							"value": "necrotic",
+							"mode": "ADD"
 						},
 						{
 							"key": "system.traits.dr.value",
-							"mode": "ADD",
-							"value": "piercing"
+							"value": "piercing",
+							"mode": "ADD"
 						},
 						{
 							"key": "system.traits.dr.value",
-							"mode": "ADD",
-							"value": "poison"
+							"value": "poison",
+							"mode": "ADD"
 						},
 						{
 							"key": "system.traits.dr.value",
-							"mode": "ADD",
-							"value": "radiant"
+							"value": "radiant",
+							"mode": "ADD"
 						},
 						{
 							"key": "system.traits.dr.value",
-							"mode": "ADD",
-							"value": "slashing"
+							"value": "slashing",
+							"mode": "ADD"
 						},
 						{
 							"key": "system.traits.dr.value",
-							"mode": "ADD",
-							"value": "thunder"
+							"value": "thunder",
+							"mode": "ADD"
 						},
 						{
 							"key": "system.traits.ci.value",
-							"mode": "ADD",
-							"value": "poisoned"
+							"value": "poisoned",
+							"mode": "ADD"
 						}
-					]
+					],
+					"showIcon": 2
 				}
 			],
 			"migrationVersion": 3
@@ -4566,7 +4630,8 @@
 						],
 						"dc": {
 							"calculation": "spellcasting"
-						}
+						},
+						"visible": true
 					},
 					"effects": [
 						{
@@ -4594,7 +4659,9 @@
 					"disabled": true,
 					"transfer": true,
 					"duration": {
-						"seconds": 600
+						"value": 600,
+						"units": "seconds",
+						"expiry": "turnStart"
 					},
 					"changes": [
 						{
@@ -4618,12 +4685,14 @@
 					"foundryId": "fountOfMoonlight",
 					"name": "Blinded",
 					"duration": {
-						"rounds": 1
+						"units": "seconds",
+						"expiry": "sourceEnd"
 					},
 					"statuses": [
 						"blinded"
 					],
-					"description": "The creature has the &Reference[Blinded apply=false] condition until the end of your next turn."
+					"description": "The creature has the &Reference[Blinded apply=false] condition until the end of your next turn.",
+					"showIcon": 2
 				}
 			],
 			"migrationVersion": 3
@@ -4775,9 +4844,7 @@
 						"onSave": "none"
 					},
 					"save": {
-						"ability": [
-							"wis"
-						],
+						"ability": "wis",
 						"dc": {
 							"calculation": "spellcasting"
 						}
@@ -4794,12 +4861,15 @@
 					"foundryId": "friends",
 					"name": "Charmed",
 					"duration": {
-						"seconds": 60
+						"value": 60,
+						"units": "seconds",
+						"expiry": "turnStart"
 					},
 					"statuses": [
 						"charmed"
 					],
-					"description": "The spell ends early if the &Reference[Charmed apply=false] target takes damage or if you make an attack roll, deal damage, or force anyone to make a saving throw. When the spell ends, the target knows it was Charmed by you."
+					"description": "The spell ends early if the &Reference[Charmed apply=false] target takes damage or if you make an attack roll, deal damage, or force anyone to make a saving throw. When the spell ends, the target knows it was Charmed by you.",
+					"showIcon": 2
 				}
 			],
 			"migrationVersion": 3
@@ -5131,7 +5201,7 @@
 						"parts": [
 							{
 								"number": 1,
-								"denomination": 10,
+								"denomination": "10",
 								"types": [
 									"piercing"
 								],
@@ -5143,9 +5213,7 @@
 						]
 					},
 					"save": {
-						"ability": [
-							"dex"
-						],
+						"ability": "dex",
 						"dc": {
 							"calculation": "spellcasting"
 						}
@@ -5343,7 +5411,12 @@
 					"img": "systems/dnd5e/icons/svg/activity/summon.svg",
 					"activation": {
 						"type": "action"
-					}
+					},
+					"behaviors": [
+						{
+							"type": "difficultTerrain"
+						}
+					]
 				},
 				{
 					"name": "Start of Turn Damage",
@@ -5413,7 +5486,8 @@
 						],
 						"dc": {
 							"calculation": "spellcasting"
-						}
+						},
+						"visible": true
 					}
 				}
 			],
@@ -5720,6 +5794,7 @@
 		{
 			"name": "Jallarzi's Storm of Radiance",
 			"source": "XPHB",
+			"identifier": "storm-of-radiance",
 			"activities": [
 				{
 					"type": "save",
@@ -5730,21 +5805,28 @@
 						"onSave": "half",
 						"parts": [
 							{
+								"number": 2,
+								"denomination": 10,
 								"types": [
 									"radiant"
 								],
-								"custom": {
-									"enabled": true,
-									"formula": "(@item.level - 3)d10"
+								"scaling": {
+									"mode": "whole",
+									"number": 1
 								}
 							},
 							{
+								"custom": {
+									"formula": "2d10"
+								},
+								"number": 2,
+								"denomination": 10,
 								"types": [
 									"thunder"
 								],
-								"custom": {
-									"enabled": true,
-									"formula": "(@item.level - 3)d10"
+								"scaling": {
+									"mode": "whole",
+									"number": 1
 								}
 							}
 						]
@@ -5755,11 +5837,19 @@
 						],
 						"dc": {
 							"calculation": "spellcasting"
-						}
+						},
+						"visible": true
 					},
-					"effects": [
+					"behaviors": [
 						{
-							"foundryId": "jallarzisStormOf"
+							"type": "applyActiveEffect",
+							"config": {
+								"effects": [
+									{
+										"foundryId": "jallarzisStormOf"
+									}
+								]
+							}
 						}
 					]
 				}
@@ -5769,14 +5859,15 @@
 					"foundryId": "jallarzisStormOf",
 					"name": "Senses Overwhelmed",
 					"duration": {
-						"seconds": 60
+						"units": "seconds"
 					},
 					"statuses": [
 						"blinded",
 						"deafened",
 						"silenced"
 					],
-					"description": "While in this area, creatures have the &Reference[Blinded apply=false] and &Reference[Deafened apply=false] conditions, and they can't cast spells with a Verbal component."
+					"description": "While in this area, creatures have the &Reference[Blinded apply=false] and &Reference[Deafened apply=false] conditions, and they can't cast spells with a Verbal component.",
+					"showIcon": 2
 				}
 			],
 			"migrationVersion": 3
@@ -6383,7 +6474,8 @@
 						],
 						"dc": {
 							"calculation": "spellcasting"
-						}
+						},
+						"visible": true
 					},
 					"effects": [
 						{
@@ -6397,13 +6489,14 @@
 					"foundryId": "mindSliver",
 					"name": "Slivered",
 					"duration": {
-						"rounds": 1
+						"units": "rounds",
+						"expiry": "sourceEnd"
 					},
 					"changes": [
 						{
 							"key": "system.bonuses.abilities.save",
-							"mode": "ADD",
-							"value": "-1d4"
+							"value": "-1d4",
+							"mode": "ADD"
 						}
 					],
 					"description": "The target subtracts 1d4 from the next saving throw it makes before the end of your next turn."
@@ -8137,12 +8230,34 @@
 			"source": "XPHB",
 			"activities": [
 				{
+					"name": "Stun Save",
 					"type": "save",
+					"activation": {
+						"type": ""
+					},
+					"damage": {
+						"onSave": "full"
+					},
+					"save": {
+						"ability": "wis",
+						"dc": {
+							"calculation": "spellcasting"
+						}
+					}
+				},
+				{
+					"name": "Damage",
+					"type": "damage",
 					"activation": {
 						"type": "action"
 					},
+					"duration": {
+						"concentration": true
+					},
 					"damage": {
-						"onSave": "full",
+						"critical": {
+							"allow": true
+						},
 						"parts": [
 							{
 								"number": 4,
@@ -8151,19 +8266,10 @@
 									"psychic"
 								],
 								"scaling": {
-									"mode": "whole",
-									"number": 1
+									"mode": "whole"
 								}
 							}
 						]
-					},
-					"save": {
-						"ability": [
-							"wis"
-						],
-						"dc": {
-							"calculation": "spellcasting"
-						}
 					}
 				}
 			],
@@ -8288,10 +8394,10 @@
 							"uuid": "@creature[aberrant spirit (beholderkin)|xphb]"
 						},
 						{
-							"uuid": "@creature[aberrant spirit (slaad)|xphb]"
+							"uuid": "@creature[aberrant spirit (mind flayer)|xphb]"
 						},
 						{
-							"uuid": "@creature[aberrant spirit (mind flayer)|xphb]"
+							"uuid": "@creature[aberrant spirit (slaad)|xphb]"
 						}
 					],
 					"bonuses": {
@@ -8302,7 +8408,8 @@
 					"match": {
 						"proficiency": true,
 						"attacks": true,
-						"saves": true
+						"saves": true,
+						"disposition": true
 					}
 				}
 			],
@@ -8368,7 +8475,8 @@
 					},
 					"match": {
 						"proficiency": true,
-						"attacks": true
+						"attacks": true,
+						"disposition": true
 					}
 				}
 			],
@@ -8430,7 +8538,8 @@
 					},
 					"match": {
 						"attacks": true,
-						"proficiency": true
+						"proficiency": true,
+						"disposition": true
 					}
 				}
 			],
@@ -8501,7 +8610,8 @@
 					"match": {
 						"proficiency": true,
 						"attacks": true,
-						"saves": true
+						"saves": true,
+						"disposition": true
 					}
 				}
 			],
@@ -8650,7 +8760,8 @@
 					},
 					"match": {
 						"proficiency": true,
-						"attacks": true
+						"attacks": true,
+						"disposition": true
 					}
 				}
 			],
@@ -8718,7 +8829,8 @@
 					"match": {
 						"attacks": true,
 						"saves": true,
-						"proficiency": true
+						"proficiency": true,
+						"disposition": true
 					}
 				}
 			],
@@ -8791,7 +8903,8 @@
 					"match": {
 						"attacks": true,
 						"proficiency": true,
-						"saves": true
+						"saves": true,
+						"disposition": true
 					}
 				}
 			],
@@ -8930,7 +9043,8 @@
 					"match": {
 						"proficiency": true,
 						"attacks": true,
-						"saves": true
+						"saves": true,
+						"disposition": true
 					}
 				}
 			],
@@ -8977,18 +9091,20 @@
 					"name": "Endless Ammunition",
 					"type": "enchantment",
 					"duration": {
-						"seconds": 60
+						"value": 60,
+						"units": "seconds",
+						"expiry": "turnStart"
 					},
 					"changes": [
 						{
 							"key": "system.properties",
-							"mode": "ADD",
-							"value": "-amm"
+							"value": "-amm",
+							"mode": "ADD"
 						},
 						{
 							"key": "name",
-							"mode": "OVERRIDE",
-							"value": "Swift {}"
+							"value": "Swift {}",
+							"mode": "OVERRIDE"
 						}
 					]
 				}
@@ -9011,18 +9127,13 @@
 								"denomination": 6,
 								"types": [
 									"psychic"
-								],
-								"scaling": {
-									"number": 1
-								}
+								]
 							}
 						],
 						"onSave": "half"
 					},
 					"save": {
-						"ability": [
-							"int"
-						],
+						"ability": "int",
 						"dc": {
 							"calculation": "spellcasting"
 						}
@@ -9039,38 +9150,40 @@
 					"foundryId": "synapticStatic",
 					"name": "Muddled Thoughts",
 					"duration": {
-						"seconds": 60
+						"value": 60,
+						"units": "seconds",
+						"expiry": "turnStart"
 					},
 					"changes": [
 						{
 							"key": "system.bonuses.mwak.attack",
-							"mode": "ADD",
-							"value": "- 1d6"
+							"value": "- 1d6",
+							"mode": "ADD"
 						},
 						{
 							"key": "system.bonuses.msak.attack",
-							"mode": "ADD",
-							"value": "- 1d6"
+							"value": "- 1d6",
+							"mode": "ADD"
 						},
 						{
 							"key": "system.bonuses.rsak.attack",
-							"mode": "ADD",
-							"value": "- 1d6"
+							"value": "- 1d6",
+							"mode": "ADD"
 						},
 						{
 							"key": "system.bonuses.rwak.attack",
-							"mode": "ADD",
-							"value": "- 1d6"
+							"value": "- 1d6",
+							"mode": "ADD"
 						},
 						{
 							"key": "system.bonuses.abilities.check",
-							"mode": "ADD",
-							"value": "- 1d6"
+							"value": "- 1d6",
+							"mode": "ADD"
 						},
 						{
 							"key": "system.attributes.concentration.bonuses.save",
-							"mode": "ADD",
-							"value": "- 1d6"
+							"value": "- 1d6",
+							"mode": "ADD"
 						}
 					],
 					"description": "The target subtracts 1d6 from all its attack rolls and ability checks, as well as any Constitution saving throws to maintain Concentration. The target makes an [[/save ability=int format=long]] at the end of each of its turns, ending the effect on itself on a success."
@@ -9163,7 +9276,9 @@
 					"foundryId": "telepathy",
 					"name": "Telepathically Linked",
 					"duration": {
-						"seconds": 86400
+						"value": 86400,
+						"units": "seconds",
+						"expiry": "turnStart"
 					}
 				}
 			],
@@ -9189,7 +9304,7 @@
 						"parts": [
 							{
 								"number": 1,
-								"denomination": 6,
+								"denomination": "6",
 								"types": [
 									"piercing"
 								],
@@ -9313,6 +9428,9 @@
 						"type": "action"
 					},
 					"damage": {
+						"critical": {
+							"allow": true
+						},
 						"parts": [
 							{
 								"number": 2,
@@ -9338,9 +9456,7 @@
 						"onSave": "none"
 					},
 					"save": {
-						"ability": [
-							"str"
-						],
+						"ability": "str",
 						"dc": {
 							"calculation": "spellcasting"
 						}
@@ -9356,10 +9472,14 @@
 				{
 					"foundryId": "thunderousSmite",
 					"name": "Prone",
+					"duration": {
+						"units": "seconds"
+					},
 					"statuses": [
 						"prone"
 					],
-					"description": "Due to being pushed 10 feet away, the target is &Reference[prone apply=false]."
+					"description": "Due to being pushed 10 feet away, the target is &Reference[prone apply=false].",
+					"showIcon": 2
 				}
 			],
 			"migrationVersion": 3
@@ -9421,7 +9541,7 @@
 						"parts": [
 							{
 								"number": 1,
-								"denomination": 8,
+								"denomination": "8",
 								"types": [
 									"necrotic"
 								],
@@ -9434,9 +9554,7 @@
 						"onSave": "none"
 					},
 					"save": {
-						"ability": [
-							"wis"
-						],
+						"ability": "wis",
 						"dc": {
 							"calculation": "spellcasting"
 						}
@@ -9460,7 +9578,7 @@
 						"parts": [
 							{
 								"number": 1,
-								"denomination": 12,
+								"denomination": "12",
 								"types": [
 									"necrotic"
 								],
@@ -9473,9 +9591,7 @@
 						"onSave": "none"
 					},
 					"save": {
-						"ability": [
-							"wis"
-						],
+						"ability": "wis",
 						"dc": {
 							"calculation": "spellcasting"
 						}
@@ -10364,13 +10480,10 @@
 						"parts": [
 							{
 								"number": 1,
-								"denomination": 12,
+								"denomination": "12",
 								"types": [
 									"lightning"
-								],
-								"scaling": {
-									"number": 1
-								}
+								]
 							}
 						]
 					}
@@ -10381,8 +10494,9 @@
 					"foundryId": "witchBolt",
 					"name": "Sustained Lightning",
 					"duration": {
-						"rounds": 1,
-						"seconds": 60
+						"value": 60,
+						"units": "seconds",
+						"expiry": "turnStart"
 					},
 					"description": "On each of your subsequent turns, you can take a Bonus Action to deal [[/damage 1d12 type=lightning]] damage to the target automatically, even if the first attack missed. The spell ends if the target is ever outside the spell's range or if it has &Reference[totalcover] from you."
 				}
@@ -10518,12 +10632,36 @@
 			"source": "XPHB",
 			"activities": [
 				{
+					"name": "Frightened Save",
 					"type": "save",
+					"activation": {
+						"type": ""
+					},
+					"damage": {
+						"onSave": "full"
+					},
+					"save": {
+						"ability": "wis",
+						"dc": {
+							"calculation": "spellcasting"
+						}
+					},
+					"effects": [
+						{
+							"foundryId": "wrathfulSmite"
+						}
+					]
+				},
+				{
+					"name": "Damage",
+					"type": "damage",
 					"activation": {
 						"type": "action"
 					},
 					"damage": {
-						"onSave": "full",
+						"critical": {
+							"allow": true
+						},
 						"parts": [
 							{
 								"number": 1,
@@ -10537,20 +10675,7 @@
 								}
 							}
 						]
-					},
-					"save": {
-						"ability": [
-							"wis"
-						],
-						"dc": {
-							"calculation": "spellcasting"
-						}
-					},
-					"effects": [
-						{
-							"foundryId": "wrathfulSmite"
-						}
-					]
+					}
 				}
 			],
 			"effects": [
@@ -10558,12 +10683,15 @@
 					"foundryId": "wrathfulSmite",
 					"name": "Frightened",
 					"duration": {
-						"seconds": 60
+						"value": 60,
+						"units": "seconds",
+						"expiry": "turnStart"
 					},
 					"statuses": [
 						"frightened"
 					],
-					"description": "The target has the &Reference[frightened apply=false] condition until the spell ends. At the end of each of its turns, the Frightened target repeats the [[/save ability=wis]] save, ending the spell on itself on a success."
+					"description": "The target has the &Reference[frightened apply=false] condition until the spell ends. At the end of each of its turns, the Frightened target repeats the [[/save ability=wis]] save, ending the spell on itself on a success.",
+					"showIcon": 2
 				}
 			],
 			"migrationVersion": 3
@@ -10613,9 +10741,7 @@
 						"onSave": "half"
 					},
 					"save": {
-						"ability": [
-							"wis"
-						],
+						"ability": "wis",
 						"dc": {
 							"calculation": "spellcasting"
 						}

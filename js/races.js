@@ -100,6 +100,8 @@ class RacesPage extends ListPage {
 		if (this._seenHashes.has(hash)) return null;
 		this._seenHashes.add(hash);
 
+		isExcluded ||= Renderer.race.isExcludedSubrace(race);
+
 		this._pageFilter.mutateAndAddToFilters(race, isExcluded);
 
 		const sizeText = PageFilterRaces.getSizeText(race.size);
