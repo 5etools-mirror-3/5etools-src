@@ -742,8 +742,8 @@ globalThis.Renderer = class {
 			// N.b. this width/height should be reflected in the renderer image CSS
 			// Clamp the max width at 100%, as per the renderer styling
 			entry.maxWidth ? `max-width: min(100%, ${entry.maxWidth}${entry.maxWidthUnits || "px"})` : "",
-			// Clamp the max height at 60dvh, as per the renderer styling
-			entry.maxHeight ? `max-height: min(60dvh, ${entry.maxHeight}${entry.maxHeightUnits || "px"})` : "",
+			// Clamp the max height at 60vh, as per the renderer styling
+			entry.maxHeight ? `max-height: min(60vh, ${entry.maxHeight}${entry.maxHeightUnits || "px"})` : "",
 		].filter(Boolean).join("; ");
 		return styles ? `style="${styles}"` : "";
 	}
@@ -15805,7 +15805,7 @@ Renderer.card = class {
 		return `
 			${Renderer.utils.getNameTr(ent)}
 			<tr><td colspan="6" class="ve-pb-2">
-			${Renderer.get().setFirstSection(true).render({...ent.face, maxHeight: 40, maxHeightUnits: "dvh"})}
+			${Renderer.get().setFirstSection(true).render({...ent.face, maxHeight: 40, maxHeightUnits: "vh"})}
 			${fullEntries?.length ? `<hr class="ve-hr-3">
 			${Renderer.get().setFirstSection(true).render({type: "entries", entries: fullEntries}, 1)}` : ""}
 			</td></tr>
@@ -18240,7 +18240,7 @@ Renderer.hover = class {
 			// Add the first image at the top
 			if (hasText) toRender.entries.unshift({type: "hr"});
 			cachedImages[0].maxHeight = 33;
-			cachedImages[0].maxHeightUnits = "dvh";
+			cachedImages[0].maxHeightUnits = "vh";
 			toRender.entries.unshift(cachedImages[0]);
 
 			// Add any other images at the bottom
