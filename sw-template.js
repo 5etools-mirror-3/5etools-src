@@ -406,7 +406,8 @@ addEventListener("activate", event => {
 	event.waitUntil((async () => {
 		const cacheNames = await caches.keys();
 		for (const cacheName of cacheNames) {
-			if (!/\d+\.\d+\.\d+/.test(cacheName)) continue;
+			// Workbox adds the scope to its cache names; ignore it, as e.g. "http://127.0.0.1/" looks like a version
+			if (!/\d+\.\d+\.\d+/.test(cacheName.replace(self.registration.scope, ""))) continue;
 
 			await caches.delete(cacheName);
 			console.log(`Deleted legacy cache "${cacheName}"`);
