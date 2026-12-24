@@ -1,0 +1,31 @@
+/* The frame between a 5etools site and the app. The page loads "bootstrap.css" and "main.css" of the site first, then
+   this file, then the styles of the app. The rules below take the styles of the site back inside #ledger-app. The ID
+   makes them stronger than the classes of the site. The header and the menu keep the styles of the site. */
+
+/* Pictures and drawings keep their attributes for size and color, which "revert" would drop. */
+#ledger-app, #ledger-app :where(:not(svg, svg *, img, canvas)) { all: revert; }
+#ledger-app ::before, #ledger-app ::after { all: revert; }
+/* Chrome counts the effect of this attribute as a style of the page, so "revert" drops it too. */
+#ledger-app [hidden] { display: none; }
+
+/* The site marks these class names with !important in its layer "vetools". Among such rules, a layer wins over a rule in
+   no layer. So these rules are in the same layer, and the ID makes them stronger. */
+@layer vetools {
+	#ledger-app .small { font-size: 12px !important; }
+	#ledger-app .text-danger { color: #a94442 !important; }
+	#ledger-app .text-success { color: var(--c-success) !important; }
+	html.ve-night-mode #ledger-app .text-danger { color: #ff8a80 !important; }
+}
+
+/* The app takes the width of the menu above it, and the whole width on a small screen. */
+/* On a small screen, the site scrolls the window and not this box. With "overflow: auto" here, the bars of the app
+   that must stay in view would scroll away. */
+@media screen and (width <= 991px) {
+	.viewport-wrapper { overflow: visible; }
+}
+.ledger-page { width: 100%; max-width: 1170px; padding: 0; }
+.ledger-page #ledger-app { background: none; }
+@media (min-width: 1200px) {
+	.ledger-page { width: 1140px; }
+	.ledger-page #ledger-app main, .ledger-page #ledger-app .page__nav { padding-left: 0; padding-right: 0; }
+}

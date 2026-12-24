@@ -24,6 +24,7 @@ export const CONFIG_IGNORES = {
 
 		// Libraries
 		"lib/*",
+		"js/ledger/*",
 		"node_modules/*",
 
 		// Scratches

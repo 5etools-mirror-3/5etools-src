@@ -385,6 +385,23 @@ class _PageGeneratorStatgen extends PageGeneratorGeneric {
 	];
 }
 
+class _PageGeneratorLedger extends PageGeneratorGeneric {
+	_filename = "page/template-page-ledger.hbs";
+	_page = "ledger.html";
+
+	_pageTitle = "Adventurer's Ledger";
+	_navbarDescription = "Build a character and play with the sheet.";
+
+	_stylesheets = [
+		"ledger/site",
+		"ledger/ledger",
+	];
+
+	_scriptsModules = [
+		"ledger/ledger.js",
+	];
+}
+
 export const PAGE_GENERATORS = 	[
 	...PAGE_GENERATORS_LISTPAGE,
 	...PAGE_GENERATORS_REDIRECT,
@@ -411,4 +428,5 @@ export const PAGE_GENERATORS = 	[
 	new _PageGeneratorRenderdemo(),
 	new _PageGeneratorSearch(),
 	new _PageGeneratorStatgen(),
+	new _PageGeneratorLedger(),
 ];
