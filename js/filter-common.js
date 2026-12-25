@@ -22,12 +22,12 @@ class FilterCommon {
 
 	/* -------------------------------------------- */
 
-	static getSpeedFilter ({header = "Speed", minFeet = 0, maxFeet = 0, suffix = " ft."} = {}) {
+	static getSpeedFilter ({header = "Speed", minFeet = 0, maxFeet = 0} = {}) {
 		return new RangeFilter({
 			header,
 			min: minFeet,
 			max: maxFeet,
-			displayFn: it => `${it}${suffix}`,
+			displayFn: it => Parser.quantity.getUnitInfo({value: it, unit: Parser.UNT_FEET, isShortForm: true, fnGetRoundedMetric: val => NumberUtil.toFixedNumber(val, 1)}).asText,
 		});
 	}
 
@@ -37,7 +37,7 @@ class FilterCommon {
 			min: 0,
 			max: maxLbs,
 			isAllowGreater: true,
-			displayFn: it => `${it} lb.`,
+			displayFn: it => Parser.quantity.getUnitInfo({value: it, unit: Parser.UNT_LBS, isShortForm: true}).asText,
 		});
 	}
 

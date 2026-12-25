@@ -256,8 +256,8 @@ class DataTypeLoaderLegendaryGroup extends DataTypeLoaderSingleSource {
 	_filename = "bestiary/legendarygroups.json";
 }
 
-class DataTypeLoaderItemProperty extends DataTypeLoaderSingleSource {
-	static PROPS = ["itemProperty"];
+class DataTypeLoaderItemPropertyType extends DataTypeLoaderSingleSource {
+	static PROPS = ["itemProperty", "itemType"];
 
 	_filename = "items-base.json";
 }
@@ -290,6 +290,12 @@ class DataTypeLoaderBestiaryTemplate extends DataTypeLoaderSingleSource {
 	static PROPS = ["monsterTemplate", "legendaryGroupTemplate"];
 
 	_filename = "bestiary/template.json";
+}
+
+class DataTypeLoaderLoot extends DataTypeLoaderSingleSource {
+	static PROPS = ["gems", "artObjects"];
+
+	_filename = "loot.json";
 }
 
 class DataTypeLoaderBackgroundFluff extends DataTypeLoaderSingleSource {
@@ -1328,11 +1334,12 @@ export class DataLoader {
 		DataTypeLoaderSkill.register({fnRegister});
 		DataTypeLoaderSense.register({fnRegister});
 		DataTypeLoaderLegendaryGroup.register({fnRegister, dependencies: [new DataLoaderDependency({page: "legendaryGroupTemplate"})]});
-		DataTypeLoaderItemProperty.register({fnRegister});
+		DataTypeLoaderItemPropertyType.register({fnRegister});
 		DataTypeLoaderItemEntry.register({fnRegister});
 		DataTypeLoaderItemMastery.register({fnRegister});
 		DataTypeLoaderEncounterShape.register({fnRegister});
 		DataTypeLoaderBestiaryTemplate.register({fnRegister});
+		DataTypeLoaderLoot.register({fnRegister});
 		DataTypeLoaderRenderDemo.register({fnRegister});
 		// endregion
 

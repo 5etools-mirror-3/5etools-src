@@ -1,6 +1,13 @@
 import "../js/parser.js";
 import "../js/utils.js";
 import * as ut from "../node/util.js";
+import {Command} from "commander";
+import {getCliJsonFiles, mutCommanderJsonFileOptions, pInitConsoleOut} from "../node/util-commander.js";
+
+const program = mutCommanderJsonFileOptions({command: new Command()});
+
+program.parse(process.argv);
+const params = program.opts();
 
 const getClosestEntryId = stack => {
 	const ent = [...stack].reverse().find(ent => ent.id);
@@ -21,8 +28,8 @@ const getMapLogName = ({obj, stack}) => {
 	return `${obj.title ? `"${obj.title}"` : "[Untitled]"}${ptsId ? ` (${ptsId})` : ""}`;
 };
 
-const getJoinedWarnings = ({filename, warnings}) => {
-	return `in "${filename}"\n${warnings.map(it => `\t${it}`).join("\n")}`;
+const getJoinedWarnings = ({jsonFile, warnings}) => {
+	return `in "${jsonFile.getFilePath()}"\n${warnings.map(warning => `\t${warning}`).join("\n")}`;
 };
 
 let ixLogGroup = 0;
@@ -35,32 +42,45 @@ const logGroup = ({name, lines}) => {
 };
 
 async function main () {
+	await pInitConsoleOut();
+
 	console.log(`##### Validating map grids #####`);
 
 	const warningsNoParent = [];
 	const warningsNoGrid = [];
 
+	const filesOfficial = [
+		{filename: "adventures.json", prop: "adventure", dir: "adventure"},
+		{filename: "books.json", prop: "book", dir: "book"},
+	]
+		.flatMap(({filename, prop, dir}) => ut.readJson(`./data/${filename}`)[prop]
+			.map(({id}) => `./data/${dir}/${dir}-${id.toLowerCase()}.json`));
+
+	const jsonFiles = getCliJsonFiles(
+		{
+			dirs: params.dir,
+			files: params.file,
+			convertedBy: params.convertedBy,
+			author: params.author,
+			filter: params.filter,
+			fnMutDefaultSelection: ({files}) => {
+				files.push(...filesOfficial);
+				files.push("./data/fluff-vehicles.json");
+			},
+		},
+	);
+
 	const walker = MiscUtil.getWalker({isNoModification: true, keyBlocklist: MiscUtil.GENERIC_WALKER_ENTRIES_KEY_BLOCKLIST});
 	const IMAGE_TYPES_MAP = new Set(["map", "mapPlayer"]);
 
-	[
-		...[
-			{filename: "adventures.json", prop: "adventure", dir: "adventure"},
-			{filename: "books.json", prop: "book", dir: "book"},
-		]
-			.flatMap(({filename, prop, dir}) => ut.readJson(`./data/${filename}`)[prop]
-				.map(({id}) => ({filename: `./data/${dir}/${dir}-${id.toLowerCase()}.json`}))),
-		{filename: "./data/fluff-vehicles.json"},
-	]
-		.forEach(({filename}) => {
-			const json = ut.readJson(filename);
-
+	jsonFiles
+		.forEach(jsonFile => {
 			const warningsNoParentFile = [];
 			const warningsNoGridFile = [];
 
 			const stack = [];
 			walker.walk(
-				json,
+				jsonFile.getContents(),
 				{
 					object: (obj) => {
 						if (obj.type !== "image" || !IMAGE_TYPES_MAP.has(obj.imageType)) return;
@@ -79,8 +99,8 @@ async function main () {
 				stack,
 			);
 
-			if (warningsNoParentFile.length) warningsNoParent.push(`Found "mapPlayer"${warningsNoParentFile.length === 1 ? "" : "s"} with no "mapParent" ${getJoinedWarnings({filename, warnings: warningsNoParentFile})}`);
-			if (warningsNoGridFile.length) warningsNoGrid.push(`Found map${warningsNoGridFile.length === 1 ? "" : "s"} with no "grid" ${getJoinedWarnings({filename, warnings: warningsNoGridFile})}`);
+			if (warningsNoParentFile.length) warningsNoParent.push(`Found "mapPlayer"${warningsNoParentFile.length === 1 ? "" : "s"} with no "mapParent" ${getJoinedWarnings({jsonFile, warnings: warningsNoParentFile})}`);
+			if (warningsNoGridFile.length) warningsNoGrid.push(`Found map${warningsNoGridFile.length === 1 ? "" : "s"} with no "grid" ${getJoinedWarnings({jsonFile, warnings: warningsNoGridFile})}`);
 		});
 
 	logGroup({name: "Map Parents", lines: warningsNoParent});

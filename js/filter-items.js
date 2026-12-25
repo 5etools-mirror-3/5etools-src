@@ -65,8 +65,9 @@ class PageFilterEquipment extends PageFilterBase {
 		this._damageTypeFilter = new Filter({header: "Weapon Damage Type", displayFn: it => Parser.dmgTypeToFull(it).uppercaseFirst(), itemSortFn: (a, b) => SortUtil.ascSortLower(Parser.dmgTypeToFull(a.item), Parser.dmgTypeToFull(b.item))});
 		this._damageDiceFilter = new Filter({header: "Weapon Damage Dice", items: ["1", "1d4", "1d6", "1d8", "1d10", "1d12", "2d6"], itemSortFn: (a, b) => PageFilterEquipment._sortDamageDice(a, b)});
 		this._acFilter = new RangeFilter({header: "Armor Class", displayFn: it => it === 0 ? "None" : it});
-		this._rangeFilterNormal = new RangeFilter({header: "Normal", displayFn: it => it === 0 ? "None" : `${it} ft.`});
-		this._rangeFilterLong = new RangeFilter({header: "Long", displayFn: it => it === 0 ? "None" : `${it} ft.`});
+		const fnGetRangeDisplay = it => it === 0 ? "None" : Parser.itemRangeToFull(it);
+		this._rangeFilterNormal = new RangeFilter({header: "Normal", displayFn: fnGetRangeDisplay});
+		this._rangeFilterLong = new RangeFilter({header: "Long", displayFn: fnGetRangeDisplay});
 		this._rangeFilter = new MultiFilter({header: "Range", filters: [this._rangeFilterNormal, this._rangeFilterLong]});
 		this._miscFilter = new Filter({
 			header: "Miscellaneous",
@@ -83,17 +84,6 @@ class PageFilterEquipment extends PageFilterBase {
 		if (item.ac && !item.bonusAc) return item.ac;
 		if (isNaN(item.bonusAc)) return item.ac;
 		return (item.ac || 0) + Number(item.bonusAc);
-	}
-
-	static _RE_RANGE = /^(?<rangeShort>\d+)(?:\/(?<rangeLong>\d+))?$/;
-
-	static _mutateForFilters_getFilterRanges (item) {
-		if (!item.range) return null;
-		const mRange = this._RE_RANGE.exec(item.range);
-		if (!mRange) return null;
-		const {rangeShort: rangeShortRaw, rangeLong: rangeLongRaw} = mRange.groups;
-		if (!rangeLongRaw) return {normal: Number(rangeShortRaw)};
-		return {normal: Number(rangeShortRaw), long: Number(rangeLongRaw)};
 	}
 
 	static _mutateForFilters_mutFilterValue (item) {
@@ -166,10 +156,10 @@ class PageFilterEquipment extends PageFilterBase {
 			: null;
 
 		item._fAc = this._mutateForFilters_getFilterAc(item);
-		const ranges = this._mutateForFilters_getFilterRanges(item);
+		const ranges = Parser.getItemRangeInfo(item.range);
 		if (ranges) {
-			item._fRangeNormal = ranges.normal;
-			item._fRangeLong = ranges.long;
+			item._fRangeNormal = ranges.rangeNormal;
+			item._fRangeLong = ranges.rangeLong;
 		} else {
 			item._fRangeNormal = null;
 			item._fRangeLong = null;
@@ -177,7 +167,7 @@ class PageFilterEquipment extends PageFilterBase {
 
 		item._fAttachedSpells = this._mutateForFilters_getFilterAttachedSpells(item);
 
-		item._l_weight = Parser.itemWeightToFull(item, true) || "\u2014";
+		item._l_weight = Parser.itemWeightToFull(item, {isShortForm: true}) || "\u2014";
 		this._mutateForFilters_mutFilterValue(item);
 	}
 

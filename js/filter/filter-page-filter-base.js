@@ -97,7 +97,9 @@ export class PageFilterBase {
 	}
 
 	static _getSubclassFilterItem ({className, classSource, subclassShortName, subclassName, subclassSource, subSubclassName, isVariantClass, definedInSource}) {
-		const group = SourceUtil.isSubclassReprinted(className, classSource, subclassShortName, subclassSource) || Parser.sourceJsonToFull(subclassSource).startsWith(Parser.UA_PREFIX) || Parser.sourceJsonToFull(subclassSource).startsWith(Parser.PS_PREFIX);
+		const group = Renderer.spell.isSubclassReprinted({className, classSource, shortName: subclassShortName, source: subclassSource})
+			|| Parser.sourceJsonToFull(subclassSource).startsWith(Parser.UA_PREFIX)
+			|| Parser.sourceJsonToFull(subclassSource).startsWith(Parser.PS_PREFIX);
 
 		const classFilterItem = this._getClassFilterItem({
 			className: subclassShortName || subclassName,

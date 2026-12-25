@@ -1,6 +1,4 @@
-"use strict";
-
-class RenderCultsBoons {
+export class RenderCultsBoons {
 	static getRenderedCultBoon (it) {
 		return it.__prop === "cult"
 			? RenderCultsBoons._getRenderedCult(it)

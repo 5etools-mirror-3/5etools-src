@@ -14684,7 +14684,7 @@
 									"type": "item",
 									"name": "Doomed",
 									"entries": [
-										"You slowly transform into a monstrous servant of Myrkul over the course of 365 days. During that time, the transformation is purely cosmetic; these cosmetic changes slowly fade if you end {@variantrule Attunement|XPHB} to the crown before completing the transformation. When the transformation is complete, you become a {@creature Lich|XMM} under the DM's control. Each time you use this Artifact's {@variantrule Cone [Area of Effect]|XPHB|Cone} of Undeath or Myrkul's Hand benefit, there is a 10 percent cumulative chance that you instantly complete this transformation."
+										"You slowly transform into a monstrous servant of Myrkul over the course of 365 days. During that time, the transformation is purely cosmetic; these cosmetic changes slowly fade if you end {@variantrule Attunement|XPHB} to the crown before completing the transformation. When the transformation is complete, you become a {@creature Lich|XMM} under the DM's control. Each time you use this Artifact's Cone of Undeath or Myrkul's Hand benefit, there is a 10 percent cumulative chance that you instantly complete this transformation."
 									]
 								}
 							]
@@ -14695,7 +14695,7 @@
 					"type": "entries",
 					"name": "Cone of Undeath",
 					"entries": [
-						"You can take a {@action Magic|XPHB} action to unleash a wave of unholy light in a 60-foot {@variantrule Cone [Area of Effect]|XPHB|Cone}. Each creature in the {@variantrule Cone [Area of Effect]|XPHB|Cone} makes a DC 18 Constitution saving throw, taking ({@damage 4d8}) Necrotic damage on a failed save or half as much damage on a successful one. A Humanoid killed by {@variantrule Cone [Area of Effect]|XPHB|Cone} of Undeath rises at the start of your next turn as a {@creature Specter|XMM} that follows your verbal orders."
+						"You can take a {@action Magic|XPHB} action to unleash a wave of unholy light in a 60-foot {@variantrule Cone [Area of Effect]|XPHB|Cone}. Each creature in the {@variantrule Cone [Area of Effect]|XPHB|Cone} makes a DC 18 Constitution saving throw, taking ({@damage 4d8}) Necrotic damage on a failed save or half as much damage on a successful one. A Humanoid killed by Cone of Undeath rises at the start of your next turn as a {@creature Specter|XMM} that follows your verbal orders."
 					]
 				},
 				{
@@ -34132,7 +34132,6 @@
 			],
 			"wondrous": true,
 			"weight": 80,
-			"charges": 3,
 			"entries": [
 				"{@creature Iggwilv the Witch Queen|WBtW|Iggwilv} crafted this wondrous cauldron with the help of her adoptive mother, the archfey Baba Yaga. The cauldron has two forms. Only Iggwilv or Baba Yaga can change the cauldron from one form to another (by using an action to touch it), which either can do without being attuned to the item. In its first form, the cauldron is made of solid gold and embossed on the outside with images of bare-branched trees, falling leaves, and broomsticks. In its second form, the cauldron is made of iron and embossed on the outside with images of bats, toads, cats, lizards, and snakes\u2014eight of each animal. In either form, the cauldron is roughly 3 feet in diameter and has a 2-foot-wide mouth, a round lid with a molded handle at the top, and eight clawed feet for stability. The cauldron weighs 80 pounds when empty, and it can hold up to 100 gallons of liquid.",
 				{
@@ -44114,7 +44113,7 @@
 			"rarity": "rare",
 			"reqAttune": true,
 			"bonusAc": "+1",
-			"bonusSavingThrow": "+4",
+			"bonusSavingThrow": "+1",
 			"entries": [
 				"You gain a +1 bonus to AC and saving throws while wearing this ring.",
 				"The ring is made from a single piece of mystical green glass that's stronger than steel. It has the added property of making the wearer less likely to drop or lose anything held in the hand the ring is on. The wearer receives a +4 bonus to saving throws or checks made to avoid dropping or being disarmed of any item held in that hand."
@@ -54429,9 +54428,6 @@
 				"Ring of Elemental Command (Fire)|XDMG"
 			],
 			"type": "RG|DMG",
-			"immune": [
-				"fire"
-			],
 			"resist": [
 				"fire"
 			],
@@ -58432,7 +58428,21 @@
 			"rarity": "uncommon",
 			"wondrous": true,
 			"entries": [
-				"While in this saddle on a mount, you can't be dismounted against your will if you're conscious, and attack rolls against the mount have disadvantage."
+				"This saddle confers the following benefits while you are seated in it and astride a mount.",
+				{
+					"type": "entries",
+					"name": "Protected Mount",
+					"entries": [
+						"Attack rolls against the mount have {@variantrule Disadvantage|XPHB}."
+					]
+				},
+				{
+					"type": "entries",
+					"name": "Secure Rider",
+					"entries": [
+						"You can't be dismounted against your will. This property is suppressed while you have the {@condition Incapacitated|XPHB} condition."
+					]
+				}
 			],
 			"lootTables": [
 				"Arcana - Uncommon|XDMG",
@@ -64950,7 +64960,7 @@
 			"rarity": "very rare",
 			"wondrous": true,
 			"recharge": "dawn",
-			"rechargeAmount": 3,
+			"rechargeAmount": 1,
 			"charges": 3,
 			"entries": [
 				"This ornate wooden board has the letters of the Common alphabet printed on one side, alongside the words \"Yes\" and \"No\" and symbols representing \"Weal\" and \"Woe.\" The board comes with a heart-shaped, wooden planchette. This planchette must be resting on the lettered side of the board for the board's magic to function.",
@@ -68896,10 +68906,6 @@
 			"name": "Stormgirdle (Dormant)",
 			"source": "EGW",
 			"page": 273,
-			"immune": [
-				"lightning",
-				"thunder"
-			],
 			"resist": [
 				"lightning",
 				"thunder"
@@ -85365,7 +85371,6 @@
 				"WDMM"
 			],
 			"reprintedAs": [
-				"Spell Scroll|XPHB",
 				"Spell Scroll|XDMG"
 			],
 			"type": "SC|DMG",

@@ -1,5 +1,3 @@
-"use strict";
-
 class MakeCards extends BaseComponent {
 	static async pInit () {
 		await Promise.all([
@@ -945,7 +943,7 @@ MakeCards.utils = class {
 			}
 			if (itemTypeAbv === Parser.ITM_TYP_ABV__HEAVY_ARMOR && item.strength) {
 				Renderer.item._initFullEntries(item);
-				item._fullEntries.push(`Speed reduced by 10 feet if Strength score less than ${item.strength}.`);
+				item._fullEntries.push(`Speed reduced by ${Renderer.item.getArmorSpeedPenaltyText()} if Strength score less than ${item.strength}.`);
 			}
 		} else if (item.resist) {
 			if (itemTypeAbv === Parser.ITM_TYP_ABV__POTION) {

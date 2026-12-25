@@ -1,5 +1,3 @@
-"use strict";
-
 class Blocklist {
 	static async pInit () {
 		const data = await BlocklistUtil.pLoadData({

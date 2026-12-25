@@ -2463,7 +2463,7 @@ export class ConverterCreature extends ConverterBase {
 
 		const rePtOneXpIntro = /(?<=\()\s*/.source;
 		const rePtOneXpAmount = /(?<amount>[0-9,]+)/.source;
-		const rePtOneXpAmountLair = /( or (?<amountLair>[0-9,]+) in lair)?/.source;
+		const rePtOneXpAmountLair = /(?:,? or (?<amountLair>[0-9,]+) in lair)?/.source;
 		const rePtOneXpOutro = /(?:;\s*)?/.source;
 
 		const reXpOnePre = new RegExp(`${rePtOneXpIntro}XP ${rePtOneXpAmount}${rePtOneXpAmountLair}${rePtOneXpOutro}`, "i");
@@ -2537,8 +2537,12 @@ export class ConverterCreature extends ConverterBase {
 		const isXpMismatch = xp != null && Parser.crToXpNumber(cr) !== xp;
 		if (isXpMismatch || xpLair != null) {
 			const outCr = {cr};
+			if (xpLair) {
+				const crLair = Parser.numberToCr(Parser.crToNumber(cr) + 1);
+				if (Parser.crToXpNumber(crLair) === xpLair) outCr.lair = crLair;
+				else outCr.xpLair = xpLair;
+			}
 			if (isXpMismatch) outCr.xp = xp;
-			if (xpLair) outCr.xpLair = xpLair;
 
 			stats.cr = outCr;
 			return;

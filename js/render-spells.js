@@ -88,7 +88,6 @@ class _RenderSpellsImplBase extends RenderPageImplBase {
 
 	getRendered (ent, opts) {
 		opts = {...opts || {}};
-		opts.subclassLookup ||= {};
 		opts.settings ||= SettingsUtil.getDefaultSettings(RenderSpellsSettings.SETTINGS);
 		return super.getRendered(ent, opts);
 	}
@@ -157,7 +156,7 @@ class _RenderSpellsImplBase extends RenderPageImplBase {
 	}
 
 	_getCommonHtmlParts_from ({ent, opts, renderer}) {
-		const {subclassLookup, settings} = opts;
+		const {settings} = opts;
 
 		const stackFroms = [];
 
@@ -166,7 +165,7 @@ class _RenderSpellsImplBase extends RenderPageImplBase {
 		const fromClassList = Renderer.spell.getCombinedClasses(ent, "fromClassList");
 		if (fromClassList.length) {
 			const [current, legacy] = Parser.spClassesToCurrentAndLegacy(fromClassList);
-			if (settings.isDisplayClasses) {
+			if (settings.isDisplayClasses && current.length) {
 				stackFroms.push(`<div><span class="ve-bold">Classes: </span>${Parser.spMainClassesToFull(current)}</div>`);
 			}
 			if (settings.isDisplayClassesLegacy && legacy.length) {
@@ -176,8 +175,8 @@ class _RenderSpellsImplBase extends RenderPageImplBase {
 
 		const fromSubclass = Renderer.spell.getCombinedClasses(ent, "fromSubclass");
 		if (fromSubclass.length) {
-			const [current, legacy] = Parser.spSubclassesToCurrentAndLegacyFull(ent, subclassLookup);
-			if (settings.isDisplaySubclasses) {
+			const [current, legacy] = Parser.spSubclassesToCurrentAndLegacyFull(ent);
+			if (settings.isDisplaySubclasses && current.length) {
 				stackFroms.push(`<div><span class="ve-bold">Subclasses: </span>${current}</div>`);
 			}
 			if (settings.isDisplaySubclassesLegacy && legacy.length) {
@@ -339,7 +338,6 @@ export class RenderSpells {
 	/**
 	 * @param {object} ent
 	 * @param [opts]
-	 * @param [opts.subclassLookup]
 	 * @param [opts.isSkipExcludesRender]
 	 * @param [opts.settings]
 	 */

@@ -1,4 +1,4 @@
-"use strict";
+import {RenderDeities} from "./render-deities.js";
 
 class DeitiesSublistManager extends SublistManager {
 	static _getRowTemplate () {

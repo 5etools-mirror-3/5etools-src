@@ -1,4 +1,4 @@
-"use strict";
+import {RenderVariantRules} from "./render-variantrules.js";
 
 class VariantRulesSublistManager extends SublistManager {
 	static _getRowTemplate () {

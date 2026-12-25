@@ -135,38 +135,113 @@ Parser.numberToText._getOptionallyOrdinal = ({number, str, isOrdinalForm}) => {
 
 Parser.textToNumber = function (str) {
 	str = str.trim().toLowerCase();
-	if (!isNaN(str)) return Number(str);
-	switch (str) {
-		case "zero": return 0;
-		case "one": case "a": case "an": case "first": return 1;
-		case "two": case "double": case "second": return 2;
-		case "three": case "triple": case "third": return 3;
-		case "four": case "quadruple": case "fourth": return 4;
-		case "five": case "fifth": return 5;
-		case "six": case "sixth": return 6;
-		case "seven": case "seventh": return 7;
-		case "eight": case "eighth": return 8;
-		case "nine": case "ninth": return 9;
-		case "ten": case "tenth": return 10;
-		case "eleven": return 11;
-		case "twelve": return 12;
-		case "thirteen": return 13;
-		case "fourteen": return 14;
-		case "fifteen": return 15;
-		case "sixteen": return 16;
-		case "seventeen": return 17;
-		case "eighteen": return 18;
-		case "nineteen": return 19;
-		case "twenty": return 20;
-		case "thirty": return 30;
-		case "forty": return 40;
-		case "fifty": return 50;
-		case "sixty": return 60;
-		case "seventy": return 70;
-		case "eighty": return 80;
-		case "ninety": return 90;
+	if (!str) return NaN;
+
+	const asNum = Number(str);
+	if (!Number.isNaN(asNum)) return asNum;
+
+	let total = 0;
+	let subtotal = 0;
+	let numPrev = null;
+	let scalePrev = Number.MAX_SAFE_INTEGER;
+
+	const words = str.split(/[\s-]+/);
+	for (const word of words) {
+		if (word === "and") {
+			if (numPrev == null || numPrev < 100) return NaN;
+			numPrev = null;
+			continue;
+		}
+
+		const num = Parser._TEXT_TO_NUMBER_VALUES[word];
+		if (
+			num == null
+			// "twenty zero"
+			|| (num === 0 && words.length > 1)
+		) return NaN;
+
+		switch (num) {
+			case 1_000:
+			case 1_000_000:
+				if (!subtotal || numPrev == null || num >= scalePrev) return NaN;
+				total += subtotal * num;
+				subtotal = 0;
+				scalePrev = num;
+				break;
+
+			case 100:
+				if (
+					// "zero hundred"
+					subtotal < 1
+					// "fifteen hundred"
+					// TODO(Future) support?
+					|| subtotal > 9
+				) return NaN;
+				subtotal *= num;
+				break;
+
+			default: {
+				if (
+					numPrev != null
+					&& numPrev < 100
+					// "twenty-one" but not "twenty thirty"
+					&& !(numPrev >= 20 && numPrev % 10 === 0 && num < 10)
+				) return NaN;
+				subtotal += num;
+			}
+		}
+		numPrev = num;
 	}
-	return NaN;
+
+	return numPrev == null ? NaN : total + subtotal;
+};
+Parser._TEXT_TO_NUMBER_VALUES = {
+	"zero": 0,
+	"one": 1,
+	"a": 1,
+	"an": 1,
+	"first": 1,
+	"two": 2,
+	"double": 2,
+	"second": 2,
+	"three": 3,
+	"triple": 3,
+	"third": 3,
+	"four": 4,
+	"quadruple": 4,
+	"fourth": 4,
+	"five": 5,
+	"fifth": 5,
+	"six": 6,
+	"sixth": 6,
+	"seven": 7,
+	"seventh": 7,
+	"eight": 8,
+	"eighth": 8,
+	"nine": 9,
+	"ninth": 9,
+	"ten": 10,
+	"tenth": 10,
+	"eleven": 11,
+	"twelve": 12,
+	"thirteen": 13,
+	"fourteen": 14,
+	"fifteen": 15,
+	"sixteen": 16,
+	"seventeen": 17,
+	"eighteen": 18,
+	"nineteen": 19,
+	"twenty": 20,
+	"thirty": 30,
+	"forty": 40,
+	"fifty": 50,
+	"sixty": 60,
+	"seventy": 70,
+	"eighty": 80,
+	"ninety": 90,
+	"hundred": 100,
+	"thousand": 1_000,
+	"million": 1_000_000,
 };
 
 Parser.numberToVulgar = function (number, {isFallbackOnFractional = true} = {}) {
@@ -207,6 +282,9 @@ Parser.numberToVulgar = function (number, {isFallbackOnFractional = true} = {}) 
 };
 
 Parser.vulgarToNumber = function (str) {
+	const asNumber = Number(str);
+	if (!Number.isNaN(asNumber)) return asNumber;
+
 	const {numLeadingRaw = "0", vulgar = ""} = Parser._RE_VULGAR_TO_NUMBER.exec(str)?.groups ?? {};
 	let out = Number(numLeadingRaw);
 	switch (vulgar) {
@@ -291,52 +369,52 @@ Parser.getAbilityModifier = function (abilityScore) {
 	return `${modifier}`;
 };
 
-Parser.getSpeedString = (ent, {isMetric = false, isSkipZeroWalk = false, isLongForm = false, styleHint = null} = {}) => {
+Parser.getSpeedString = (ent, {isMetricDistance = null, isSkipZeroWalk = false, isLongForm = false, styleHint = null} = {}) => {
 	if (ent.speed == null) return "\u2014";
 
 	styleHint ||= VetoolsConfig.get("styleSwitcher", "style");
+	isMetricDistance ??= VetoolsConfig.get("localization", "isMetricDistance");
 
-	const unit = isMetric
-		? Parser.quantity.getMetricUnit({originalUnit: "ft.", isShortForm: !isLongForm})
-		: isLongForm ? "feet" : "ft.";
+	const optsQuantityShared = {unit: Parser.UNT_FEET, isMetricDistance, isShortForm: !isLongForm, pluralMode: Parser.quantity.PLURAL};
 	if (typeof ent.speed === "object") {
 		const stack = [];
 		let joiner = ", ";
 
 		Parser.SPEED_MODES
 			.filter(mode => !ent.speed.hidden?.includes(mode))
-			.forEach(mode => Parser._getSpeedString_addSpeedMode({ent, prop: mode, stack, isMetric, isSkipZeroWalk, unit, styleHint}));
+			.forEach(mode => Parser._getSpeedString_addSpeedMode({ent, prop: mode, stack, isSkipZeroWalk, optsQuantityShared, styleHint}));
 
 		if (ent.speed.choose && !ent.speed.hidden?.includes("choose")) {
 			joiner = "; ";
-			stack.push(`${ent.speed.choose.from.sort().map(prop => Parser._getSpeedString_getSpeedName({prop, styleHint})).joinConjunct(", ", " or ")} ${ent.speed.choose.amount} ${unit}${ent.speed.choose.note ? ` ${ent.speed.choose.note}` : ""}`);
+
+			const ptSpeedTypes = ent.speed.choose.from.sort()
+				.map(prop => Parser._getSpeedString_getSpeedName({prop, styleHint}).trimEnd())
+				.joinConjunct(", ", " or ");
+			stack.push(`${ptSpeedTypes} ${Parser.quantity.getUnitInfo({value: ent.speed.choose.amount, ...optsQuantityShared}).asText}${ent.speed.choose.note ? ` ${ent.speed.choose.note}` : ""}`);
 		}
 
 		return stack.join(joiner) + (ent.speed.note ? ` ${ent.speed.note}` : "");
 	}
 
-	return (isMetric ? Parser.quantity.getMetricNumber({originalValue: ent.speed, originalUnit: Parser.UNT_FEET}) : ent.speed)
-		+ (ent.speed === "Varies" ? "" : ` ${unit} `);
+	if (ent.speed === "Varies") return ent.speed;
+	return `${Parser.quantity.getUnitInfo({value: ent.speed, ...optsQuantityShared}).asText} `;
 };
-Parser._getSpeedString_addSpeedMode = ({ent, prop, stack, isMetric, isSkipZeroWalk, unit, styleHint}) => {
-	if (ent.speed[prop] || (!isSkipZeroWalk && prop === "walk")) Parser._getSpeedString_addSpeed({prop, speed: ent.speed[prop] || 0, isMetric, unit, stack, styleHint});
-	if (ent.speed.alternate && ent.speed.alternate[prop]) ent.speed.alternate[prop].forEach(speed => Parser._getSpeedString_addSpeed({prop, speed, isMetric, unit, stack, styleHint}));
+Parser._getSpeedString_addSpeedMode = ({ent, prop, stack, isSkipZeroWalk, optsQuantityShared, styleHint}) => {
+	if (ent.speed[prop] || (!isSkipZeroWalk && prop === "walk")) Parser._getSpeedString_addSpeed({prop, speed: ent.speed[prop] || 0, optsQuantityShared, stack, styleHint});
+	if (ent.speed.alternate && ent.speed.alternate[prop]) ent.speed.alternate[prop].forEach(speed => Parser._getSpeedString_addSpeed({prop, speed, optsQuantityShared, stack, styleHint}));
 };
-Parser._getSpeedString_addSpeed = ({prop, speed, isMetric, unit, stack, styleHint}) => {
+Parser._getSpeedString_addSpeed = ({prop, speed, optsQuantityShared, stack, styleHint}) => {
 	const ptName = Parser._getSpeedString_getSpeedName({prop, styleHint});
-	const ptValue = Parser._getSpeedString_getVal({prop, speed, isMetric});
-	const ptUnit = speed === true ? "" : ` ${unit}`;
+	const ptValue = Parser._getSpeedString_getVal({prop, speed, optsQuantityShared});
 	const ptCondition = Parser._getSpeedString_getCondition({speed});
-	stack.push([ptName, ptValue, ptUnit, ptCondition].join(""));
+	stack.push([ptName, ptValue, ptCondition].join(""));
 };
-Parser._getSpeedString_getVal = ({prop, speed, isMetric}) => {
-	if (speed === true && prop !== "walk") return "equal to your walking speed";
-
-	const num = speed === true
-		? 0
-		: speed.number != null ? speed.number : speed;
-
-	return isMetric ? Parser.quantity.getMetricNumber({originalValue: num, originalUnit: Parser.UNT_FEET}) : num;
+Parser._getSpeedString_getVal = ({prop, speed, optsQuantityShared}) => {
+	if (speed === true) {
+		if (prop !== "walk") return "equal to your walking speed";
+		return "0";
+	}
+	return Parser.quantity.getUnitInfo({value: speed.number ?? speed, ...optsQuantityShared}).asText;
 };
 Parser._getSpeedString_getCondition = ({speed}) => speed.condition ? ` ${Renderer.get().render(speed.condition)}` : "";
 Parser._getSpeedString_getSpeedName = ({prop, styleHint}) => prop === "walk" ? "" : `${prop[styleHint === "classic" ? "toString" : "toTitleCase"]()} `;
@@ -403,14 +481,17 @@ Parser.crToNumber = function (cr, opts = {}) {
 
 	const parts = cr.trim().split("/").filter(Boolean);
 	if (!parts.length || parts.length >= 3) return isDefaultNull ? null : VeCt.CR_CUSTOM;
-	if (isNaN(parts[0])) return isDefaultNull ? null : VeCt.CR_CUSTOM;
+
+	const numerator = Number(parts[0]);
+	if (Number.isNaN(numerator)) return isDefaultNull ? null : VeCt.CR_CUSTOM;
 
 	if (parts.length === 2) {
-		if (isNaN(Number(parts[1]))) return isDefaultNull ? null : VeCt.CR_CUSTOM;
-		return Number(parts[0]) / Number(parts[1]);
+		const denominator = Number(parts[1]);
+		if (Number.isNaN(denominator)) return isDefaultNull ? null : VeCt.CR_CUSTOM;
+		return numerator / denominator;
 	}
 
-	return Number(parts[0]);
+	return numerator;
 };
 
 Parser.numberToCr = function (number, safe) {
@@ -717,6 +798,30 @@ Parser.itemVehicleCostsToFull = function (item, isShortForm) {
 	};
 };
 
+Parser._RE_ITEM_RANGE = /^(?<rangeNormal>\d+)(?:\/(?<rangeLong>\d+))?$/;
+Parser.getItemRangeInfo = function (range) {
+	const groups = Parser._RE_ITEM_RANGE.exec(range)?.groups;
+	if (!groups) return null;
+
+	const {rangeNormal, rangeLong} = groups;
+	return {rangeNormal: Number(rangeNormal), rangeLong: rangeLong == null ? null : Number(rangeLong)};
+};
+
+Parser.itemRangeToFull = function (range, {isMetricDistance = null, isNoWrap = false} = {}) {
+	isMetricDistance ??= VetoolsConfig.get("localization", "isMetricDistance");
+
+	const charSpace = isNoWrap ? "\u00a0" : " ";
+	const rangeInfo = isMetricDistance ? Parser.getItemRangeInfo(range) : null;
+	if (!rangeInfo) return `${range}${charSpace}ft.`;
+
+	const optsSharedUnit = {unit: Parser.UNT_FEET, isMetricDistance, isShortForm: true};
+	const rangeNormal = Parser.quantity.getUnitInfo({value: rangeInfo.rangeNormal, ...optsSharedUnit});
+	const rangeLong = rangeInfo.rangeLong != null
+		? Parser.quantity.getUnitInfo({value: rangeInfo.rangeLong, ...optsSharedUnit})
+		: null;
+	return `${rangeNormal.value}${rangeLong ? `/${rangeLong.value}` : ""}${charSpace}${rangeNormal.unit}`;
+};
+
 Parser.spellComponentCostToFull = function (item, isShortForm) {
 	return Parser._moneyToFull(item, "cost", "costMult", {isShortForm});
 };
@@ -861,19 +966,35 @@ Parser.getDisplayCurrency = function (currency, {isDisplayEmpty = false, styleHi
 		.join(", ");
 };
 
-Parser.itemWeightToFull = function (item, isShortForm) {
+Parser.itemWeightToFull = function (item, {isShortForm = false, isMetricWeight = null} = {}) {
+	isMetricWeight ??= VetoolsConfig.get("localization", "isMetricWeight");
+
 	if (item.weight) {
+		const ptNote = item.weightNote ? ` ${item.weightNote}` : "";
+
+		if (isMetricWeight) {
+			const {asText: ptWeight} = Parser.quantity.getUnitInfo({
+				value: item.weight,
+				unit: Parser.UNT_LBS,
+				isMetricWeight,
+				isShortForm: true,
+				isUseSmallerMetricUnit: true,
+				fnGetRoundedMetric: it => NumberUtil.toFixedNumber(it, 2),
+			});
+			return `${ptWeight}${ptNote}`;
+		}
+
 		// Handle pure integers
-		if (Math.round(item.weight) === item.weight) return `${item.weight} lb.${(item.weightNote ? ` ${item.weightNote}` : "")}`;
+		if (Math.round(item.weight) === item.weight) return `${item.weight} lb.${ptNote}`;
 
 		const integerPart = Math.floor(item.weight);
 
 		// Attempt to render the amount as (a number +) a vulgar
 		const vulgarGlyph = Parser.numberToVulgar(item.weight - integerPart, {isFallbackOnFractional: false});
-		if (vulgarGlyph) return `${integerPart || ""}${vulgarGlyph} lb.${(item.weightNote ? ` ${item.weightNote}` : "")}`;
+		if (vulgarGlyph) return `${integerPart || ""}${vulgarGlyph} lb.${ptNote}`;
 
 		// Fall back on decimal pounds or ounces
-		return `${(item.weight < 1 ? item.weight * 16 : item.weight).toLocaleStringVe()} ${item.weight < 1 ? "oz" : "lb"}.${(item.weightNote ? ` ${item.weightNote}` : "")}`;
+		return `${(item.weight < 1 ? item.weight * 16 : item.weight).toLocaleStringVe()} ${item.weight < 1 ? "oz" : "lb"}.${ptNote}`;
 	}
 	if (item.weightMult) return isShortForm ? `×${item.weightMult}` : `base weight ×${item.weightMult}`;
 	return "";
@@ -1461,22 +1582,6 @@ Parser.UNT_MILES = "miles";
 
 Parser.UNT_CUBIC_FEET = "cubic feet";
 
-Parser.getNormalizedUnit = function (unit) {
-	if (unit == null) return unit;
-
-	unit = unit.toLowerCase().trim();
-
-	switch (unit) {
-		case "inch": case "in.": case "in": case Parser.UNT_INCHES: return Parser.UNT_INCHES;
-		case "foot": case "ft.": case "ft": case Parser.UNT_FEET: return Parser.UNT_FEET;
-		case "yard": case "yd.": case "yd": case Parser.UNT_YARDS: return Parser.UNT_YARDS;
-		case "mile": case "mi.": case "mi": case Parser.UNT_MILES: return Parser.UNT_MILES;
-
-		case "pound": case "pounds": case "lbs.": case "lb.": case "lb": case Parser.UNT_LBS: return Parser.UNT_LBS;
-		default: return unit;
-	}
-};
-
 Parser.SP_DIST_TYPE_TO_FULL = {
 	[Parser.UNT_INCHES]: "Inches",
 	[Parser.UNT_FEET]: "Feet",
@@ -1515,10 +1620,10 @@ Parser.spRangeTypeToIcon = function (range) {
 	return Parser._parse_aToB(Parser.SP_RANGE_TO_ICON, range);
 };
 
-Parser.spRangeToShortHtml = function (range) {
+Parser.spRangeToShortHtml = function (range, {isMetricDistance = null} = {}) {
 	switch (range.type) {
 		case Parser.RNG_SPECIAL: return `<span class="fas fa-fw ${Parser.spRangeTypeToIcon(range.type)} ve-help-subtle" title="Special"></span>`;
-		case Parser.RNG_POINT: return Parser.spRangeToShortHtml._renderPoint(range);
+		case Parser.RNG_POINT: return Parser.spRangeToShortHtml._renderPoint({range, isMetricDistance});
 		case Parser.RNG_LINE:
 		case Parser.RNG_CUBE:
 		case Parser.RNG_CONE:
@@ -1527,10 +1632,10 @@ Parser.spRangeToShortHtml = function (range) {
 		case Parser.RNG_SPHERE:
 		case Parser.RNG_HEMISPHERE:
 		case Parser.RNG_CYLINDER:
-			return Parser.spRangeToShortHtml._renderArea(range);
+			return Parser.spRangeToShortHtml._renderArea({range, isMetricDistance});
 	}
 };
-Parser.spRangeToShortHtml._renderPoint = function (range) {
+Parser.spRangeToShortHtml._renderPoint = function ({range, isMetricDistance}) {
 	const dist = range.distance;
 	switch (dist.type) {
 		case Parser.RNG_SELF:
@@ -1543,24 +1648,35 @@ Parser.spRangeToShortHtml._renderPoint = function (range) {
 		case Parser.UNT_FEET:
 		case Parser.UNT_YARDS:
 		case Parser.UNT_MILES:
-		default:
-			return `${dist.amount} <span class="ve-small">${Parser.getSingletonUnit(dist.type, true)}</span>`;
+		default: {
+			const {value, unit} = Parser.spRangeToShortHtml._getDistanceInfo({distance: dist, isMetricDistance});
+			return `${value} <span class="ve-small">${unit}</span>`;
+		}
 	}
 };
-Parser.spRangeToShortHtml._renderArea = function (range) {
-	const size = range.distance;
-	return `<span class="fas fa-fw ${Parser.spRangeTypeToIcon(Parser.RNG_SELF)} ve-help-subtle" title="Self"></span> ${size.amount}<span class="ve-small">-${Parser.getSingletonUnit(size.type, true)}</span> ${Parser.spRangeToShortHtml._getAreaStyleString(range)}`;
+Parser.spRangeToShortHtml._renderArea = function ({range, isMetricDistance}) {
+	const {value, unit} = Parser.spRangeToShortHtml._getDistanceInfo({distance: range.distance, isMetricDistance});
+	return `<span class="fas fa-fw ${Parser.spRangeTypeToIcon(Parser.RNG_SELF)} ve-help-subtle" title="Self"></span> ${value}<span class="ve-small">-${unit}</span> ${Parser.spRangeToShortHtml._getAreaStyleString(range)}`;
+};
+Parser.spRangeToShortHtml._getDistanceInfo = ({distance, isMetricDistance}) => {
+	return Parser.quantity.getUnitInfo({
+		value: distance.amount,
+		unit: Parser._getSpellDistanceUnitForSingular(distance.type),
+		isShortForm: true,
+		isMetricDistance,
+	});
 };
 Parser.spRangeToShortHtml._getAreaStyleString = function (range) {
 	return `<span class="fas fa-fw ${Parser.spRangeTypeToIcon(range.type)} ve-help-subtle" title="${Parser.spRangeTypeToFull(range.type)}"></span>`;
 };
 
-Parser.spRangeToFull = function (range, {styleHint, isDisplaySelfArea = false} = {}) {
+Parser.spRangeToFull = function (range, {styleHint, isDisplaySelfArea = false, isMetricDistance = null} = {}) {
 	styleHint ||= VetoolsConfig.get("styleSwitcher", "style");
+	isMetricDistance ??= VetoolsConfig.get("localization", "isMetricDistance");
 
 	switch (range.type) {
 		case Parser.RNG_SPECIAL: return Parser.spRangeTypeToFull(range.type);
-		case Parser.RNG_POINT: return Parser.spRangeToFull._renderPoint(range);
+		case Parser.RNG_POINT: return Parser.spRangeToFull._renderPoint({range, isMetricDistance});
 		case Parser.RNG_LINE:
 		case Parser.RNG_CUBE:
 		case Parser.RNG_CONE:
@@ -1569,10 +1685,10 @@ Parser.spRangeToFull = function (range, {styleHint, isDisplaySelfArea = false} =
 		case Parser.RNG_SPHERE:
 		case Parser.RNG_HEMISPHERE:
 		case Parser.RNG_CYLINDER:
-			return Parser.spRangeToFull._renderArea({range, styleHint, isDisplaySelfArea});
+			return Parser.spRangeToFull._renderArea({range, styleHint, isDisplaySelfArea, isMetricDistance});
 	}
 };
-Parser.spRangeToFull._renderPoint = function (range) {
+Parser.spRangeToFull._renderPoint = function ({range, isMetricDistance}) {
 	const dist = range.distance;
 	switch (dist.type) {
 		case Parser.RNG_SELF:
@@ -1585,14 +1701,37 @@ Parser.spRangeToFull._renderPoint = function (range) {
 		case Parser.UNT_FEET:
 		case Parser.UNT_YARDS:
 		case Parser.UNT_MILES:
-		default:
-			return `${dist.amount} ${dist.amount === 1 ? Parser.getSingletonUnit(dist.type) : dist.type}`;
+		default: {
+			return Parser.quantity.getUnitInfo({
+				value: dist.amount,
+				unit: dist.amount === 1 ? Parser._getSpellDistanceUnitForSingular(dist.type) : dist.type,
+				isMetricDistance,
+			}).asText;
+		}
 	}
 };
-Parser.spRangeToFull._renderArea = function ({range, styleHint, isDisplaySelfArea = false}) {
+Parser.spRangeToFull._renderArea = function ({range, styleHint, isDisplaySelfArea = false, isMetricDistance}) {
 	if (styleHint !== "classic" && !isDisplaySelfArea) return "Self";
-	const size = range.distance;
-	return `Self (${size.amount}-${Parser.getSingletonUnit(size.type)}${Parser.spRangeToFull._getAreaStyleString(range)}${range.type === Parser.RNG_CYLINDER ? `${size.amountSecondary != null && size.typeSecondary != null ? `, ${size.amountSecondary}-${Parser.getSingletonUnit(size.typeSecondary)}-high` : ""} cylinder` : ""})`;
+
+	const {amount, type, amountSecondary, typeSecondary} = range.distance;
+	const ptSize = Parser.spRangeToFull._getAreaSize({value: amount, unit: type, isMetricDistance});
+	const ptStyle = Parser.spRangeToFull._getAreaStyleString(range);
+
+	if (range.type !== Parser.RNG_CYLINDER) return `Self (${ptSize}${ptStyle})`;
+
+	const ptHeight = amountSecondary != null && typeSecondary != null
+		? `, ${Parser.spRangeToFull._getAreaSize({value: amountSecondary, unit: typeSecondary, isMetricDistance})}-high`
+		: "";
+	return `Self (${ptSize}${ptStyle}${ptHeight} cylinder)`;
+};
+Parser.spRangeToFull._getAreaSize = ({value, unit, isMetricDistance}) => {
+	const quantityInfo = Parser.quantity.getUnitInfo({
+		value,
+		unit: Parser._getSpellDistanceUnitForSingular(unit),
+		isMetricDistance,
+		pluralMode: Parser.quantity.SINGLE,
+	});
+	return `${quantityInfo.value}-${quantityInfo.unit}`;
 };
 Parser.spRangeToFull._getAreaStyleString = function (range) {
 	switch (range.type) {
@@ -1603,42 +1742,31 @@ Parser.spRangeToFull._getAreaStyleString = function (range) {
 	}
 };
 
-Parser.getSingletonUnit = function (unit, isShort) {
-	if (!unit) return unit;
-	switch (unit) {
-		case Parser.UNT_INCHES:
-			return isShort ? "in." : "inch";
-		case Parser.UNT_FEET:
-			return isShort ? "ft." : "foot";
-		case Parser.UNT_YARDS:
-			return isShort ? "yd." : "yard";
-		case Parser.UNT_MILES:
-			return isShort ? "mi." : "mile";
-		default: {
-			const fromPrerelease = Parser._getSingletonUnit_prereleaseBrew({unit, isShort, brewUtil: PrereleaseUtil});
-			if (fromPrerelease) return fromPrerelease;
+Parser._getSpellDistanceUnitForSingular = function (unit) {
+	if (!unit || unit in Parser.SP_DIST_TYPE_TO_FULL) return unit;
 
-			const fromBrew = Parser._getSingletonUnit_prereleaseBrew({unit, isShort, brewUtil: BrewUtil2});
-			if (fromBrew) return fromBrew;
+	return PrereleaseUtil.getMetaLookup("spellDistanceUnits")?.[unit]?.singular
+		|| BrewUtil2.getMetaLookup("spellDistanceUnits")?.[unit]?.singular
+		|| StrUtil.toSingle(unit);
+};
 
-			if (unit.charAt(unit.length - 1) === "s") return unit.slice(0, -1);
-			return unit;
-		}
+Parser.getInchesToFull = function (inches, {isShort = false, isMetricDistance = null} = {}) {
+	isMetricDistance ??= VetoolsConfig.get("localization", "isMetricDistance");
+	if (isMetricDistance && inches) {
+		return Parser.quantity.getUnitInfo({
+			value: inches,
+			unit: Parser.UNT_INCHES,
+			isMetricDistance,
+			isShortForm: isShort,
+		}).asText;
 	}
-};
 
-Parser._getSingletonUnit_prereleaseBrew = function ({unit, isShort, brewUtil}) {
-	const fromBrew = brewUtil.getMetaLookup("spellDistanceUnits")?.[unit]?.["singular"];
-	if (fromBrew) return fromBrew;
-};
-
-Parser.getInchesToFull = function (inches, {isShort = false} = {}) {
 	const feet = Math.floor(inches / 12);
 	inches = inches % 12;
 
 	return [
-		feet ? `${feet} ${isShort ? `ft.` : !feet ? Parser.getSingletonUnit(Parser.UNT_FEET) : Parser.UNT_FEET}` : null,
-		inches ? `${Parser.numberToVulgar(inches)} ${isShort ? `in.` : !inches ? Parser.getSingletonUnit(Parser.UNT_INCHES) : Parser.UNT_INCHES}` : null,
+		feet ? `${feet} ${isShort ? "ft." : Parser.UNT_FEET}` : null,
+		inches ? `${Parser.numberToVulgar(inches)} ${isShort ? "in." : Parser.UNT_INCHES}` : null,
 	].filter(Boolean)
 		.join(" ");
 };
@@ -1692,9 +1820,9 @@ Parser.DURATION_AMOUNT_TYPES = [
 	"year",
 ];
 
-Parser.spClassesToFull = function (sp, {isTextOnly = false, subclassLookup = {}} = {}) {
+Parser.spClassesToFull = function (sp, {isTextOnly = false} = {}) {
 	const fromSubclassList = Renderer.spell.getCombinedClasses(sp, "fromSubclass");
-	const fromSubclasses = Parser.spSubclassesToFull(fromSubclassList, {isTextOnly, subclassLookup});
+	const fromSubclasses = Parser.spSubclassesToFull(fromSubclassList, {isTextOnly});
 	const fromClassList = Renderer.spell.getCombinedClasses(sp, "fromClassList");
 	return `${Parser.spMainClassesToFull(fromClassList, {isTextOnly})}${fromSubclasses ? `, ${fromSubclasses}` : ""}`;
 };
@@ -1719,7 +1847,7 @@ Parser.spMainClassesToFull = function (fromClassList, {isTextOnly = false, isInc
 		.join(", ") || "";
 };
 
-Parser.spSubclassesToFull = function (fromSubclassList, {isTextOnly = false, isIncludeSource = false, subclassLookup = {}} = {}) {
+Parser.spSubclassesToFull = function (fromSubclassList, {isTextOnly = false, isIncludeSource = false} = {}) {
 	return fromSubclassList
 		.filter(mt => {
 			if (!ExcludeUtil.isInitialised) return true;
@@ -2441,14 +2569,26 @@ Parser.alignmentListToFull = function (alignList) {
 	throw new Error(`Unmapped alignment: ${JSON.stringify(alignList)}`);
 };
 
-Parser.weightToFull = function (lbs, isSmallUnit) {
-	const tons = Math.floor(lbs / 2000);
-	lbs = lbs - (2000 * tons);
+Parser.weightToFull = function (weightLbs, {isSmallUnit = false, isMetricWeight = null} = {}) {
+	isMetricWeight ??= VetoolsConfig.get("localization", "isMetricWeight");
+
+	if (isMetricWeight && weightLbs) {
+		const weightInfoKg = Parser.quantity.getUnitInfo({value: weightLbs, unit: Parser.UNT_LBS, isMetricWeight});
+		const {value, unit, asText} = Math.abs(weightInfoKg.value) >= Parser._KGS_PER_TON
+			? Parser.quantity.getUnitInfo({value: weightInfoKg.value / Parser._KGS_PER_TON, unit: "metric tons", isMetricWeight})
+			: weightInfoKg;
+		return isSmallUnit ? `${value}<span class="ve-small ve-ml-1">${unit}</span>` : asText;
+	}
+
+	const tons = Math.floor(weightLbs / Parser.LBS_PER_TON);
+	weightLbs = weightLbs - (Parser.LBS_PER_TON * tons);
 	return [
 		tons ? `${tons}${isSmallUnit ? `<span class="ve-small ve-ml-1">` : " "}ton${tons === 1 ? "" : "s"}${isSmallUnit ? `</span>` : ""}` : null,
-		lbs ? `${lbs}${isSmallUnit ? `<span class="ve-small ve-ml-1">` : " "}lb.${isSmallUnit ? `</span>` : ""}` : null,
+		weightLbs ? `${weightLbs}${isSmallUnit ? `<span class="ve-small ve-ml-1">` : " "}lb.${isSmallUnit ? `</span>` : ""}` : null,
 	].filter(Boolean).join(", ");
 };
+Parser.LBS_PER_TON = 2_000;
+Parser._KGS_PER_TON = 1_000;
 
 Parser.RARITIES = ["common", "uncommon", "rare", "very rare", "legendary", "artifact"];
 Parser.ITEM_RARITIES = ["none", ...Parser.RARITIES, "varies", "unknown", "unknown (magic)", "other"];
@@ -2670,7 +2810,7 @@ Parser.spClassesToCurrentAndLegacy = function (fromClassList) {
 	const current = [];
 	const legacy = [];
 	fromClassList.forEach(cls => {
-		if ((cls.name === "Artificer" && cls.source === "UAArtificer") || (cls.name === "Artificer (Revisited)" && cls.source === "UAArtificerRevisited")) legacy.push(cls);
+		if (Renderer.spell.isClassReprinted(cls)) legacy.push(cls);
 		else current.push(cls);
 	});
 	return [current, legacy];
@@ -2680,27 +2820,24 @@ Parser.spClassesToCurrentAndLegacy = function (fromClassList) {
  * Build a pair of strings; one with all current subclasses, one with all legacy subclasses
  *
  * @param sp a spell
- * @param subclassLookup Data loaded from `generated/gendata-subclass-lookup.json`. Of the form: `{PHB: {Barbarian: {PHB: {Berserker: "Path of the Berserker"}}}}`
- * @param isIncludeSource
+ * @param [isIncludeSource]
  * @returns {*[]} A two-element array. First item is a string of all the current subclasses, second item a string of
  * all the legacy/superseded subclasses
  */
-Parser.spSubclassesToCurrentAndLegacyFull = function (sp, subclassLookup, {isIncludeSource = false} = {}) {
-	return Parser._spSubclassesToCurrentAndLegacyFull({sp, subclassLookup, prop: "fromSubclass", isIncludeSource});
+Parser.spSubclassesToCurrentAndLegacyFull = function (sp, {isIncludeSource = false} = {}) {
+	return Parser._spSubclassesToCurrentAndLegacyFull({sp, prop: "fromSubclass", isIncludeSource});
 };
 
-Parser.spVariantSubclassesToCurrentAndLegacyFull = function (sp, subclassLookup, {isIncludeSource = false} = {}) {
-	return Parser._spSubclassesToCurrentAndLegacyFull({sp, subclassLookup, prop: "fromSubclassVariant", isIncludeSource});
+Parser.spVariantSubclassesToCurrentAndLegacyFull = function (sp, {isIncludeSource = false} = {}) {
+	return Parser._spSubclassesToCurrentAndLegacyFull({sp, prop: "fromSubclassVariant", isIncludeSource});
 };
 
-Parser._spSubclassesToCurrentAndLegacyFull = ({sp, subclassLookup, prop, isIncludeSource = false}) => {
+Parser._spSubclassesToCurrentAndLegacyFull = ({sp, prop, isIncludeSource = false}) => {
 	const fromSubclass = Renderer.spell.getCombinedClasses(sp, prop);
 	if (!fromSubclass.length) return ["", ""];
 
 	const current = [];
 	const legacy = [];
-	const curNames = new Set();
-	const toCheck = [];
 	fromSubclass
 		.filter(c => {
 			const excludeClass = ExcludeUtil.isExcluded(
@@ -2731,53 +2868,13 @@ Parser._spSubclassesToCurrentAndLegacyFull = ({sp, subclassLookup, prop, isInclu
 			return byName || SortUtil.ascSort(a.class.name, b.class.name);
 		})
 		.forEach(c => {
-			const nm = c.subclass.name;
-			const src = c.subclass.source;
-
 			const toAdd = Parser._spSubclassItem({fromSubclass: c, isTextOnly: false, isIncludeSource});
 
-			const fromLookup = MiscUtil.get(
-				subclassLookup,
-				c.class.source,
-				c.class.name,
-				c.subclass.source,
-				c.subclass.name,
-			);
-
-			if (fromLookup && fromLookup.isReprinted) {
-				legacy.push(toAdd);
-			} else if (SourceUtil.isNonstandardSource(src)) {
-				const cleanName = Parser._spSubclassesToCurrentAndLegacyFull.mapClassShortNameToMostRecent(
-					nm.split("(")[0].trim().split(/v\d+/)[0].trim(),
-				);
-				toCheck.push({"name": cleanName, "ele": toAdd});
-			} else {
-				current.push(toAdd);
-				curNames.add(nm);
-			}
+			if (Renderer.spell.isSubclassReprinted({className: c.class.name, classSource: c.class.source, ...c.subclass})) legacy.push(toAdd);
+			else current.push(toAdd);
 		});
 
-	toCheck.forEach(n => {
-		if (curNames.has(n.name)) {
-			legacy.push(n.ele);
-		} else {
-			current.push(n.ele);
-		}
-	});
-
 	return [current.join(", "), legacy.join(", ")];
-};
-
-/**
- * Get the most recent iteration of a subclass name.
- */
-Parser._spSubclassesToCurrentAndLegacyFull.mapClassShortNameToMostRecent = (shortName) => {
-	switch (shortName) {
-		case "Favored Soul": return "Divine Soul";
-		case "Undying Light": return "Celestial";
-		case "Deep Stalker": return "Gloom Stalker";
-	}
-	return shortName;
 };
 
 Parser.spVariantClassesToCurrentAndLegacy = function (fromVariantClassList) {
@@ -4537,6 +4634,7 @@ Parser.TAG_TO_PROPS = {
 	"vehupgrade": ["vehicleUpgrade"],
 	"item": ["item", "baseitem", "itemGroup", "magicvariant"],
 	"legroup": ["legendaryGroup"],
+	"crochet": ["crochetPattern"],
 };
 Parser.getTagProps = function (tag) {
 	if (Parser.TAG_TO_PROPS[tag]) return Parser.TAG_TO_PROPS[tag];
@@ -4624,56 +4722,201 @@ Parser.NUMBERS_TEENS = ["ten", "eleven", "twelve", "thirteen", "fourteen", "fift
 
 // region Quantity conversion
 Parser.quantity = class {
-	// See MPMB's breakdown: https://old.reddit.com/r/dndnext/comments/6gkuec
-	static MILES_TO_KILOMETRES = 1.6;
-	static FEET_TO_METRES = 0.3; // 5 ft = 1.5 m
-	static YARDS_TO_METRES = 0.9; // (as above)
-	static POUNDS_TO_KILOGRAMS = 0.5; // 2 lb = 1 kg
-	// Other additions
-	static INCHES_TO_CENTIMETERS = 2.5; // 1 in = 2.5 cm
-	static CUBIC_FEET_TO_LITRES = 28; // 1 ft³ = 28 L
+	// TODO(Future; ESModules) convert to consts
+	static INFER = "infer";
+	static SINGLE = "single";
+	static PLURAL = "plural";
+
+	static _UNIT_METAS = {
+		// MPMB's breakdown: https://old.reddit.com/r/dndnext/comments/6gkuec
+		[Parser.UNT_FEET]: {type: "distance", singular: "foot", short: "ft.", metricUnit: "meters", factor: 0.3}, // 5 ft = 1.5 m
+		[Parser.UNT_YARDS]: {type: "distance", singular: "yard", short: "yd.", metricUnit: "meters", factor: 0.9}, // (as above)
+		[Parser.UNT_LBS]: {type: "weight", singular: "pound", plural: "pounds", short: "lb.", metricUnit: "kilograms", factor: 0.5}, // 2 lb = 1 kg
+		// (Derived)
+		"tons": {type: "weight", singular: "ton", short: "tn", metricUnit: "metric tons", factor: 1}, // 2,000 lb = 1,000 kg
+
+		// https://www.aidedd.org/adj/poids-et-mesures/ (in French)
+		[Parser.UNT_INCHES]: {type: "distance", singular: "inch", short: "in.", metricUnit: "centimeters", factor: 2.5}, // 1 in = 2.5 cm
+		[Parser.UNT_MILES]: {type: "distance", singular: "mile", short: "mi.", metricUnit: "kilometers", factor: 1.5}, // 1 mi = 1.5 km
+		[Parser.UNT_CUBIC_FEET]: {type: "volume", singular: "cubic foot", short: "ft³", metricUnit: "liters", factor: 28}, // 1 ft³ = 28 L
+		"ounces": {type: "volume", singular: "ounce", short: "oz.", metricUnit: "centiliters", factor: 3}, // 1 oz = 3 cl
+		"gallons": {type: "volume", singular: "gallon", short: "gal.", metricUnit: "liters", factor: 4}, // 1 gal = 4 L
+		"pints": {type: "volume", singular: "pint", short: "pt.", metricUnit: "liters", factor: 0.5}, // 1 pt = 0.5 L
+		"quarts": {type: "volume", singular: "quart", short: "qt.", metricUnit: "liters", factor: 1}, // 1 qt = 1 L
+		"mph": {type: "distance", short: "mph", metricUnit: "km/h", factor: 1.5},
+
+		"centimeters": {type: "distance", singular: "centimeter", short: "cm"},
+		"meters": {type: "distance", singular: "meter", short: "m"},
+		"kilometers": {type: "distance", singular: "kilometer", short: "km", smallerUnit: "meters", smallerUnitFactor: 1_000},
+		"grams": {type: "weight", singular: "gram", short: "g"},
+		"kilograms": {type: "weight", singular: "kilogram", short: "kg", smallerUnit: "grams", smallerUnitFactor: 1_000},
+		"metric tons": {type: "weight", singular: "metric ton", short: "t"},
+		"liters": {type: "volume", singular: "liter", short: "L"},
+		"centiliters": {type: "volume", singular: "centiliter", short: "cl"},
+		"km/h": {type: "distance", short: "km/h"},
+	};
+
+	static _UNIT_ALIASES = Object.fromEntries(
+		Object.entries(this._UNIT_METAS)
+			.flatMap(
+				([unit, {singular, plural, short}]) => [unit, singular, plural, short]
+					.filter(Boolean)
+					.map(alias => [this._getUnitKey(alias), unit]),
+			),
+	);
+
+	/* -------------------------------------------- */
+
+	static _UnitInfo = class {
+		constructor ({value, unit}) {
+			this.value = value;
+			this.unit = unit;
+		}
+
+		get asText () { return this.unit ? `${this.value} ${this.unit}` : `${this.value}`; }
+	};
+
+	/* -------------------------------------------- */
+
+	static _getUnitKey (unit) { return unit.toLowerCase().trim().replace(/\.$/, ""); }
+
+	static getNormalizedUnit (unit) {
+		if (unit == null) return unit;
+		const key = this._getUnitKey(unit);
+		return this._UNIT_ALIASES[key] || unit.toLowerCase().trim();
+	}
+
+	static getUnitPlural (unit) {
+		const unitNormalized = this.getNormalizedUnit(unit);
+
+		const unitMeta = this._UNIT_METAS[unitNormalized];
+		if (!unitMeta) return unit;
+
+		return unitMeta.plural ?? unitNormalized;
+	}
+
+	static getUnitText ({unit, isShortForm = false, pluralMode = this.SINGLE}) {
+		const unitNormalized = this.getNormalizedUnit(unit);
+
+		const unitMeta = this._UNIT_METAS[unitNormalized];
+		if (!unitMeta) return unit;
+
+		if (isShortForm) return unitMeta.short;
+		if (pluralMode === this.PLURAL) return this.getUnitPlural(unitNormalized);
+		return unitMeta.singular ?? unitNormalized;
+	}
+
+	static _UNIT_TYPE_TO_CONFIG_KEY = {
+		distance: "isMetricDistance",
+		weight: "isMetricWeight",
+		volume: "isMetricVolume",
+	};
 
 	/**
-	 * @param {number} originalValue
-	 * @param {string} originalUnit
-	 * @param {?boolean} toFixed
+	 * @param {object} opts
+	 * @param opts.value
+	 * @param opts.unit
+	 * @param {?boolean} [opts.isMetricDistance]
+	 * @param {?boolean} [opts.isMetricWeight]
+	 * @param {?boolean} [opts.isMetricVolume]
+	 * @param {boolean} [opts.isShortForm]
+	 * @param {"infer" | "single"| "plural"} [opts.pluralMode]
+	 * @param {boolean} [opts.isToVulgar]
+	 * @param {boolean} [opts.isUseSmallerMetricUnit]
+	 * @param {?function} [opts.fnGetRoundedMetric]
 	 */
-	static getMetricNumber ({originalValue, originalUnit, toFixed = null}) {
-		if (originalValue == null || isNaN(originalValue)) return originalValue;
+	static getUnitInfo (
+		{
+			value,
+			unit,
+			isMetricDistance = null,
+			isMetricWeight = null,
+			isMetricVolume = null,
+			isShortForm = false,
+			pluralMode = this.INFER,
+			isToVulgar = false,
+			isUseSmallerMetricUnit = false,
+			fnGetRoundedMetric = null,
+		},
+	) {
+		if (value == null) return new this._UnitInfo({value, unit});
 
-		originalValue = Number(originalValue);
-		if (!originalValue) return originalValue;
+		let valueOut = Number(value);
+		if (Number.isNaN(valueOut)) return new this._UnitInfo({value, unit});
 
-		let out = null;
-		switch (Parser.getNormalizedUnit(originalUnit)) {
-			case Parser.UNT_INCHES: out = originalValue * this.INCHES_TO_CENTIMETERS; break;
-			case Parser.UNT_FEET: out = originalValue * this.FEET_TO_METRES; break;
-			case Parser.UNT_YARDS: out = originalValue * this.YARDS_TO_METRES; break;
-			case Parser.UNT_MILES: out = originalValue * this.MILES_TO_KILOMETRES; break;
-			case Parser.UNT_LBS: out = originalValue * this.POUNDS_TO_KILOGRAMS; break;
-			case Parser.UNT_CUBIC_FEET: out = originalValue * this.CUBIC_FEET_TO_LITRES; break;
-			default: return originalValue;
+		const unitMeta = this._UNIT_METAS[this.getNormalizedUnit(unit)];
+		if (!unitMeta) return new this._UnitInfo({value, unit});
+
+		const optsMetric = {isMetricDistance, isMetricWeight, isMetricVolume};
+		const configKey = this._UNIT_TYPE_TO_CONFIG_KEY[unitMeta.type];
+		const isUseMetricUnits = optsMetric[configKey] ?? VetoolsConfig.get("localization", configKey);
+
+		let unitOut = unit;
+		const isConvertToMetric = isUseMetricUnits && !!unitMeta.metricUnit;
+		if (isConvertToMetric) {
+			valueOut *= unitMeta.factor;
+			unitOut = unitMeta.metricUnit;
+
+			const unitMetaMetric = this._UNIT_METAS[unitOut];
+			if (isUseSmallerMetricUnit && unitMetaMetric.smallerUnit && valueOut && Math.abs(valueOut) < 1) {
+				valueOut *= unitMetaMetric.smallerUnitFactor;
+				unitOut = unitMetaMetric.smallerUnit;
+			}
+			valueOut = fnGetRoundedMetric
+				? fnGetRoundedMetric(valueOut)
+				: Number(valueOut.toPrecision(9));
 		}
-		if (toFixed != null) return NumberUtil.toFixedNumber(out, toFixed);
-		return out;
+
+		if (pluralMode === this.INFER) {
+			const isPlural = isConvertToMetric ? valueOut > 1 : valueOut !== 1;
+			pluralMode = isPlural ? this.PLURAL : this.SINGLE;
+		}
+
+		return new this._UnitInfo({
+			value: isToVulgar && !isUseMetricUnits ? Parser.numberToVulgar(valueOut) : valueOut,
+			unit: this.getUnitText({
+				unit: unitOut,
+				isShortForm,
+				pluralMode,
+			}),
+		});
+	}
+
+	/* -------------------------------------------- */
+
+	/**
+	 * @param {object} opts
+	 * @param {number} opts.originalValue
+	 * @param {string} opts.originalUnit
+	 * @param {?number} [opts.isToFixed]
+	 */
+	static getMetricNumber ({originalValue, originalUnit, isToFixed = null}) {
+		if (originalValue == null) return originalValue;
+
+		const value = Number(originalValue);
+		if (Number.isNaN(value)) return originalValue;
+
+		const {factor} = this._UNIT_METAS[this.getNormalizedUnit(originalUnit)] ?? {};
+		if (factor == null) return value;
+
+		const metricValue = value * factor;
+		return isToFixed == null ? metricValue : NumberUtil.toFixedNumber(metricValue, isToFixed);
 	}
 
 	/**
-	 * @param {number} originalValue
-	 * @param {boolean} isShortForm
-	 * @param {isPlural} isShortForm
+	 * @param {object} opts
+	 * @param {string} opts.originalUnit
+	 * @param {boolean} [opts.isShortForm]
+	 * @param {"single"| "plural"} [opts.pluralMode]
 	 */
-	static getMetricUnit ({originalUnit, isShortForm = false, isPlural = true}) {
-		switch (Parser.getNormalizedUnit(originalUnit)) {
-			case Parser.UNT_INCHES: return isShortForm ? "cm" : `centimeter`[isPlural ? "toPlural" : "toString"]();
-			case Parser.UNT_FEET: return isShortForm ? "m" : `meter`[isPlural ? "toPlural" : "toString"]();
-			case Parser.UNT_YARDS: return isShortForm ? "m" : `meter`[isPlural ? "toPlural" : "toString"]();
-			case Parser.UNT_MILES: return isShortForm ? "km" : `kilometer`[isPlural ? "toPlural" : "toString"]();
-			case Parser.UNT_LBS: return isShortForm ? "kg" : `kilogram`[isPlural ? "toPlural" : "toString"]();
-			case Parser.UNT_CUBIC_FEET: return isShortForm ? "L" : `liter`[isPlural ? "toPlural" : "toString"]();
-			default: return originalUnit;
-		}
+	static getMetricUnit ({originalUnit, isShortForm = false, pluralMode = this.SINGLE}) {
+		const {metricUnit} = this._UNIT_METAS[this.getNormalizedUnit(originalUnit)] ?? {};
+		if (!metricUnit) return originalUnit;
+
+		return this.getUnitText({unit: metricUnit, isShortForm, pluralMode});
 	}
+
+	/* -------------------------------------------- */
 
 	static _MM_PER_INCHES = 25.4;
 

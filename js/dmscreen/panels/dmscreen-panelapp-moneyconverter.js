@@ -155,7 +155,10 @@ export class MoneyConverter extends DmScreenPanelAppBase {
 				});
 			}
 
-			iptOut.vee.val(`${outParts.join("; ")}${totalWeight ? ` (${totalWeight.toLocaleStringVe()} lb.)` : ""}`);
+			const weight = totalWeight
+				? Parser.quantity.getUnitInfo({value: totalWeight, unit: Parser.UNT_LBS, isShortForm: true, isUseSmallerMetricUnit: true})
+				: null;
+			iptOut.vee.val(`${outParts.join("; ")}${weight ? ` (${weight.value.toLocaleStringVe()} ${weight.unit})` : ""}`);
 
 			board.doSaveStateDebounced();
 		};

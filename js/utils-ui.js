@@ -7111,3 +7111,4 @@ globalThis.InputUiUtil = InputUiUtil;
 globalThis.DragReorderUiUtil = DragReorderUiUtil;
 globalThis.BaseComponent = BaseComponent;
 globalThis.ComponentUiUtil = ComponentUiUtil;
+globalThis.SettingsUtil = SettingsUtil;

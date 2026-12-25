@@ -154,11 +154,11 @@
 				position: fixed;
 				z-index: vars.$z-card-viewer;
 				inset: 0;
-				width: 100dvw;
-				height: 100dvh;
+				width: 100svw;
+				height: 100svh;
 
 				&--visible {
-					box-shadow: inset 0 0 100dvh 100dvh #0008;
+					box-shadow: inset 0 0 100svh 100svh #0008;
 					transition: box-shadow $time-intro;
 				}
 			}
@@ -265,8 +265,8 @@
 
 			&img-card {
 				z-index: 0;
-				max-height: 50dvh;
-				max-width: 60dvw;
+				max-height: 50svh;
+				max-width: 60svw;
 				backface-visibility: hidden;
 			}
 
@@ -328,7 +328,7 @@
 					}
 				}
 
-				width: min(30dvw, 360px);
+				width: min(30svw, 360px);
 				margin-left: 50px;
 				scale: 0;
 
@@ -341,7 +341,7 @@
 			}
 
 			&wrp-desc {
-				max-height: 75dvh;
+				max-height: 75svh;
 				border-top: 3px solid vars.$rgb-name-red;
 				border-bottom: 3px solid vars.$rgb-name-red;
 				background-color: #e5c4ba;

@@ -1,4 +1,4 @@
-"use strict";
+import {RenderObjects} from "./render-objects.js";
 
 class ObjectsSublistManager extends SublistManager {
 	static _getRowTemplate () {

@@ -1,6 +1,4 @@
-"use strict";
-
-class RenderEncounters {
+export class RenderEncounters {
 	static getRenderedEncounterTable (ent) {
 		return veT`
 		${Renderer.utils.getBorderTr()}

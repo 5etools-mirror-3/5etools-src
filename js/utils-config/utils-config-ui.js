@@ -64,6 +64,9 @@ export class ConfigUi {
 			isHeaderBorder: true,
 			overlayColor: "transparent",
 			hasFooter: true,
+			cbClose: () => {
+				if (VetoolsConfig.isReloadRequired()) VetoolsConfig.doReload();
+			},
 		});
 
 		ui.render(eleModalInner);

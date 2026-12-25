@@ -1,4 +1,3 @@
-// TODO this replaces `generate-subclass-lookup.js` in effect
 // TODO make a system for generating the same data on homebrew docs
 
 import fs from "fs";

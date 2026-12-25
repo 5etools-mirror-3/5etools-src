@@ -41,8 +41,6 @@ export class SpellBuilder extends BuilderBase {
 			pFnGetFluff: Renderer.spell.pGetFluff.bind(Renderer.spell),
 		});
 
-		this._subclassLookup = {};
-
 		this._renderOutputDebounced = MiscUtil.debounce(() => this._renderOutput(), 50);
 	}
 
@@ -81,7 +79,10 @@ export class SpellBuilder extends BuilderBase {
 	}
 
 	async _pInit () {
-		this._subclassLookup = await DataUtil.class.pGetSubclassLookup();
+		await Promise.all([
+			DataUtil.class.pGetClassLookup(),
+			DataUtil.class.pGetSubclassLookup(),
+		]);
 	}
 
 	_getInitialState () {
@@ -1277,7 +1278,7 @@ export class SpellBuilder extends BuilderBase {
 		// Make a copy of the spell, and add the data that would be displayed in the spells page
 		const procSpell = MiscUtil.copy(this._state);
 		Renderer.spell.initBrewSources(procSpell);
-		tblSpell.vee.appends(RenderSpells.getRenderedSpell(procSpell, {subclassLookup: this._subclassLookup, isSkipExcludesRender: true}));
+		tblSpell.vee.appends(RenderSpells.getRenderedSpell(procSpell, {isSkipExcludesRender: true}));
 
 		// Info
 		const tblInfo = veT`<table class="ve-w-100 ve-stats"></table>`.vee.appendTo(infoTab.wrpTab);

@@ -1,6 +1,4 @@
-"use strict";
-
-class RenderVehicles {
+export class RenderVehicles {
 	static getRenderedVehicle (vehicle) {
 		return veT`${Renderer.utils.getBorderTr()}
 		${Renderer.vehicle.getRenderedString(vehicle)}

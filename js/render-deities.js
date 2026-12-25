@@ -1,6 +1,4 @@
-"use strict";
-
-class RenderDeities {
+export class RenderDeities {
 	static getRenderedDeity (deity) {
 		return veT`
 			${Renderer.utils.getBorderTr()}

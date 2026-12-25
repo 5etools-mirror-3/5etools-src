@@ -1,4 +1,4 @@
-"use strict";
+import {RenderVehicles} from "./render-vehicles.js";
 
 class VehiclesSublistManager extends SublistManager {
 	static _getRowTemplate () {

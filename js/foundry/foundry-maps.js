@@ -87,6 +87,7 @@ export class CorpusMapImageExtractor {
 			corpusType,
 			source,
 			chapterInfo,
+			ixChapter,
 		},
 	) {
 		if (entry.id && entry.name) entryIdToName[entry.id] = entry.name;
@@ -111,6 +112,7 @@ export class CorpusMapImageExtractor {
 		// Add chapter name for importers, etc. (particularly, folder naming)
 		if (chapterInfo) {
 			mapEntry._chapterName = `${Parser.bookOrdinalToAbv(chapterInfo.ordinal, {isPlainText: true})}${chapterInfo.name || "(Unnamed Chapter)"}`;
+			mapEntry._chapterIndex = ixChapter;
 		}
 
 		// Add the last entry name, to be used later
@@ -194,6 +196,7 @@ export class CorpusMapImageExtractor {
 							corpusType,
 							source: head.source,
 							chapterInfo: head.contents?.[ixCh],
+							ixChapter: ixCh,
 						});
 						return obj;
 					},

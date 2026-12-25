@@ -848,12 +848,32 @@ export class BookUtil {
 		</div>`.vee.appendTo(document.body);
 	}
 
+	static _doHighlightSearchTerm (term) {
+		const re = new RegExp(`(${RegExp.escape(term)})`, "gi");
+
+		const termLower = term.toLowerCase();
+
+		veEs(`#pagecontent`)
+			.vee.getTextNodes(node => node.nodeValue.toLowerCase().includes(termLower))
+			.forEach(node => {
+				node.replaceWith(
+					...node.nodeValue.split(re)
+						.map((part, i) => (
+							i % 2
+								? veE({tag: "span", clazz: "ve-highlight", txt: part, attrs: {"data-tmp-book-highlight": "true"}})
+								: document.createTextNode(part)
+						)),
+				);
+			});
+	}
+
 	static _showSearchBox (indexData, bookId, isPageMode) {
-		veEm(`span.temp`)
+		veEm(`[data-tmp-book-highlight="true"]`)
 			.forEach(ele => {
 				const eleParent = ele.vee.parent();
 				while (ele.firstChild) eleParent.insertBefore(ele.firstChild, ele);
 				ele.remove();
+				eleParent.normalize();
 			});
 		BookUtil._lastHighlight = null;
 		if (BookUtil._findAll) BookUtil._findAll.remove();
@@ -923,28 +943,13 @@ export class BookUtil {
 							const lnkPreview = veT`<a href="#${BookUtil.Search.getResultHash(bookId, foundEntryInfo)}"></a>`
 								.vee.appendTo(row);
 
-							const re = new RegExp(RegExp.escape(foundEntryInfo.term), "gi");
-
 							lnkPreview.vee.onn("click", () => {
 								BookUtil._handleCheckReNav(lnkPreview);
 
 								setTimeout(() => {
 									if (BookUtil._lastHighlight === null || BookUtil._lastHighlight !== foundEntryInfo.term.toLowerCase()) {
-										BookUtil._lastHighlight = foundEntryInfo.term;
-										const searchTerm = foundEntryInfo.term.toLowerCase().trim();
-										veEs(`#pagecontent`)
-											.vee.findAll(`p, li, td, a`)
-											.filter(ele => {
-												const matchingNodes = Array.from(ele.childNodes)
-													.filter(eleChild => eleChild.nodeType === Node.TEXT_NODE)
-													.filter(eleChild => eleChild.nodeValue.toLowerCase().trim().includes(`${searchTerm}`));
-												return !!matchingNodes.length;
-											})
-											.forEach(ele => {
-												ele.vee.html(
-													ele.vee.html().replace(re, "<span class='temp ve-highlight'>$&</span>"),
-												);
-											});
+										BookUtil._lastHighlight = foundEntryInfo.term.toLowerCase();
+										BookUtil._doHighlightSearchTerm(foundEntryInfo.term);
 									}
 								}, 15);
 							});
@@ -1201,9 +1206,11 @@ BookUtil.Search = class {
 		if (isPageMode && !out.length) {
 			const [closestPrevPage, closestNextPage] = BookUtil.Search._getClosestPages(toSearch, term);
 
+			const closestPage = closestPrevPage ?? closestNextPage;
+			if (closestPage == null) return out;
+
 			toSearch.forEach((section, i) => {
-				BookUtil.Search._searchEntriesFor(i, out, closestPrevPage, section, true);
-				if (closestNextPage !== closestPrevPage) BookUtil.Search._searchEntriesFor(i, out, closestNextPage, section, true);
+				BookUtil.Search._searchEntriesFor(i, out, closestPage, section, true);
 			});
 		}
 
@@ -1341,17 +1348,17 @@ BookUtil.Search = class {
 	}
 
 	static _getClosestPages (toSearch, targetPage) {
-		let closestBelow = Number.MIN_SAFE_INTEGER;
-		let closestAbove = Number.MAX_SAFE_INTEGER;
+		let closestBelow = null;
+		let closestAbove = null;
 
 		const walker = MiscUtil.getWalker({keyBlocklist: MiscUtil.GENERIC_WALKER_ENTRIES_KEY_BLOCKLIST});
 		walker.walk(
 			toSearch,
 			{
 				object: (obj) => {
-					if (obj.page) {
-						if (obj.page <= targetPage) closestBelow = Math.max(closestBelow, obj.page);
-						if (obj.page >= targetPage) closestAbove = Math.min(closestAbove, obj.page);
+					if (BookUtil.Search._isNamedEntry(obj) && obj.page != null) {
+						if (obj.page <= targetPage && (closestBelow == null || obj.page > closestBelow)) closestBelow = obj.page;
+						if (obj.page >= targetPage && (closestAbove == null || obj.page < closestAbove)) closestAbove = obj.page;
 					}
 					return obj;
 				},

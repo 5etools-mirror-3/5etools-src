@@ -669,6 +669,7 @@ export class BrewUtil2Base {
 				out._brewStatus = metaIndex[out.name]?.s || "ready";
 				out._brewIsPartnered = !!metaIndex[out.name]?.p;
 				out._brewEdition = metaIndex[out.name]?.e === 0 ? SITE_STYLE__CLASSIC : SITE_STYLE__ONE;
+				out._brewIsAi = !!metaIndex[out.name]?.ai;
 				out._brewPropDisplayName = this.getPropDisplayName(out.dirProp);
 
 				return out;

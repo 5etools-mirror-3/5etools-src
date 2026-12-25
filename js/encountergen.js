@@ -1,3 +1,4 @@
+import {RenderEncounters} from "./render-encounters.js";
 import {TableListPage} from "./tablepage.js";
 
 class EncountersPage extends TableListPage {

@@ -31,6 +31,10 @@ class _ConfigSettingBase {
 
 	setGroupId (groupId) { this._groupId = groupId; }
 
+	getConfigId () { return this._configId; }
+
+	isReloadRequired () { return this._isReloadRequired; }
+
 	/* -------------------------------------------- */
 
 	render (rdState, wrpRows) {

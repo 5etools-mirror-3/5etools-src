@@ -1,3 +1,4 @@
+import {RenderNames} from "./render-names.js";
 import {TableListPage} from "./tablepage.js";
 
 class NamesPage extends TableListPage {

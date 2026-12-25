@@ -587,7 +587,7 @@ class PageFilterSpells extends PageFilterBase {
 	}
 
 	async _pPopulateBoxOptions (opts) {
-		await SourceUtil.pInitSubclassReprintLookup();
+		await DataUtil.class.pGetSubclassLookup();
 
 		opts.filters = [
 			this._sourceFilter,

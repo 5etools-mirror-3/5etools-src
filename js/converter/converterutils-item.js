@@ -69,7 +69,8 @@ export class ChargeTag {
 		if (!mCharges) return;
 
 		const ix = mCharges.index;
-		obj.charges = isNaN(Number(mCharges[1])) ? mCharges[1] : Number(mCharges[1]);
+		const charges = Number(mCharges[1]);
+		obj.charges = Number.isNaN(charges) ? mCharges[1] : charges;
 
 		if (opts.cbInfo) {
 			const ixMin = Math.max(0, ix - 10);

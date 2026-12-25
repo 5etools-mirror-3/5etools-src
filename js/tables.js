@@ -1,4 +1,4 @@
-"use strict";
+import {RenderTables} from "./render-tables.js";
 
 class TablesSublistManager extends SublistManager {
 	constructor () {

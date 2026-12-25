@@ -82,7 +82,7 @@ export class GetBrewUi {
 			});
 			this._miscFilter = new Filter({
 				header: "Miscellaneous",
-				items: ["Loaded", "Partnered", "Sample"],
+				items: ["Contains AI", "Loaded", "Partnered", "Sample"],
 				deselFn: it => ["Loaded", "Sample"].includes(it),
 			});
 		}
@@ -91,6 +91,7 @@ export class GetBrewUi {
 			brewInfo._fMisc = [];
 			if (brewInfo._brewAuthor && brewInfo._brewAuthor.toLowerCase().startsWith("sample -")) brewInfo._fMisc.push("Sample");
 			if (brewInfo.sources?.some(ab => ab.startsWith(Parser.SRC_UA_ONE_PREFIX))) brewInfo._fMisc.push("One D&D");
+			if (brewInfo._brewIsAi) brewInfo._fMisc.push("Contains AI");
 			if (brewInfo._brewIsPartnered) brewInfo._fMisc.push("Partnered");
 			if (brewInfo._brewIsLoaded) brewInfo._fMisc.push("Loaded");
 		}

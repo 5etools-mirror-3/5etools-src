@@ -1,6 +1,4 @@
-"use strict";
-
-class RenderTrapsHazards {
+export class RenderTrapsHazards {
 	static getRenderedTrapHazard (ent) {
 		const styleHint = VetoolsConfig.get("styleSwitcher", "style");
 

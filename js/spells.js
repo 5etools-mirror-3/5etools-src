@@ -256,10 +256,10 @@ class SpellsPage extends ListPageMultiSource {
 					},
 					_subclasses: {
 						name: "Subclasses",
-						transform: (sp, additionalData) => {
+						transform: (sp) => {
 							const fromSubclass = Renderer.spell.getCombinedClasses(sp, "fromSubclass");
 							if (!fromSubclass.length) return "";
-							const [current] = Parser.spSubclassesToCurrentAndLegacyFull(sp, additionalData.subclassLookup, {isIncludeSource: true});
+							const [current] = Parser.spSubclassesToCurrentAndLegacyFull(sp, {isIncludeSource: true});
 							return current;
 						},
 					},
@@ -275,14 +275,7 @@ class SpellsPage extends ListPageMultiSource {
 			compSettings: new SpellsPageSettingsManager(),
 		});
 
-		this._subclassLookup = {};
 		this._bookViewLastOrder = null;
-	}
-
-	async _pGetTableViewAdditionalData () {
-		return {
-			subclassLookup: await DataUtil.class.pGetSubclassLookup(),
-		};
 	}
 
 	get _bindOtherButtonsOptions () {
@@ -366,12 +359,7 @@ class SpellsPage extends ListPageMultiSource {
 	_tabTitleStats = "Spell";
 
 	_renderStats_doBuildStatsTab ({ent}) {
-		this._pgContent.vee.empty().vee.appends(RenderSpells.getRenderedSpell(ent, {subclassLookup: this._subclassLookup, settings: this._compSettings.getValues()}));
-	}
-
-	async _pOnLoad_pPreDataLoad () {
-		const subclassLookup = await DataUtil.class.pGetSubclassLookup();
-		Object.assign(this._subclassLookup, subclassLookup);
+		this._pgContent.vee.empty().vee.appends(RenderSpells.getRenderedSpell(ent, {settings: this._compSettings.getValues()}));
 	}
 
 	async _pOnLoad_pPreDataAdd () {

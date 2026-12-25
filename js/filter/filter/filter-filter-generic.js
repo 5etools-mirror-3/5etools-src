@@ -257,7 +257,7 @@ export class Filter extends FilterBase {
 		const pt = Object.entries(this._state)
 			.filter(([k]) => !k.startsWith("_"))
 			.filter(([, v]) => v)
-			.map(([k, v]) => `${v === PILL_STATE__NO ? "!" : ""}${FilterUtils.getEscapedPipes(k)}`)
+			.map(([k, v]) => `${v === PILL_STATE__NO ? "!" : ""}${FilterUtils.getEscapedFilterValue(k)}`)
 			.join(";")
 			.toLowerCase();
 

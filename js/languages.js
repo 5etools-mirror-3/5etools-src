@@ -1,4 +1,4 @@
-"use strict";
+import {RenderLanguages} from "./render-languages.js";
 
 class LanguagesSublistManager extends SublistManager {
 	static _getRowTemplate () {

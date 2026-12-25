@@ -8,6 +8,8 @@ export class VetoolsConfig {
 
 	static _CONFIG = null;
 
+	static _CACHE_RELOAD_REQUIRED_VALUES_INITIAL = null;
+
 	static _init () {
 		if (this._CONFIG) return;
 
@@ -18,6 +20,8 @@ export class VetoolsConfig {
 
 		SETTINGS_GROUPS
 			.forEach(settingsGroup => settingsGroup.mutVerify(this._CONFIG));
+
+		this._CACHE_RELOAD_REQUIRED_VALUES_INITIAL = MiscUtil.copyFast(this._getReloadRequiredValues());
 	}
 
 	/* -------------------------------------------- */
@@ -40,6 +44,26 @@ export class VetoolsConfig {
 	}
 
 	static _saveThrottled = MiscUtil.throttle(this._save.bind(this), 50);
+
+	/* -------------------------------------------- */
+
+	static _getReloadRequiredValues () {
+		return SETTINGS_GROUPS
+			.map(group => (
+				group.getReloadRequiredConfigIds()
+					.map(configId => this.get(group.groupId, configId))
+			));
+	}
+
+	static isReloadRequired () {
+		this._init();
+		return !CollectionUtil.deepEquals(this._CACHE_RELOAD_REQUIRED_VALUES_INITIAL, this._getReloadRequiredValues());
+	}
+
+	static doReload () {
+		this._saveThrottled.flush();
+		location.reload();
+	}
 
 	/* -------------------------------------------- */
 

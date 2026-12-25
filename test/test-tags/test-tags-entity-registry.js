@@ -99,7 +99,11 @@ export class TagTestUrlLookup {
 
 			// Non-search-indexed entities
 			"itemProperty",
+			"itemType",
 			"citation",
+			"encounterShape",
+			"gems",
+			"artObjects",
 		]) {
 			[
 				...(await DataLoader.pCacheAndGetAllSite(prop)),
@@ -218,9 +222,7 @@ export class TagTestUrlLookup {
 	getEncodedProxy (uid, tag, prop = null) {
 		prop ||= Parser.getTagProps(tag)[0];
 		const unpacked = DataUtil.proxy.unpackUid(prop, uid, tag);
-		const hashBuilder = UrlUtil.URL_TO_HASH_BUILDER[prop];
-		if (!hashBuilder) throw new Error(`No hash builder found for prop "${prop}"!`);
-		const hash = hashBuilder(unpacked);
+		const hash = UrlUtil.getHashBuilder(prop)(unpacked);
 		return `${Renderer.tag.getPage(tag) || prop}#${hash}`.toLowerCase().trim();
 	}
 

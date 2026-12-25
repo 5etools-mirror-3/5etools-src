@@ -1,6 +1,4 @@
-"use strict";
-
-class RenderVariantRules {
+export class RenderVariantRules {
 	static getRenderedVariantRule (rule) {
 		const cpy = MiscUtil.copy(rule);
 		delete cpy.name;

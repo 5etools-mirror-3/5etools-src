@@ -1,4 +1,5 @@
 import {DeckSpreads} from "./decks/decks-spreads.js";
+import {RenderDecks} from "./render-decks.js";
 
 class DecksSublistManager extends SublistManager {
 	static _getRowTemplate () {

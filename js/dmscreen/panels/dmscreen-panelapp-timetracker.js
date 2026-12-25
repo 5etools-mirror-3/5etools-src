@@ -2748,7 +2748,7 @@ class TimeTrackerRoot_Calendar extends TimeTrackerComponent {
 				try {
 					await panelApp.pDoLoadEncounter({entityInfos, encounterInfo});
 				} catch (e) {
-					JqueryUtil.doToast({type: "error", content: `Failed to add encounter! ${VeCt.STR_SEE_CONSOLE}`});
+					JqueryUtil.doToast({type: "danger", content: `Failed to add encounter! ${VeCt.STR_SEE_CONSOLE}`});
 					throw e;
 				}
 				JqueryUtil.doToast({type: "success", content: "Encounter added to Initiative Tracker."});

@@ -61,6 +61,9 @@ class _PageGeneratorBlocklist extends PageGeneratorGeneric {
 
 	_scripts = [
 		"blocklist-ui.js",
+	];
+
+	_scriptsModules = [
 		"blocklist.js",
 	];
 }
@@ -80,7 +83,7 @@ class _PageGeneratorChangelog extends PageGeneratorGeneric {
 		"utils-changelog.js",
 	];
 
-	_scripts = [
+	_scriptsModules = [
 		"changelog.js",
 	];
 }
@@ -287,7 +290,7 @@ class _PageGeneratorMakecards extends PageGeneratorGeneric {
 		"filter-optionalfeatures.js",
 	];
 
-	_scripts = [
+	_scriptsModules = [
 		"makecards.js",
 	];
 }
@@ -315,7 +318,7 @@ class _PageGeneratorPrivacyPolicy extends PageGeneratorGeneric {
 	_pageTitle = "Privacy Policy";
 	_navbarDescription = `Just click "Accept."`;
 
-	_scripts = [
+	_scriptsModules = [
 		"privacy-policy.js",
 	];
 }

@@ -1,6 +1,4 @@
-"use strict";
-
-class RenderLanguages {
+export class RenderLanguages {
 	static getRenderedLanguage (it) {
 		return veT`${Renderer.utils.getBorderTr()}
 		${Renderer.language.getRenderedString(it)}

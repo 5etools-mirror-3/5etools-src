@@ -91,7 +91,7 @@ class PageFilterBestiary extends PageFilterBase {
 			displayFn: Parser.sizeAbvToFull,
 			itemSortFn: null,
 		});
-		const optsSpeedFilter = {minFeet: 30, maxFeet: 30, suffix: " ft"};
+		const optsSpeedFilter = {minFeet: 30, maxFeet: 30};
 		this._speedFilter = FilterCommon.getSpeedFilter(optsSpeedFilter);
 		this._speedTypeFilter = new Filter({header: "Speed Type", items: [...Parser.SPEED_MODES, "hover"], displayFn: StrUtil.uppercaseFirst});
 		this._speedFilterWalk = FilterCommon.getSpeedFilter({...optsSpeedFilter, header: "Walk"});

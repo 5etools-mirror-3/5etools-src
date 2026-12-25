@@ -5,6 +5,8 @@ export class EntityFileHandlerItems extends EntityFileHandlerBase {
 		"baseitem",
 		"item",
 		"itemGroup",
+		"itemProperty",
+		"itemType",
 		"magicvariant",
 	];
 
@@ -73,10 +75,11 @@ export class EntityFileHandlerItems extends EntityFileHandlerBase {
 		});
 	}
 
-	_checkRoot (file, root, name, source) {
+	_checkRoot ({file, root, name, source, tag}) {
 		if (!root) return;
 
 		this._testSrd(file, root);
+		this._testReprintedAs(file, root, tag);
 
 		if (root.attachedSpells) {
 			this._checkArrayItemsExist({file, name, source, arr: Renderer.item.getFlatAttachedSpells(root), prop: "attachedSpells", tag: "spell"});
@@ -141,8 +144,9 @@ export class EntityFileHandlerItems extends EntityFileHandlerBase {
 
 	async _pDoTestEntity ({filePath, fileState, ent, prop, propPrefixed}) {
 		const source = SourceUtil.getEntitySource(ent);
+		const tag = Parser.getPropTag(prop);
 
-		this._checkRoot(filePath, ent, ent.name, source);
-		if (ent.inherits) this._checkRoot(filePath, ent.inherits, `${ent.name} (inherits)`, source);
+		this._checkRoot({file: filePath, root: ent, name: ent.name, source, tag});
+		if (ent.inherits) this._checkRoot({file: filePath, root: ent.inherits, name: `${ent.name} (inherits)`, source, tag});
 	}
 }

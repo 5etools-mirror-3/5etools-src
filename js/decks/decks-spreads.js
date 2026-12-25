@@ -1,3 +1,5 @@
+import {RenderDecks} from "../render-decks.js";
+
 export class DeckSpreads {
 	static _REVEAL_INITIAL_DELAY_MS = 100;
 	static _REVEAL_CARD_DELAY_MS = 150;

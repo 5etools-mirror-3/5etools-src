@@ -1,4 +1,4 @@
-"use strict";
+import {RenderPsionics} from "./render-psionics.js";
 
 class PsionicsSublistManager extends SublistManager {
 	static _getRowTemplate () {

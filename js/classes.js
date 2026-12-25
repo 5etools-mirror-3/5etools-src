@@ -626,7 +626,7 @@ class ClassesPage extends MixinComponentGlobalState(MixinBaseComponent(MixinProx
 		} else {
 			// This should never occur (failed loads should pick the first list item), but attempt to handle it semi-gracefully
 			this._pgContent.vee.empty().vee.appends(ClassesPage._render_getTrNoContent());
-			JqueryUtil.doToast({content: "Could not find the class to load!", type: "error"});
+			JqueryUtil.doToast({content: "Could not find the class to load!", type: "danger"});
 		}
 	}
 

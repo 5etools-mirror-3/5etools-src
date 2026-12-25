@@ -1,6 +1,4 @@
-"use strict";
-
-class RenderPsionics {
+export class RenderPsionics {
 	static getRenderedPsionic (psi) {
 		return veT`
 			${Renderer.utils.getBorderTr()}

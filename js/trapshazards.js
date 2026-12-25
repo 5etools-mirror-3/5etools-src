@@ -1,4 +1,4 @@
-"use strict";
+import {RenderTrapsHazards} from "./render-trapshazards.js";
 
 class TrapsHazardsSublistManager extends SublistManager {
 	static _getRowTemplate () {

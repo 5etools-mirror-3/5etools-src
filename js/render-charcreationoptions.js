@@ -1,6 +1,4 @@
-"use strict";
-
-class RenderCharCreationOptions {
+export class RenderCharCreationOptions {
 	static getRenderedCharCreationOption (ent) {
 		const renderStack = [];
 

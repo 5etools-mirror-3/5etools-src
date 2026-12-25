@@ -1,6 +1,4 @@
-"use strict";
-
-class RenderTables {
+export class RenderTables {
 	static _getPartTableFrom (it) {
 		if (it.chapter) {
 			return `<tr><td colspan="6">

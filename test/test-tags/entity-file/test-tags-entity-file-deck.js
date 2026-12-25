@@ -3,7 +3,7 @@ import {EntityFileHandlerBase} from "./test-tags-entity-file-base.js";
 import {getInvalidCorpusHeaderUidMessage} from "../test-tags-utils-corpus.js";
 
 export class EntityFileHandlerDeck extends EntityFileHandlerBase {
-	_props = ["deck"];
+	_props = ["deck", "card"];
 
 	async _pHandleFile_preProcess ({filePath, contents, fileState}) {
 		fileState.deckUidToCardList = (contents.card || [])
@@ -116,9 +116,7 @@ export class EntityFileHandlerDeck extends EntityFileHandlerBase {
 
 	/* -------------------------------------------- */
 
-	async _pDoTestEntity ({filePath, fileState, ent, prop, propPrefixed}) {
-		this._testSrd(filePath, ent);
-
+	async _pDoTestEntity_deck ({filePath, fileState, ent, prop, propPrefixed}) {
 		(ent.cards || [])
 			.forEach(cardMeta => {
 				const uid = typeof cardMeta === "string" ? cardMeta : cardMeta.uid;
@@ -129,5 +127,20 @@ export class EntityFileHandlerDeck extends EntityFileHandlerBase {
 			});
 
 		await (ent.spreads || []).pSerialAwaitMap(spread => this._pDoTestEntity_spread({filePath, fileState, ent, spread}));
+	}
+
+	async _pDoTestEntity_card ({filePath, fileState, ent, prop, propPrefixed}) {
+		// (Implement as required)
+	}
+
+	async _pDoTestEntity ({filePath, fileState, ent, prop, propPrefixed}) {
+		this._testSrd(filePath, ent);
+		this._testReprintedAs(filePath, ent, prop);
+
+		switch (prop) {
+			case "deck": return this._pDoTestEntity_deck({filePath, fileState, ent, prop, propPrefixed});
+			case "card": return this._pDoTestEntity_card({filePath, fileState, ent, prop, propPrefixed});
+			default: throw new Error(`Unhandled prop "${prop}"!`);
+		}
 	}
 }

@@ -1545,7 +1545,7 @@ Renderer.dice.tk = class {
 			this.value = value;
 			this._asString = asString;
 			if (opts.isDiceModifier) this.isDiceModifier = true;
-			if (opts.diceModifierImplicit) this.diceModifierImplicit = true;
+			if (opts.diceModifierImplicit) this.diceModifierImplicit = opts.diceModifierImplicit;
 			if (opts.isSuccessMode) this.isSuccessMode = true;
 		}
 

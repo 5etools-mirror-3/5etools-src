@@ -16,6 +16,16 @@ export class ConfigSettingsGroup {
 
 	get groupId () { return this._groupId; }
 
+	/* -------------------------------------------- */
+
+	getReloadRequiredConfigIds () {
+		return this._configSettings
+			.filter(configSetting => configSetting.isReloadRequired())
+			.map(configSetting => configSetting.getConfigId());
+	}
+
+	/* -------------------------------------------- */
+
 	render (rdState, {isLast = false} = {}) {
 		const wrpRows = veT`<div></div>`;
 
@@ -29,6 +39,8 @@ export class ConfigSettingsGroup {
 		this._configSettings
 			.forEach(configSetting => configSetting.render(rdState, wrpRows));
 	}
+
+	/* -------------------------------------------- */
 
 	mutDefaults (config) {
 		const group = config[this._groupId] ||= {};

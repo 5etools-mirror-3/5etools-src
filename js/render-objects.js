@@ -1,6 +1,4 @@
-"use strict";
-
-class RenderObjects {
+export class RenderObjects {
 	static getRenderedObject (obj) {
 		return veT`${Renderer.utils.getBorderTr()}
 		${Renderer.object.getRenderedString(obj, {isCompact: false})}

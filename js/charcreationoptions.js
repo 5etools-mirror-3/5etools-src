@@ -1,4 +1,4 @@
-"use strict";
+import {RenderCharCreationOptions} from "./render-charcreationoptions.js";
 
 class CharCreationOptionsSublistManager extends SublistManager {
 	static _getRowTemplate () {

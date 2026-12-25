@@ -1,7 +1,10 @@
 "use strict";
 
 class ListUtil {
-	static _pGetSublistEntities_getCount ({ser}) { return isNaN(ser.c) ? 1 : Number(ser.c); }
+	static _pGetSublistEntities_getCount ({ser}) {
+		const cnt = Number(ser.c);
+		return Number.isNaN(cnt) ? 1 : cnt;
+	}
 
 	static async pGetSublistEntities_fromList ({exportedSublist, dataList, page}) {
 		if (!exportedSublist?.items) return [];

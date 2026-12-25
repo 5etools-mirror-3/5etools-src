@@ -1,4 +1,4 @@
-"use strict";
+import {RenderCultsBoons} from "./render-cultsboons.js";
 
 class CultsBoonsSublistManager extends SublistManager {
 	static _getRowTemplate () {

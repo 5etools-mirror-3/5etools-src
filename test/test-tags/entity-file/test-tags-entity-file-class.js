@@ -166,13 +166,14 @@ export class EntityFileHandlerClass extends EntityFileHandlerBase {
 	}
 
 	async _pDoTestEntity_subclass ({filePath, fileState, ent, prop, propPrefixed}) {
+		this._testSrd(filePath, ent);
+		this._testReprintedAs(filePath, ent, "subclass");
+
+		this._testAdditionalSpells(filePath, ent);
+
 		if (ent._copy && !ent.subclassFeatures) return;
 
 		this._pDoTestEntity_subclass_featureLinks({filePath, fileState, ent, prop, propPrefixed});
-
-		this._testAdditionalSpells(filePath, ent);
-		this._testReprintedAs(filePath, ent, "subclass");
-		this._testSrd(filePath, ent);
 	}
 
 	/* ----- */

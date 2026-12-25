@@ -1,5 +1,6 @@
 /* eslint-disable no-console */
 
+import { cacheNames as workboxCacheNames } from "workbox-core";
 import { precacheAndRoute } from "workbox-precaching";
 import { registerRoute } from "workbox-routing";
 import { CacheFirst, NetworkFirst, Strategy, StrategyHandler } from "workbox-strategies";
@@ -385,28 +386,36 @@ addEventListener("activate", revisionCacheFirst.activate);
 this tells workbox to cache fonts, and serve them cache first after first load
 this works on the assumption that fonts are static assets and won't change
  */
-registerRoute(({request}) => request.destination === "font", new CacheFirst({
+const fontCacheFirst = new CacheFirst({
 	cacheName: "font-cache",
-}));
+});
+registerRoute(({request}) => request.destination === "font", fontCacheFirst);
 
 /*
 the base case route - for images that have fallen through every other route
 this is external images, for homebrew as an example
 */
-registerRoute(({request}) => request.destination === "image", new NetworkFirst({
+const externalImageNetworkFirst = new NetworkFirst({
 	cacheName: "external-image-cache",
 	plugins: [
 		// this is a safeguard against an utterly massive cache - these numbers may need tweaking
 		new ExpirationPlugin({maxAgeSeconds: 7 /* days */ * 24 * 60 * 60, maxEntries: 100, purgeOnQuotaError: true}),
 	],
-}));
+});
+registerRoute(({request}) => request.destination === "image", externalImageNetworkFirst);
 
 // this only serves to delete cache from old versions of page - pre sw rework
 addEventListener("activate", event => {
 	event.waitUntil((async () => {
+		const activeCacheNames = new Set([
+			workboxCacheNames.precache,
+			revisionCacheFirst.cacheName,
+			fontCacheFirst.cacheName,
+			externalImageNetworkFirst.cacheName,
+		]);
 		const cacheNames = await caches.keys();
 		for (const cacheName of cacheNames) {
-			if (!/\d+\.\d+\.\d+/.test(cacheName)) continue;
+			if (activeCacheNames.has(cacheName)) continue;
 
 			await caches.delete(cacheName);
 			console.log(`Deleted legacy cache "${cacheName}"`);

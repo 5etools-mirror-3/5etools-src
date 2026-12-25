@@ -7,6 +7,11 @@ import {Command} from "commander";
 import {getCliJsonFiles, mutCommanderJsonFileOptions, pInitConsoleOut} from "../node/util-commander.js";
 import {getCleanPath} from "../node/util-json-files.js";
 
+const program = mutCommanderJsonFileOptions({command: new Command()});
+
+program.parse(process.argv);
+const params = program.opts();
+
 const getJoinedWarnings = ({jsonFile, warnings}) => {
 	return `in "${jsonFile.getFilePath()}"\n${warnings.map(warning => `\t${warning}`).join("\n")}`;
 };
@@ -19,11 +24,6 @@ const logGroup = ({name, lines}) => {
 	console.log(`\n=== ${name} ===\n`);
 	lines.forEach(wrn => console.warn(wrn));
 };
-
-const program = mutCommanderJsonFileOptions({command: new Command()});
-
-program.parse(process.argv);
-const params = program.opts();
 
 const getFauxJsonVehicleFluff = ({jsonFile}) => {
 	return (jsonFile.getContents().vehicleFluff || [])

@@ -133,7 +133,6 @@ export class PageGeneratorListBase extends PageGeneratorGeneric {
 	_isStyleBook = false;
 	_scriptIdentList;
 	_scriptsPrePageAdditional;
-	_isHasRenderer = true; // TODO(Future) only used in the Classes page -- refactor class rendering to own file
 	_isHasFilter = true;
 	_isModule = false;
 	_isMultisource = false;
@@ -199,7 +198,6 @@ export class PageGeneratorListBase extends PageGeneratorGeneric {
 
 			scriptsRenderAdditional: [
 				"render-markdown.js",
-				...(this._isHasRenderer ? [`render-${this._scriptIdentList}.js`] : []),
 				...data.scriptsRenderAdditional || [],
 			],
 

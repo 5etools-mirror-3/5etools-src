@@ -98,7 +98,7 @@ export class UnitConverter extends DmScreenPanelAppBase {
 					/* eslint-disable */
 					const total = eval(val);
 					/* eslint-enable */
-					iptRight.vee.val(Number((total * mL).toFixed(5)));
+					iptRight.vee.val(Number((total * mL).toPrecision(9)));
 				} catch (e) {
 					this._iptLeft.vee.addClass(`ipt-invalid`);
 					iptRight.vee.val("");

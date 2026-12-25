@@ -5,7 +5,6 @@ class _PageGeneratorListActions extends PageGeneratorListBase {
 	_page = UrlUtil.PG_ACTIONS;
 	_pageTitle = "Actions";
 	_scriptIdentList = "actions";
-	_isHasRenderer = false;
 
 	_isModule = true;
 
@@ -26,7 +25,6 @@ class _PageGeneratorListBackgrounds extends PageGeneratorListBase {
 	_page = UrlUtil.PG_BACKGROUNDS;
 	_pageTitle = "Backgrounds";
 	_scriptIdentList = "backgrounds";
-	_isHasRenderer = false;
 
 	_isModule = true;
 
@@ -54,7 +52,6 @@ class _PageGeneratorListBestiary extends PageGeneratorListBase {
 	];
 
 	_scriptIdentList = "bestiary";
-	_isHasRenderer = false;
 
 	_scriptsUtilsAdditional = [
 		"utils-tableview.js",
@@ -109,6 +106,7 @@ class _PageGeneratorListCharCreationOptions extends PageGeneratorListBase {
 	_page = UrlUtil.PG_CHAR_CREATION_OPTIONS;
 	_pageTitle = "Other Character Creation Options";
 	_scriptIdentList = "charcreationoptions";
+	_isModule = true;
 
 	_btnsList = [
 		HtmlGeneratorListButtons.getBtn({width: "5", sortIdent: "type", text: "Type"}),
@@ -126,7 +124,6 @@ class _PageGeneratorListConditionsDiseases extends PageGeneratorListBase {
 	_page = UrlUtil.PG_CONDITIONS_DISEASES;
 	_pageTitle = "Conditions & Diseases";
 	_scriptIdentList = "conditionsdiseases";
-	_isHasRenderer = false;
 
 	_isModule = true;
 
@@ -147,6 +144,7 @@ class _PageGeneratorListCultsBoons extends PageGeneratorListBase {
 	_page = UrlUtil.PG_CULTS_BOONS;
 	_pageTitle = "Cults & Supernatural Boons";
 	_scriptIdentList = "cultsboons";
+	_isModule = true;
 
 	_btnsList = [
 		HtmlGeneratorListButtons.getBtn({width: "2", sortIdent: "type", text: "Type"}),
@@ -194,6 +192,7 @@ class _PageGeneratorListDeities extends PageGeneratorListBase {
 	_page = UrlUtil.PG_DEITIES;
 	_pageTitle = "Deities";
 	_scriptIdentList = "deities";
+	_isModule = true;
 
 	_styleListContainerAdditional = "ve-flex-6";
 	_styleContentWrapperAdditional = "ve-flex-4";
@@ -218,7 +217,6 @@ class _PageGeneratorListFeats extends PageGeneratorListBase {
 	_page = UrlUtil.PG_FEATS;
 	_pageTitle = "Feats";
 	_scriptIdentList = "feats";
-	_isHasRenderer = false;
 
 	_styleListContainerAdditional = "ve-flex-6";
 	_styleContentWrapperAdditional = "ve-flex-5";
@@ -251,7 +249,6 @@ class _PageGeneratorListItems extends PageGeneratorListBase {
 	];
 
 	_scriptIdentList = "items";
-	_isHasRenderer = false;
 
 	_isModule = true;
 
@@ -298,6 +295,7 @@ class _PageGeneratorListTrapsHazards extends PageGeneratorListBase {
 	_page = UrlUtil.PG_TRAPS_HAZARDS;
 	_pageTitle = "Traps & Hazards";
 	_scriptIdentList = "trapshazards";
+	_isModule = true;
 
 	_btnsList = [
 		HtmlGeneratorListButtons.getBtn({width: "3", sortIdent: "trapType", text: "Type"}),
@@ -315,7 +313,6 @@ class _PageGeneratorListRewards extends PageGeneratorListBase {
 	_page = UrlUtil.PG_REWARDS;
 	_pageTitle = "Supernatural Gifts & Rewards";
 	_scriptIdentList = "rewards";
-	_isHasRenderer = false;
 
 	_isModule = true;
 
@@ -336,6 +333,7 @@ class _PageGeneratorListLanguages extends PageGeneratorListBase {
 	_page = UrlUtil.PG_LANGUAGES;
 	_pageTitle = "Languages";
 	_scriptIdentList = "languages";
+	_isModule = true;
 
 	_stylesheets = [
 		"languages",
@@ -359,6 +357,7 @@ class _PageGeneratorListObjects extends PageGeneratorListBase {
 	_page = UrlUtil.PG_OBJECTS;
 	_pageTitle = "Objects";
 	_scriptIdentList = "objects";
+	_isModule = true;
 
 	_btnsList = [
 		HtmlGeneratorListButtons.getBtn({width: "8", sortIdent: "name", text: "Name"}),
@@ -378,7 +377,6 @@ class _PageGeneratorListOptionalFeatures extends PageGeneratorListBase {
 	_page = UrlUtil.PG_OPT_FEATURES;
 	_pageTitle = "Other Options and Features";
 	_scriptIdentList = "optionalfeatures";
-	_isHasRenderer = false;
 
 	_isModule = true;
 
@@ -406,6 +404,7 @@ class _PageGeneratorListPsionics extends PageGeneratorListBase {
 	_page = UrlUtil.PG_PSIONICS;
 	_pageTitle = "Psionics";
 	_scriptIdentList = "psionics";
+	_isModule = true;
 
 	_scriptsUtilsAdditional = [
 		"utils-tableview.js",
@@ -431,7 +430,6 @@ class _PageGeneratorListRaces extends PageGeneratorListBase {
 	_page = UrlUtil.PG_RACES;
 	_pageTitle = "Species";
 	_scriptIdentList = "races";
-	_isHasRenderer = false;
 
 	_isModule = true;
 
@@ -454,7 +452,6 @@ class _PageGeneratorListRecipes extends PageGeneratorListBase {
 	_page = UrlUtil.PG_RECIPES;
 	_pageTitle = "Recipes";
 	_scriptIdentList = "recipes";
-	_isHasRenderer = false;
 
 	_isModule = true;
 
@@ -500,7 +497,6 @@ class _PageGeneratorListHomeCrafts extends PageGeneratorListBase {
 	_page = UrlUtil.PG_HOMECRAFTS;
 	_pageTitle = "Home Crafts";
 	_scriptIdentList = "homecrafts";
-	_isHasRenderer = false;
 
 	_isModule = true;
 
@@ -532,7 +528,6 @@ class _PageGeneratorListSpells extends PageGeneratorListBase {
 	_page = UrlUtil.PG_SPELLS;
 	_pageTitle = "Spells";
 	_scriptIdentList = "spells";
-	_isHasRenderer = false;
 
 	_stylesheets = [
 		"spells",
@@ -590,6 +585,7 @@ class _PageGeneratorListTables extends PageGeneratorListBase {
 	_page = UrlUtil.PG_TABLES;
 	_pageTitle = "Tables";
 	_scriptIdentList = "tables";
+	_isModule = true;
 
 	_styleListContainerAdditional = "ve-flex-4";
 	_styleContentWrapperAdditional = "ve-flex-6";
@@ -610,6 +606,7 @@ class _PageGeneratorListVariantRules extends PageGeneratorListBase {
 	_pageTitle = "Rules Glossary";
 	_navbarTitle = "Rules Glossary";
 	_scriptIdentList = "variantrules";
+	_isModule = true;
 
 	_btnsList = [
 		HtmlGeneratorListButtons.getBtn({width: "7", sortIdent: "name", text: "Name"}),
@@ -627,6 +624,7 @@ class _PageGeneratorListVehicles extends PageGeneratorListBase {
 	_page = UrlUtil.PG_VEHICLES;
 	_pageTitle = "Vehicles";
 	_scriptIdentList = "vehicles";
+	_isModule = true;
 
 	_btnsList = [
 		HtmlGeneratorListButtons.getBtn({width: "6", sortIdent: "type", text: "Type"}),
@@ -646,7 +644,6 @@ class _PageGeneratorListBastions extends PageGeneratorListBase {
 	_page = UrlUtil.PG_BASTIONS;
 	_pageTitle = "Bastions";
 	_scriptIdentList = "bastions";
-	_isHasRenderer = false;
 
 	_isModule = true;
 
@@ -678,7 +675,6 @@ class _PageGeneratorListClasses extends PageGeneratorListBase {
 	_page = UrlUtil.PG_CLASSES;
 	_pageTitle = "Classes";
 	_scriptIdentList = "classes";
-	_isHasRenderer = false;
 
 	_stylesheets = [
 		"classes",
